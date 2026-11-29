@@ -71,3 +71,4 @@ Thanks for everyone who has contributed to Dyvix UI!
 - [@noble-meteor-97](https://github.com/noble-meteor-97)
 - [@gasparoff](https://github.com/gasparoff)
 - [@TariQMah](https://github.com/TariQMah)
+- [@sanketpatel32](https://github.com/sanketpatel32)
