@@ -15,10 +15,11 @@ export interface ConfigRule {
 
 interface configProps {
   utility: string;
-  type: 'select' | 'string' | 'color' | 'config' | 'text' | 'children';
+  type:
+    'select' | 'string' | 'color' | 'config' | 'text' | 'children' | 'boolean';
   options: [];
   current: any;
-  format: 'string' | 'object';
+  format: 'string' | 'object' | 'number' | 'boolean';
   allowNull: false;
   'config-title': string;
   'config-rules': ConfigRule[];
@@ -135,7 +136,10 @@ export default function Wrapper({
           : ele.current;
       const formattedVal = ele.format === 'string' ? `"${val}"` : `{${val}}`;
       if (formattedVal.includes('!/')) continue;
-      curr += ele.current ? `${ele.utility}=${formattedVal}\n` : '';
+      curr +=
+        ele.current || ele.type === 'boolean'
+          ? `${ele.utility}=${formattedVal}\n`
+          : '';
     }
 
     const children = componentConfig.find((ele) => ele.utility === 'children');
@@ -205,6 +209,24 @@ export default function Wrapper({
                   }
                   value={ele.current}
                 ></input>
+              );
+            } else if (ele.type === 'boolean') {
+              currentInput = (
+                <input
+                  type="checkbox"
+                  className="playground-checkbox"
+                  id={`${ele.utility}-${i}`}
+                  checked={ele.current}
+                  onChange={(e) =>
+                    componentCallback((prev: configProps[]) =>
+                      prev.map((item) =>
+                        item.utility === ele.utility
+                          ? { ...item, current: e.target.checked }
+                          : item
+                      )
+                    )
+                  }
+                />
               );
             } else if (ele.type === 'config') {
               currentInput = (

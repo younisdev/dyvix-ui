@@ -147,6 +147,13 @@
     0 4px 10px rgba(0, 0, 0, 0.4),
     0 0 8px rgba(185, 247, 255, 0.2);
 }
+.playground-checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: #926ed2;
+  cursor: pointer;
+  justify-self: center;
+}
 .playground-text,
 .playground-select,
 .playground-config-btn {
