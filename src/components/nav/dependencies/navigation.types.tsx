@@ -27,7 +27,8 @@ export type DyvixNavThemes =
   | 'Blade'
   | 'Neon'
   | 'Aurora'
-  | 'Sunset';
+  | 'Sunset'
+  | 'Ocean';
 
 export interface DyvixNavBaseOverride {
   '--dyvix-nav-display'?:
