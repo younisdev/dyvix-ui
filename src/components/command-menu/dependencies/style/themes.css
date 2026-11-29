@@ -386,6 +386,8 @@
     0px 0px 64px 0px rgba(252, 46, 255, 1)
   );
   overflow: hidden;
+  gap: 0;
+  padding: 8px;
   transition: var(
     --dyvix-command-menu-transition,
     border-radius 0.2s ease-in-out,
@@ -435,7 +437,7 @@
   font-size: var(--dyvix-command-menu-header-font-size, 12px);
   font-weight: var(--dyvix-command-menu-header-font-weight, 600);
   letter-spacing: var(--dyvix-command-menu-header-letter-spacing, 0.75px);
-  padding: 5px 5px 14px 5px;
+  padding: 5px 24px 14px 24px;
   text-shadow: 0 0 10px rgba(77, 238, 234, 0.7);
 }
 .dyvix-command-menu-neon .dyvix-command-menu-container {
