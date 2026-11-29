@@ -32,6 +32,7 @@ export interface wrapperProps {
   tag: string;
   imports?: string;
   debug?: Boolean;
+  configSerializers?: Record<string, (value: any) => string>;
 }
 
 export default function Wrapper({
@@ -40,7 +41,8 @@ export default function Wrapper({
   componentCallback,
   tag,
   imports,
-  debug = true
+  debug = true,
+  configSerializers
 }: wrapperProps) {
   const [snippet, setSnippet] = React.useState<string>('');
   const [copied, setCopied] = React.useState<string | null>(null);
@@ -132,9 +134,11 @@ export default function Wrapper({
       if (ele.utility === 'children' || ele.type === 'children') continue;
       const val =
         ele.type === 'config'
-          ? JSON.stringify(ele.current, null, 2)
+          ? (configSerializers?.[ele.utility]?.(ele.current) ??
+            JSON.stringify(ele.current, null, 2))
           : ele.current;
-      const formattedVal = ele.format === 'string' ? `"${val}"` : `{${val}}`;
+      const formattedVal =
+        ele.format === 'string' ? JSON.stringify(val ?? '') : `{${val}}`;
       if (formattedVal.includes('!/')) continue;
       curr +=
         ele.current || ele.type === 'boolean'
@@ -145,7 +149,7 @@ export default function Wrapper({
     const children = componentConfig.find((ele) => ele.utility === 'children');
     curr += children?.current ? `>\n${children.current}\n</${tag}>` : ' />';
     setSnippet(curr);
-  }, [componentConfig]);
+  }, [componentConfig, configSerializers]);
   return (
     <>
       <div className="dyvix-playground-wrapper">
