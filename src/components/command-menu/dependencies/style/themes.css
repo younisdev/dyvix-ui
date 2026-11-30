@@ -372,7 +372,7 @@
   border-width: var(--dyvix-command-menu-border-width, 0px);
   border-style: var(--dyvix-command-menu-border-style, none);
   border-color: var(--dyvix-command-menu-border-color, transparent);
-  border-radius: var(--dyvix-command-menu-border-radius, 4rem);
+  border-radius: var(--dyvix-command-menu-border-radius, 1rem);
   box-shadow: var(
     --dyvix-command-menu-box-shadow,
     0px 0px 64px 0px rgba(252, 46, 255, 1)
@@ -391,7 +391,8 @@
   transition: var(
     --dyvix-command-menu-transition,
     border-radius 0.2s ease-in-out,
-    transform 0.3s ease-in-out,
+    border-color 0.2s ease-in-out,
+    background 0.2s ease-in-out,
     box-shadow 0.3s ease-in-out,
     -webkit-box-shadow 0.3s ease-in-out,
     -moz-box-shadow 0.3s ease-in-out
@@ -402,9 +403,9 @@
 }
 .dyvix-command-menu-neon:hover {
   color: var(--dyvix-command-menu-hover-color, #f8fdff);
+  border-width: 0px;
   border-color: var(--dyvix-command-menu-hover-border-color, transparent);
-  border-radius: var(--dyvix-command-menu-hover-border-radius, 2rem);
-  transform: var(--dyvix-command-menu-hover-transform, scale(1.01));
+  border-radius: var(--dyvix-command-menu-hover-border-radius, 1.1rem);
   background: var(
     --dyvix-command-menu-hover-bg,
     radial-gradient(
