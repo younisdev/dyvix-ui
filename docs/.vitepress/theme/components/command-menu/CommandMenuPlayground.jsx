@@ -28,7 +28,6 @@ const PLAYGROUND_LAYOUT_OVERRIDES = {
 
 function CommandMenuPreview({
   autoScroll,
-  draggable,
   showOnRender,
   commands,
   welcomeMessage,
@@ -43,7 +42,7 @@ function CommandMenuPreview({
     <DyvixCommandMenu
       key={`${showOnRender}-${welcomeMessage}`}
       autoScroll={autoScroll}
-      draggable={draggable}
+      draggable={false}
       showOnRender={showOnRender}
       commands={normalizedCommands}
       welcomeMessage={welcomeMessage}
@@ -109,8 +108,8 @@ export default function CommandMenuPlayground() {
     },
     {
       utility: 'draggable',
-      type: 'boolean',
-      current: true,
+      type: 'static',
+      current: false,
       format: 'boolean'
     },
     {

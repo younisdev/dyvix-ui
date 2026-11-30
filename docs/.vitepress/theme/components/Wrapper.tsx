@@ -16,7 +16,14 @@ export interface ConfigRule {
 interface configProps {
   utility: string;
   type:
-    'select' | 'string' | 'color' | 'config' | 'text' | 'children' | 'boolean';
+    | 'select'
+    | 'string'
+    | 'color'
+    | 'config'
+    | 'text'
+    | 'children'
+    | 'boolean'
+    | 'static';
   options: [];
   current: any;
   format: 'string' | 'object' | 'number' | 'boolean';
@@ -141,7 +148,7 @@ export default function Wrapper({
         ele.format === 'string' ? JSON.stringify(val ?? '') : `{${val}}`;
       if (formattedVal.includes('!/')) continue;
       curr +=
-        ele.current || ele.type === 'boolean'
+        ele.current || ele.format === 'boolean'
           ? `${ele.utility}=${formattedVal}\n`
           : '';
     }
@@ -477,10 +484,13 @@ export default function Wrapper({
           <span className="dyvix-render-message">Live Preview</span>
           {React.cloneElement(children, {
             ...componentConfig.reduce(
-              (acc, curr) => ({
-                ...acc,
-                [curr.utility]: curr.current
-              }),
+              (acc, curr) =>
+                curr.type === 'static'
+                  ? acc
+                  : {
+                      ...acc,
+                      [curr.utility]: curr.current
+                    },
               {}
             )
           })}
