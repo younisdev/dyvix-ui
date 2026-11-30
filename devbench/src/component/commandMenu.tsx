@@ -4,7 +4,7 @@ export function CommandMenuTest() {
   return (
     <>
       <DyvixCommandMenu
-        theme={'Blade'}
+        theme={'Neon'}
         commands={[
           {
             name: 'ping',
