@@ -20,7 +20,7 @@ export type DyvixCommandMenuAnimation =
   | 'bounce';
 
 export type DyvixCommandMenuThemes =
-  'Singularity' | 'Industrial' | 'Ember' | 'Frost' | 'Blade';
+  'Singularity' | 'Industrial' | 'Ember' | 'Frost' | 'Blade' | 'Neon';
 
 export interface DyvixCommandMenuBaseOverride {
   '--dyvix-command-menu-color'?: string & {};

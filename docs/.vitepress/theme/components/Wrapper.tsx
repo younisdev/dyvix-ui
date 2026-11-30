@@ -15,10 +15,18 @@ export interface ConfigRule {
 
 interface configProps {
   utility: string;
-  type: 'select' | 'string' | 'color' | 'config' | 'text' | 'children';
+  type:
+    | 'select'
+    | 'string'
+    | 'color'
+    | 'config'
+    | 'text'
+    | 'children'
+    | 'boolean'
+    | 'static';
   options: [];
   current: any;
-  format: 'string' | 'object';
+  format: 'string' | 'object' | 'number' | 'boolean';
   allowNull: false;
   'config-title': string;
   'config-rules': ConfigRule[];
@@ -31,6 +39,7 @@ export interface wrapperProps {
   tag: string;
   imports?: string;
   debug?: Boolean;
+  configSerializers?: Record<string, (value: any) => string>;
 }
 
 export default function Wrapper({
@@ -39,7 +48,8 @@ export default function Wrapper({
   componentCallback,
   tag,
   imports,
-  debug = true
+  debug = true,
+  configSerializers
 }: wrapperProps) {
   const [snippet, setSnippet] = React.useState<string>('');
   const [copied, setCopied] = React.useState<string | null>(null);
@@ -131,17 +141,22 @@ export default function Wrapper({
       if (ele.utility === 'children' || ele.type === 'children') continue;
       const val =
         ele.type === 'config'
-          ? JSON.stringify(ele.current, null, 2)
+          ? (configSerializers?.[ele.utility]?.(ele.current) ??
+            JSON.stringify(ele.current, null, 2))
           : ele.current;
-      const formattedVal = ele.format === 'string' ? `"${val}"` : `{${val}}`;
+      const formattedVal =
+        ele.format === 'string' ? JSON.stringify(val ?? '') : `{${val}}`;
       if (formattedVal.includes('!/')) continue;
-      curr += ele.current ? `${ele.utility}=${formattedVal}\n` : '';
+      curr +=
+        ele.current || ele.format === 'boolean'
+          ? `${ele.utility}=${formattedVal}\n`
+          : '';
     }
 
     const children = componentConfig.find((ele) => ele.utility === 'children');
     curr += children?.current ? `>\n${children.current}\n</${tag}>` : ' />';
     setSnippet(curr);
-  }, [componentConfig]);
+  }, [componentConfig, configSerializers]);
   return (
     <>
       <div className="dyvix-playground-wrapper">
@@ -205,6 +220,24 @@ export default function Wrapper({
                   }
                   value={ele.current}
                 ></input>
+              );
+            } else if (ele.type === 'boolean') {
+              currentInput = (
+                <input
+                  type="checkbox"
+                  className="playground-checkbox"
+                  id={`${ele.utility}-${i}`}
+                  checked={ele.current}
+                  onChange={(e) =>
+                    componentCallback((prev: configProps[]) =>
+                      prev.map((item) =>
+                        item.utility === ele.utility
+                          ? { ...item, current: e.target.checked }
+                          : item
+                      )
+                    )
+                  }
+                />
               );
             } else if (ele.type === 'config') {
               currentInput = (
@@ -451,10 +484,13 @@ export default function Wrapper({
           <span className="dyvix-render-message">Live Preview</span>
           {React.cloneElement(children, {
             ...componentConfig.reduce(
-              (acc, curr) => ({
-                ...acc,
-                [curr.utility]: curr.current
-              }),
+              (acc, curr) =>
+                curr.type === 'static'
+                  ? acc
+                  : {
+                      ...acc,
+                      [curr.utility]: curr.current
+                    },
               {}
             )
           })}
