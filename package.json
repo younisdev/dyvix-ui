@@ -97,9 +97,13 @@
     }
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "globals": "^17.4.0",
+    "jsdom": "^31.0.1",
     "prettier": "^3.8.1",
     "react": ">=19",
     "react-dom": ">=19",
@@ -107,7 +111,8 @@
     "tsup": "^8.5.1",
     "typescript": "^6.0.3",
     "vite": "8.0.8",
-    "vitepress": "^1.6.4"
+    "vitepress": "^1.6.4",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -151,12 +156,16 @@
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
-    "test": "node --test \"docs/.vitepress/theme/components/**/*.test.js\"",
+    "test": "vitest",
+    "test:run": "vitest run",
     "dyvix:build": "node dev-engine/scripts/generate-constants.js && npm run format",
     "dyvix:types": "node dev-engine/scripts/generate-types.js && node dev-engine/scripts/generate-override-types.js && npm run format",
     "dyvix:chktheme": "node dev-engine/scripts/check-themes.js"
   },
   "overrides": {
     "esbuild": "^0.25.0"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true
   }
 }

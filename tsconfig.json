@@ -13,7 +13,7 @@
     // Stricter Typechecking Options
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
-
+    "types": ["vitest/globals", "@testing-library/jest-dom"],
     // Style Options
     // "noImplicitReturns": true,
     // "noImplicitOverride": true,
@@ -33,5 +33,5 @@
     "ignoreDeprecations": "6.0",
     "baseUrl": "./"
   },
-  "include": ["src"]
+  "include": ["src", "tests", "vitest.setup.ts"]
 }

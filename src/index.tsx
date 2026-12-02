@@ -139,5 +139,5 @@ export type {
   DyvixContextMenuOverride,
   DyvixContextMenuItemOverride,
   DyvixContextMenuGroupOverride,
-  DyvixContextMenuSeparatorOverride,
+  DyvixContextMenuSeparatorOverride
 } from './components/context-menu/dependencies/context-menu.types';
