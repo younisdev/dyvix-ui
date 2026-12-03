@@ -14,6 +14,54 @@ import type {
 import { defaultCommands } from './dependencies/defaultCommands';
 import { ValidateCommandMenu } from './validation';
 
+type ConsoleLogListener = (type: LogType, ...args: any[]) => void;
+
+const consoleLogListeners = new Set<ConsoleLogListener>();
+let originalConsoleMethods: Pick<Console, 'log' | 'warn' | 'error'> | null =
+  null;
+
+function subscribeToConsoleLogs(listener: ConsoleLogListener) {
+  if (consoleLogListeners.size === 0) {
+    originalConsoleMethods = {
+      log: console.log,
+      warn: console.warn,
+      error: console.error
+    };
+
+    console.log = (...args: any[]) => {
+      originalConsoleMethods?.log.apply(console, args);
+      consoleLogListeners.forEach((currentListener) =>
+        currentListener('Log', ...args)
+      );
+    };
+    console.warn = (...args: any[]) => {
+      originalConsoleMethods?.warn.apply(console, args);
+      consoleLogListeners.forEach((currentListener) =>
+        currentListener('Warning', ...args)
+      );
+    };
+    console.error = (...args: any[]) => {
+      originalConsoleMethods?.error.apply(console, args);
+      consoleLogListeners.forEach((currentListener) =>
+        currentListener('Error', ...args)
+      );
+    };
+  }
+
+  consoleLogListeners.add(listener);
+
+  return () => {
+    consoleLogListeners.delete(listener);
+
+    if (consoleLogListeners.size === 0 && originalConsoleMethods) {
+      console.log = originalConsoleMethods.log;
+      console.warn = originalConsoleMethods.warn;
+      console.error = originalConsoleMethods.error;
+      originalConsoleMethods = null;
+    }
+  };
+}
+
 const DyvixCommandMenu = React.forwardRef<
   HTMLDivElement,
   DyvixCommandMenuProps
@@ -82,7 +130,7 @@ const DyvixCommandMenu = React.forwardRef<
     const currentAnimation = animation ? (configs as any)['animation'] : null;
 
     const handleMouseDown = (e: React.MouseEvent<HTMLElement>) => {
-      if ((e.target as HTMLElement).tagName === 'button' || !draggable) return;
+      if ((e.target as HTMLElement).closest('button') || !draggable) return;
 
       isDraggingRef.current = true;
 
@@ -151,9 +199,7 @@ const DyvixCommandMenu = React.forwardRef<
     );
     React.useEffect(() => {
       inputRef.current?.focus();
-      const originalLog = console.log;
-      const originalWarn = console.warn;
-      const originalError = console.error;
+      const unsubscribeConsoleLogs = subscribeToConsoleLogs(pushLog);
 
       const handleGlobalError = (e: ErrorEvent) => {
         pushLog(
@@ -168,23 +214,6 @@ const DyvixCommandMenu = React.forwardRef<
         pushLog('Error', `[UNHANDLED REJECTION] ${reason}`);
       };
 
-      console.log = (...args: any[]) => {
-        originalLog.apply(console, args);
-
-        pushLog('Log', ...args);
-      };
-
-      console.warn = (...args: any[]) => {
-        originalWarn.apply(console, args);
-        pushLog('Warning', ...args);
-      };
-
-      console.error = (...args: any[]) => {
-        originalError.apply(console, args);
-
-        pushLog('Error', ...args);
-      };
-
       window.addEventListener('error', handleGlobalError);
       window.addEventListener('unhandledrejection', handleUnhandledRejection);
 
@@ -194,11 +223,9 @@ const DyvixCommandMenu = React.forwardRef<
           'unhandledrejection',
           handleUnhandledRejection
         );
-        console.log = originalLog;
-        console.warn = originalWarn;
-        console.error = originalError;
+        unsubscribeConsoleLogs();
       };
-    }, []);
+    }, [pushLog]);
 
     React.useEffect(() => {
       async function validate() {
@@ -285,8 +312,9 @@ const DyvixCommandMenu = React.forwardRef<
           }
           return;
         }
-
+        gsap.killTweensOf(internalRef.current);
         if (status === 'entering') {
+          SetVisibility(true);
           gsap.fromTo(
             internalRef.current,
             { autoAlpha: 0, ...currentAnimation.from },
@@ -307,7 +335,7 @@ const DyvixCommandMenu = React.forwardRef<
       },
       {
         scope: internalRef,
-        dependencies: [currentAnimation, theme ?? null, status, timeline]
+        dependencies: [currentAnimation, theme ?? null, status, timeline, visibility]
       }
     );
     React.useEffect(() => {
@@ -327,14 +355,20 @@ const DyvixCommandMenu = React.forwardRef<
         ) {
           e.preventDefault();
           setBackgroundTask(true);
-          SetStatus((prev) => (prev === 'leaving' ? 'entering' : 'leaving'));
+
+          const nextStatus = status === 'leaving' ? 'entering' : 'leaving';
+          if (nextStatus === 'entering') {
+            SetVisibility(true);
+          }
+
+          SetStatus(nextStatus);
         }
       };
 
       window.addEventListener('keydown', handleKeydown);
 
       return () => window.removeEventListener('keydown', handleKeydown);
-    }, [triggerKey]);
+    }, [triggerKey, status]);
 
     const handelContainerClick = () => {
       inputRef.current?.focus();

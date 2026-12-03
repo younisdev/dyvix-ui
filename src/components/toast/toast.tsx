@@ -46,7 +46,7 @@ const DyvixToastItem: React.FC<DyvixToastProps> = ({
         onComplete: onClose
       });
     }
-  }, [status]);
+  }, [duration, status]);
 
   React.useEffect(() => {
     let timer: number;
