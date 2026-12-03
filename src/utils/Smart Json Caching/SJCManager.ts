@@ -1,10 +1,24 @@
-import { EvaluateFailure, GuardStatus } from '../DyvixGuard';
 import Version from '../../../package.json';
 import { set, get } from 'idb-keyval';
 import { CSS_LIBRARY, JSON_LIBRARY } from './SJCRegistry';
 export const CACHETYPE = { CSS: 'css', Default: 'default' } as const;
 const VERSION = Version['version'];
 type CACHETYPETYPE = (typeof CACHETYPE)[keyof typeof CACHETYPE];
+const MAX_L1_ENTRIES = 10;
+
+function safeParseJson(rawData: string | null): unknown {
+  if (!rawData) return null;
+
+  try {
+    return JSON.parse(rawData);
+  } catch {
+    return null;
+  }
+}
+
+function isCacheRecord(value: unknown): value is Record<string, any> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
 
 export async function SJCManager(
   jsonpath: string | null,
@@ -70,7 +84,9 @@ async function cachelayerThree(
   } else {
     const rawJSONText = await extractFile(jsonpath);
     JsonArray =
-      typeof rawJSONText === 'string' ? JSON.parse(rawJSONText) : rawJSONText;
+      typeof rawJSONText === 'string'
+        ? safeParseJson(rawJSONText)
+        : rawJSONText;
     if (type === CACHETYPE.CSS) {
       rawCSS = await extractFile(csspath);
     }
@@ -104,12 +120,25 @@ async function cachelayerThree(
   };
 
   const rawL2Cache = localStorage.getItem(keys[1]!);
-  const existingL2cache = rawL2Cache ? JSON.parse(rawL2Cache) : {};
+  const parsedL2Cache = safeParseJson(rawL2Cache);
+  const existingL2cache = isCacheRecord(parsedL2Cache) ? parsedL2Cache : {};
   existingL2cache[jsonKey] = result;
   localStorage.setItem(keys[1]!, JSON.stringify(existingL2cache));
 
   const rawL1Cache = localStorage.getItem(keys[0]!);
-  const existingL1cache = rawL1Cache ? JSON.parse(rawL1Cache) : {};
+  const parsedL1Cache = safeParseJson(rawL1Cache);
+  const existingL1cache: Record<string, any> = isCacheRecord(parsedL1Cache)
+    ? { ...parsedL1Cache }
+    : {};
+
+  const l1Keys = Object.keys(existingL1cache);
+  if (l1Keys.length >= MAX_L1_ENTRIES) {
+    const toDelete = l1Keys.slice(0, l1Keys.length - (MAX_L1_ENTRIES - 1));
+    for (const k of toDelete) {
+      delete existingL1cache[k];
+    }
+  }
+
   existingL1cache[jsonKey] = {
     ...result,
     expires: Date.now() + 30 * 24 * 60 * 60 * 1000
@@ -129,7 +158,9 @@ async function cachelayerTwo(jsonKey: string, key: string) {
 
   if (!rawData) return null;
 
-  cachedData = JSON.parse(rawData);
+  const parsedData = safeParseJson(rawData);
+  if (!isCacheRecord(parsedData)) return null;
+  cachedData = parsedData;
   const entry = cachedData[jsonKey];
   if (!entry) return null;
 
@@ -151,7 +182,9 @@ async function cachelayerOne(jsonKey: string, key: string) {
   const rawData = localStorage.getItem(key);
   if (!rawData) return null;
 
-  cachedData = JSON.parse(rawData);
+  const parsedData = safeParseJson(rawData);
+  if (!isCacheRecord(parsedData)) return null;
+  cachedData = parsedData;
 
   Object.keys(cachedData).forEach((element) => {
     const expires_at = cachedData[element].expires;
@@ -160,6 +193,16 @@ async function cachelayerOne(jsonKey: string, key: string) {
       delete cachedData[element];
     }
   });
+
+  const keys = Object.keys(cachedData);
+
+  if (keys.length > MAX_L1_ENTRIES) {
+    const excess = keys.slice(0, keys.length - MAX_L1_ENTRIES);
+
+    for (const k of excess) {
+      delete cachedData[k];
+    }
+  }
 
   localStorage.setItem(key, JSON.stringify(cachedData));
 
@@ -223,7 +266,7 @@ interface ThemeConfig {
 }
 
 async function resolveTheme(
-  localTheme: string | null,
+  localTheme: ThemeConfig | null,
   themeName: string,
   component: string
 ) {
@@ -231,9 +274,9 @@ async function resolveTheme(
 
   const rawGlobalThemes = await extractFile('../../registry/themes.json');
 
-  const globalThemes: ThemeConfig[] =
+  const globalThemes =
     typeof rawGlobalThemes === 'string'
-      ? JSON.parse(rawGlobalThemes)
+      ? safeParseJson(rawGlobalThemes)
       : rawGlobalThemes;
 
   if (!Array.isArray(globalThemes)) return null;
