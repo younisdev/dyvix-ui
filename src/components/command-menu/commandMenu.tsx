@@ -335,7 +335,13 @@ const DyvixCommandMenu = React.forwardRef<
       },
       {
         scope: internalRef,
-        dependencies: [currentAnimation, theme ?? null, status, timeline, visibility]
+        dependencies: [
+          currentAnimation,
+          theme ?? null,
+          status,
+          timeline,
+          visibility
+        ]
       }
     );
     React.useEffect(() => {
