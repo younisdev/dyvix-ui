@@ -111,26 +111,31 @@ const DyvixInput = React.forwardRef<HTMLDivElement, DyvixInputProps>(
     };
 
     function handleBlur(e: React.FocusEvent<HTMLInputElement>) {
+      if (disabled) return;
       if (typeof onBlur === 'function') {
         onBlur(e);
       }
     }
     function handleFocus(e: React.FocusEvent<HTMLInputElement>) {
+      if (disabled) return;
       if (typeof onFocus === 'function') {
         onFocus(e);
       }
     }
     function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+      if (disabled) return;
       if (typeof onChange === 'function') {
         onChange(e);
       }
     }
     function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+      if (disabled) return;
       if (typeof onKeyDown === 'function') {
         onKeyDown(e);
       }
     }
     function handleKeyUp(e: React.KeyboardEvent<HTMLInputElement>) {
+      if (disabled) return;
       if (typeof onKeyUp === 'function') {
         onKeyUp(e);
       }
