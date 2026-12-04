@@ -18,7 +18,7 @@ vi.mock('@gsap/react', () => ({
   useGSAP: vi.fn()
 }));
 
-vi.mock('./validation', () => ({
+vi.mock('../src/components/command-menu/validation', () => ({
   ValidateCommandMenu: vi.fn(
     async (_commands, _animation, theme, setConfig) => {
       setConfig({
@@ -143,7 +143,7 @@ describe('DyvixCommandMenu Test', () => {
     });
   });
 
-  it('applies background, color, and CSS variable overrides to wrapper', () => {
+  it('applies background, color, and CSS variable overrides to wrapper', async () => {
     const { container } = render(
       <DyvixCommandMenu
         background="#111827"
@@ -151,13 +151,14 @@ describe('DyvixCommandMenu Test', () => {
         overrides={{ '--dyvix-command-menu-border-radius': '8px' }}
       />
     );
-
-    const wrapper = container.querySelector('.dyvix-command-menu-wrapper');
-    expect(wrapper).toBeInTheDocument();
-    expect(wrapper).toHaveStyle({
-      '--dyvix-command-menu-bg': '#111827',
-      '--dyvix-command-menu-color': '#f9fafb',
-      '--dyvix-command-menu-border-radius': '8px'
+    await waitFor(() => {
+      const wrapper = container.querySelector('.dyvix-command-menu-wrapper');
+      expect(wrapper).toBeInTheDocument();
+      expect(wrapper).toHaveStyle({
+        '--dyvix-command-menu-bg': '#111827',
+        '--dyvix-command-menu-color': '#f9fafb',
+        '--dyvix-command-menu-border-radius': '8px'
+      });
     });
   });
 
