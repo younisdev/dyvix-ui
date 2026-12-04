@@ -3,6 +3,9 @@
   width: var(--dyvix-button-width, fit-content);
   height: var(--dyvix-button-height, fit-content);
 }
+.dyvix-button-wrapper[data-disabled='true'] {
+  cursor: var(--dyvix-button-disabled-cursor, not-allowed);
+}
 .dyvix-button {
   position: relative;
   display: inline-flex;
@@ -28,6 +31,23 @@
 }
 .dyvix-button:active {
   transform: var(--dyvix-button-active-transform, translateY(2px));
+}
+.dyvix-button:not(:disabled) {
+  cursor: pointer;
+}
+
+.dyvix-button:not(:disabled):hover {
+  transform: var(--dyvix-button-hover-transform, translateY(-1px));
+}
+
+.dyvix-button:not(:disabled):active {
+  transform: var(--dyvix-button-active-transform, translateY(2px));
+}
+
+.dyvix-button:disabled,
+.dyvix-button[aria-disabled='true'] {
+  opacity: var(--dyvix-button-disabled-opacity, 0.5);
+  pointer-events: none;
 }
 
 .dyvix-button-default {

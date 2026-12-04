@@ -18,6 +18,7 @@ const DyvixButton = React.forwardRef<HTMLDivElement, DyvixButtonProps>(
       theme,
       background,
       color,
+      disabled,
       onClick,
       style,
       timeline,
@@ -43,6 +44,7 @@ const DyvixButton = React.forwardRef<HTMLDivElement, DyvixButtonProps>(
     const currentTheme = (configs as any)['theme'];
     const currentAnimation = animation ? (configs as any)['animation'] : null;
     function handleClick(e: React.MouseEvent<HTMLButtonElement>) {
+      if (disabled) return;
       if (typeof onClick === 'function') {
         onClick(e);
       }
@@ -107,6 +109,7 @@ const DyvixButton = React.forwardRef<HTMLDivElement, DyvixButtonProps>(
         currentTheme?.class,
         className
       ),
+      'aria-disabled': disabled,
       style: {
         ...splitElementStyles
       }
@@ -126,9 +129,10 @@ const DyvixButton = React.forwardRef<HTMLDivElement, DyvixButtonProps>(
         className="dyvix-button-wrapper"
         ref={internalRef}
         {...wrapperProps}
+        data-disabled={disabled ? 'true' : undefined}
         style={combinedWrapperStyle}
       >
-        <button {...props} onClick={handleClick}>
+        <button {...props} disabled={disabled} onClick={handleClick}>
           {children}
         </button>
       </div>

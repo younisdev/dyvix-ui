@@ -66,6 +66,8 @@ export interface DyvixButtonBaseOverride {
   '--dyvix-button-active-color'?: string & {};
   '--dyvix-button-active-border-radius'?:
     '0px' | '4px' | '6px' | '8px' | '9999px' | (string & {});
+  '--dyvix-button-disabled-cursor'?: 'not-allowed' | (string & {});
+  '--dyvix-button-disabled-opacity'?: 0.5 | (string & {});
 }
 
 export interface DyvixButtonWrapperOverride {

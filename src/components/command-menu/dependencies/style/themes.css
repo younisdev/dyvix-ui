@@ -403,7 +403,7 @@
 }
 .dyvix-command-menu-neon:hover {
   color: var(--dyvix-command-menu-hover-color, #f8fdff);
-  border-width: 0px;
+  border-width: var(--dyvix-command-menu-hover-border-width, 0px);
   border-color: var(--dyvix-command-menu-hover-border-color, transparent);
   border-radius: var(--dyvix-command-menu-hover-border-radius, 1.1rem);
   background: var(

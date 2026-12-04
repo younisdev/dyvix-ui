@@ -16,7 +16,9 @@
     "--dyvix-button-active-border-width": "0px || 1px || 2px || string",
     "--dyvix-button-active-border-style": "solid || dashed || string || none",
     "--dyvix-button-active-color": "color || string",
-    "--dyvix-button-active-border-radius": "0px || 4px || 6px || 8px || 9999px || string"
+    "--dyvix-button-active-border-radius": "0px || 4px || 6px || 8px || 9999px || string",
+    "--dyvix-button-disabled-cursor": "not-allowed || string",
+    "--dyvix-button-disabled-opacity": "0.5 || string"
   },
   "default": {
     "--dyvix-button-bg": "color || transparent || string",
