@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { DyvixLabel } from '../src';
 
 vi.mock('gsap', () => ({
@@ -17,16 +17,14 @@ vi.mock('@gsap/react', () => ({
   useGSAP: vi.fn()
 }));
 
-vi.mock('./validation', () => ({
-  ValidateCommandMenu: vi.fn(
-    async (_commands, _animation, theme, setConfig) => {
-      setConfig({
-        theme: theme ? { class: `dyvix-label-${theme.toLowerCase()}` } : null,
-        animation: { 'default-duration': 0.3, ease: 'power2.out' }
-      });
-      return { status: 'ok' };
-    }
-  )
+vi.mock('../src/components/label/validation', () => ({
+  Validatelbl: vi.fn(async (_animation, theme, setConfig) => {
+    setConfig({
+      theme: theme ? { class: `dyvix-label-${theme.toLowerCase()}` } : null,
+      animation: { 'default-duration': 0.3, ease: 'power2.out' }
+    });
+    return { status: 'ok' };
+  })
 }));
 
 describe('DyvixLabel Test', () => {
@@ -49,13 +47,15 @@ describe('DyvixLabel Test', () => {
       </DyvixLabel>
     );
 
-    const lbl = await screen.findByText('Test');
-    const wrapper = lbl.closest('.dyvix-label-wrapper');
+    await waitFor(async () => {
+      const lbl = await screen.findByText('Test');
+      const wrapper = lbl.closest('.dyvix-label-wrapper');
 
-    expect(wrapper).toHaveStyle({
-      '--dyvix-label-bg': '#111827',
-      '--dyvix-label-color': '#f9fafb',
-      '--dyvix-label-border-radius': '8px'
+      expect(wrapper).toHaveStyle({
+        '--dyvix-label-bg': '#111827',
+        '--dyvix-label-color': '#f9fafb',
+        '--dyvix-label-border-radius': '8px'
+      });
     });
   });
 
@@ -74,7 +74,7 @@ describe('DyvixLabel Test', () => {
       </>
     );
 
-    const lbl = await screen.findByLabelText('Test');
+    const lbl = await screen.findByText('Test');
     expect(lbl).toHaveAttribute('for', 'tst-input');
   });
 });
