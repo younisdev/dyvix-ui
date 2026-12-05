@@ -300,7 +300,10 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
   const geometryBuffer =
     currentTheme?.radiused || !currentTheme ? (2.5 * fields?.length) / 3 : 0;
   TOTAL_HEIGHT += geometryBuffer * 16;
-  const isMobile = window.matchMedia('(max-width: 768px)').matches;
+  const isMobile =
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(max-width: 768px)').matches
+      : false;
   const dynamicHeight = isMobile
     ? `min(${TOTAL_HEIGHT}px, 95vh)`
     : `${TOTAL_HEIGHT}px`;
@@ -346,7 +349,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
 
   title = modalSteps[currentStep]?.title || title;
 
-  if (currentPreset) {
+  if (currentPreset && !title) {
     title = currentPreset['default-title'] || title;
   }
   React.useEffect(() => {
