@@ -136,7 +136,8 @@ export default defineConfig({
               },
               { text: 'Overrides', link: 'components/command-menu/overrides' }
             ]
-          }
+          },
+          { text: 'Context Menu', link: 'components/context-menu/context-menu' }
         ]
       }
     ],
