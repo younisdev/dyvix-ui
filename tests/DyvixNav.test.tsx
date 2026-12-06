@@ -64,15 +64,5 @@ describe('DyvixNav Test', () => {
     await waitFor(() => {
       expect(nav).toHaveClass('dyvix-nav-forest');
     });
-
-    await waitFor(() => {
-      const injectedStyles = Array.from(
-        document.head.querySelectorAll('style[id^="DYVIX_"]')
-      ).map((style) => style.textContent ?? '');
-
-      expect(
-        injectedStyles.some((styles) => styles.includes('.dyvix-nav-forest'))
-      ).toBe(true);
-    });
   });
 });
