@@ -284,7 +284,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
     radio: 65
   };
   const ROW_GAP = 25;
-  const BASEHEIGHT = 210; // Ceiling space + Floor space combined
+  const BASEHEIGHT = 175; // Ceiling space + Floor space combined
   const safeField = fields || [];
 
   let TOTAL_HEIGHT =
@@ -516,7 +516,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
           >
             {currentType?.closable && (
               <button
-                className="modal-close-btn"
+                className="dyvix-modal-close"
                 type="button"
                 onClick={() => handleModalClose()}
                 aria-label="Close modal"
@@ -696,21 +696,31 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
                     return (
                       <div className="dyvix-field-wrapper" key={name}>
                         {elementDef!['requires-options'] && Tag === 'select' ? (
-                          <Tag defaultValue="" key={j} {...tagProps}>
-                            <option disabled value="">
-                              {field.placeholder[j]}
-                            </option>
-                            {options?.map((opt, index) => (
-                              <option
-                                role="option"
-                                key={index}
-                                value={opt}
-                                tabIndex={index}
-                              >
-                                {opt}
-                              </option>
-                            ))}
-                          </Tag>
+                          (() => {
+                            // strip the element from any value props
+                            const {
+                              value: _value,
+                              defaultValue: _defaultValue,
+                              ...safeTagProps
+                            } = tagProps as Record<string, unknown>;
+                            return (
+                              <Tag defaultValue="" key={j} {...safeTagProps}>
+                                <option disabled value="">
+                                  {field.placeholder[j]}
+                                </option>
+                                {options?.map((opt, index) => (
+                                  <option
+                                    role="option"
+                                    key={index}
+                                    value={opt}
+                                    tabIndex={index}
+                                  >
+                                    {opt}
+                                  </option>
+                                ))}
+                              </Tag>
+                            );
+                          })()
                         ) : field.type === 'radio' ? (
                           <div
                             key={j}
