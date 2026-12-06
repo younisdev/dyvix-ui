@@ -26,7 +26,7 @@
   display: flex;
   flex-direction: column;
   position: relative;
-  padding: var(--dyvix-modal-padding, 0);
+  padding: var(--dyvix-modal-padding, 1rem 0.6rem);
   color: var(--dyvix-modal-color, white);
   backdrop-filter: var(--dyvix-modal-backdrop-filter, blur(1px));
   letter-spacing: var(--dyvix-modal-letter-spacing, 0.05em);
@@ -107,7 +107,7 @@
   width: 100%;
 }
 .grouped-elements:first-of-type {
-  margin-top: 4rem;
+  margin-top: 2rem;
 }
 .dyvix-modal input,
 .dyvix-modal textarea,
@@ -204,7 +204,7 @@
   min-height: 2.8rem;
 }
 .dyvix-modal-wrapper .dyvix-modal .dyvix-button-wrapper {
-  margin: auto auto 2rem auto;
+  margin: auto;
   height: 2.8rem;
   flex: 0;
   min-height: 2.8rem;
@@ -260,7 +260,7 @@
   background: var(--dyvix-modal-button-active-bg, #1a1a1b);
   color: var(--dyvix-modal-button-active-color, #efdddd);
 }
-.modal-close-btn {
+.dyvix-modal-close {
   position: absolute;
   top: 1rem;
   right: 1rem;
@@ -279,7 +279,7 @@
     color 0.2s,
     background 0.2s;
 }
-.modal-close-btn:hover {
+.dyvix-modal-close:hover {
   color: inherit;
   background: color-mix(in srgb, currentColor 12%, transparent);
 }
@@ -396,10 +396,10 @@
 }
 .grouped-elements:has(.dyvix-file-wrapper) {
   flex-direction: row;
-  align-items: stretch;
+  align-items: center;
   width: 80%;
   max-width: 100%;
-  min-height: 42px;
+  min-height: 0;
   height: auto;
   max-height: 50px;
 }
