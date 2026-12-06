@@ -620,10 +620,9 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
                         : field.options
                       : [];
                     const fieldError = errors[name];
-                    const ErrorId =
-                      `${id && id !== '!/' ? id : field.placeholder[j]}-error`
-                        .toLowerCase()
-                        .replace(/[^a-z0-9-]/g, '-');
+                    const ErrorId = `${id ? id : field.placeholder[j]}-error`
+                      .toLowerCase()
+                      .replace(/[^a-z0-9-]/g, '-');
                     const tagProps = {
                       className:
                         `dyvix-modal-element ` + elementDef?.['default-class'],
@@ -638,7 +637,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
                       },
                       [valTarget]: val,
                       ...ariaAttributes,
-                      ...(id && id !== '!/' && { id: id }),
+                      ...(id && { id: id }),
                       ...(elementDef?.['is_custom'] && { animation: null }),
                       ...(elementDef?.['supports-placeholder'] && {
                         placeholder: field.placeholder[j],
@@ -659,7 +658,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
                       }),
                       ...(elementDef?.tag === 'DyvixSelect' && {
                         elements: options,
-                        animation: '!/',
+                        animation: null,
                         className: 'dyvix-modal-element'
                       }),
                       ...(ErrorId && {
@@ -720,38 +719,45 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
                             aria-label={field.placeholder?.[j]}
                             style={themeTextStyle}
                           >
-                            {field.placeholder?.[j] &&
-                              field.placeholder[j] !== '!/' && (
-                                <DyvixLabel
-                                  className="modal-radio-legend"
-                                  animation={null}
-                                  theme={theme as DyvixLabelThemes}
-                                >
-                                  {field.placeholder[j]}
-                                </DyvixLabel>
-                              )}
-                            {options?.map((opt, index) => (
+                            {field.placeholder?.[j] && (
                               <DyvixLabel
-                                key={index}
-                                className="modal-radio-label"
+                                className="modal-radio-legend"
                                 animation={null}
                                 theme={theme as DyvixLabelThemes}
                               >
-                                <input
-                                  type="radio"
-                                  className="modal-radio"
-                                  name={name}
-                                  value={opt}
-                                  checked={data[name] === opt}
-                                  onChange={() =>
-                                    handleInputChange(name, String(opt))
-                                  }
-                                  {...(id &&
-                                    id !== '!/' && { id: `${id}-${index}` })}
-                                />
-                                {opt}
+                                {field.placeholder[j]}
                               </DyvixLabel>
-                            ))}
+                            )}
+                            {options?.map((opt, index) => {
+                              const optionValue = String(opt);
+
+                              return (
+                                <DyvixLabel
+                                  key={index}
+                                  className="modal-radio-label"
+                                  animation={null}
+                                  theme={theme as DyvixLabelThemes}
+                                >
+                                  <input
+                                    type="radio"
+                                    className=".dyvix-modal-radio"
+                                    name={name}
+                                    value={optionValue}
+                                    checked={
+                                      String(data[name] ?? '') === optionValue
+                                    }
+                                    onChange={(e) =>
+                                      handleInputChange(
+                                        name,
+                                        e.currentTarget.value
+                                      )
+                                    }
+                                    {...(id && { id: `${id}-${index}` })}
+                                  />
+                                  {opt}
+                                </DyvixLabel>
+                              );
+                            })}
                           </div>
                         ) : field.type === 'checkbox' ? (
                           <label
