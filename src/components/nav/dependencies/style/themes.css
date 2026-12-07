@@ -626,3 +626,89 @@
   background: #38bdf8;
   box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
 }
+.dyvix-nav-midnight {
+  background: var(
+    --dyvix-nav-bg,
+    radial-gradient(circle at center, #00024d 0%, #000000 100%)
+  );
+  border-width: var(--dyvix-nav-border-width, 1px);
+  border-style: var(--dyvix-nav-border-style, solid);
+  border-color: var(--dyvix-nav-border-color, rgba(112, 168, 247, 0.3));
+  border-radius: var(--dyvix-nav-border-radius, 2rem);
+  color: var(--dyvix-nav-color, #c8d8f8);
+  --dyvix-nav-focus: rgb(112, 168, 247);
+  box-shadow: var(
+    --dyvix-nav-box-shadow,
+    0 0 40px 5px rgba(99, 102, 241, 0.2),
+    inset 0 0 15px rgba(112, 168, 247, 0.1)
+  );
+  -webkit-box-shadow: var(
+    --dyvix-nav-box-shadow,
+    0 0 40px 5px rgba(99, 102, 241, 0.2),
+    inset 0 0 15px rgba(112, 168, 247, 0.1)
+  );
+  -moz-box-shadow: var(
+    --dyvix-nav-box-shadow,
+    0 0 40px 5px rgba(99, 102, 241, 0.2),
+    inset 0 0 15px rgba(112, 168, 247, 0.1)
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: var(
+    --dyvix-nav-transition,
+    box-shadow 0.5s cubic-bezier(0.17, 0.88, 0.3, 1.67),
+    -webkit-box-shadow 0.5s cubic-bezier(0.17, 0.88, 0.3, 1.67),
+    -moz-box-shadow 0.5s cubic-bezier(0.17, 0.88, 0.3, 1.67),
+    border-color 0.3s ease-in-out,
+    transform 0.5s cubic-bezier(0.17, 0.88, 0.3, 1.67)
+  );
+  font-family: var(--dyvix-nav-font-family, inherit);
+  font-size: var(--dyvix-nav-font-size, inherit);
+  font-weight: var(--dyvix-nav-font-weight, inherit);
+}
+.dyvix-nav-midnight:hover {
+  background: var(
+    --dyvix-nav-hover-bg,
+    radial-gradient(circle at 40% 40%, #000375 0%, #000000 100%)
+  );
+  border-width: var(--dyvix-nav-hover-border-width, 1px);
+  border-style: var(--dyvix-nav-hover-border-style, solid);
+  border-color: var(--dyvix-nav-hover-border-color, rgba(112, 168, 247, 0.6));
+  border-radius: var(--dyvix-nav-hover-border-radius, 2rem);
+  color: var(--dyvix-nav-hover-color, #c8d8f8);
+  box-shadow: var(
+    --dyvix-nav-hover-box-shadow,
+    0 0 60px 10px rgba(99, 102, 241, 0.4),
+    inset 0 0 20px rgba(112, 168, 247, 0.2)
+  );
+  -webkit-box-shadow: var(
+    --dyvix-nav-hover-box-shadow,
+    0 0 60px 10px rgba(99, 102, 241, 0.4),
+    inset 0 0 20px rgba(112, 168, 247, 0.2)
+  );
+  -moz-box-shadow: var(
+    --dyvix-nav-hover-box-shadow,
+    0 0 60px 10px rgba(99, 102, 241, 0.4),
+    inset 0 0 20px rgba(112, 168, 247, 0.2)
+  );
+  transform: var(--dyvix-nav-hover-transform, translateY(-1px) scale(1.005));
+}
+.dyvix-nav-midnight .dyvix-nav-brand {
+  color: var(--dyvix-nav-brand-color, #c8d8f8);
+  text-shadow:
+    0 0 8px rgba(112, 168, 247, 0.5),
+    0 0 22px rgba(99, 102, 241, 0.35);
+}
+.dyvix-nav-midnight .dyvix-nav-brand:hover {
+  color: var(--dyvix-nav-brand-hover-color, #a0c4ff);
+}
+.dyvix-nav-midnight .dyvix-nav-link {
+  color: var(--dyvix-nav-link-color, rgba(112, 168, 247, 0.85));
+}
+.dyvix-nav-midnight .dyvix-nav-link:hover {
+  color: var(--dyvix-nav-link-hover-color, #a0c4ff);
+}
+.dyvix-nav-midnight .dyvix-nav-link::after {
+  background: rgba(99, 102, 241, 0.9);
+  box-shadow: 0 0 8px rgba(112, 168, 247, 0.7);
+}
