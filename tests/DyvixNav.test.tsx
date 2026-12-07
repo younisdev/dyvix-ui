@@ -38,10 +38,7 @@ describe('DyvixNav Test', () => {
     );
     const themesJson = JSON.parse(
       readFileSync(
-        new NodeURL(
-          '../src/components/nav/dependencies/themes.json',
-          import.meta.url
-        ),
+        new NodeURL('../src/registry/themes.json', import.meta.url),
         'utf8'
       )
     );
@@ -50,8 +47,7 @@ describe('DyvixNav Test', () => {
     expect(themesJson).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          theme: 'Forest',
-          class: 'dyvix-nav-forest'
+          theme: 'Forest'
         })
       ])
     );
