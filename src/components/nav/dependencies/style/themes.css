@@ -626,3 +626,85 @@
   background: #38bdf8;
   box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
 }
+.dyvix-nav-forest {
+  background: var(
+    --dyvix-nav-bg,
+    radial-gradient(
+      circle,
+      rgba(31, 59, 44, 1) 14%,
+      rgba(31, 59, 44, 1) 24%,
+      rgba(75, 58, 42, 1) 71%
+    )
+  );
+  border-width: var(--dyvix-nav-border-width, 3px);
+  border-style: var(--dyvix-nav-border-style, double);
+  border-color: var(--dyvix-nav-border-color, #86a86b);
+  border-radius: var(--dyvix-nav-border-radius, 2rem);
+  color: var(--dyvix-nav-color, #d9f2c4);
+  box-shadow: var(
+    --dyvix-nav-box-shadow,
+    inset 0px 0px 30px 10px rgba(163, 236, 101, 0.22)
+  );
+  -webkit-box-shadow: var(
+    --dyvix-nav-box-shadow,
+    inset 0px 0px 30px 10px rgba(163, 236, 101, 0.22)
+  );
+  -moz-box-shadow: var(
+    --dyvix-nav-box-shadow,
+    inset 0px 0px 30px 10px rgba(163, 236, 101, 0.22)
+  );
+  transition: var(
+    --dyvix-nav-transition,
+    transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease
+  );
+  font-family: var(--dyvix-nav-font-family, inherit);
+  font-size: var(--dyvix-nav-font-size, inherit);
+  font-weight: var(--dyvix-nav-font-weight, inherit);
+}
+.dyvix-nav-forest:hover {
+  border-color: var(--dyvix-nav-hover-border-color, #a3ec65);
+  color: var(--dyvix-nav-hover-color, #e9f8dc);
+  transform: var(--dyvix-nav-hover-transform, skewX(-1deg) scale(1.005));
+  box-shadow: var(
+    --dyvix-nav-hover-box-shadow,
+    inset 0px 0px 50px 15px rgba(163, 236, 101, 0.38)
+  );
+  -webkit-box-shadow: var(
+    --dyvix-nav-hover-box-shadow,
+    inset 0px 0px 50px 15px rgba(163, 236, 101, 0.38)
+  );
+  -moz-box-shadow: var(
+    --dyvix-nav-hover-box-shadow,
+    inset 0px 0px 50px 15px rgba(163, 236, 101, 0.38)
+  );
+  background: var(
+    --dyvix-nav-hover-bg,
+    radial-gradient(
+      circle,
+      rgba(31, 59, 44, 1) 14%,
+      rgba(31, 59, 44, 1) 24%,
+      rgba(75, 58, 42, 1) 71%
+    )
+  );
+}
+.dyvix-nav-forest .dyvix-nav-brand {
+  color: var(--dyvix-nav-brand-color, #d9f2c4);
+  text-shadow:
+    0 0 8px rgba(163, 236, 101, 0.45),
+    0 0 20px rgba(75, 58, 42, 0.4);
+}
+.dyvix-nav-forest .dyvix-nav-brand:hover {
+  color: var(--dyvix-nav-brand-hover-color, #a3ec65);
+}
+.dyvix-nav-forest .dyvix-nav-link {
+  color: var(--dyvix-nav-link-color, rgba(217, 242, 196, 0.72));
+}
+.dyvix-nav-forest .dyvix-nav-link:hover {
+  color: var(--dyvix-nav-link-hover-color, #a3ec65);
+}
+.dyvix-nav-forest .dyvix-nav-link::after {
+  background: #86a86b;
+  box-shadow: 0 0 8px rgba(163, 236, 101, 0.65);
+}
