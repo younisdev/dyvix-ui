@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { URL as NodeURL } from 'node:url';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { DyvixNav } from '../src';
@@ -30,12 +30,18 @@ describe('DyvixNav Test', () => {
 
   it('accepts the Forest theme and applies its class and styles', async () => {
     const themesCss = readFileSync(
-      resolve(__dirname, '../src/components/nav/dependencies/style/themes.css'),
+      new NodeURL(
+        '../src/components/nav/dependencies/style/themes.css',
+        import.meta.url
+      ),
       'utf8'
     );
     const themesJson = JSON.parse(
       readFileSync(
-        resolve(__dirname, '../src/components/nav/dependencies/themes.json'),
+        new NodeURL(
+          '../src/components/nav/dependencies/themes.json',
+          import.meta.url
+        ),
         'utf8'
       )
     );
