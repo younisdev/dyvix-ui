@@ -4,7 +4,7 @@ export const GuardStatus = {
   Log: 'log',
   Success: 'success'
 } as const;
-const PREFIX = '[DyvixUI]';
+const PREFIX = '[Dyvix UI]';
 
 type statusType = (typeof GuardStatus)[keyof typeof GuardStatus];
 export function EvaluateFailure(message: string, status: statusType) {

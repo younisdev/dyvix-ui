@@ -292,7 +292,7 @@ export function validateElements(elements: NormalizedDyvixModalElements[]) {
     if (element.amount < 1 || element.amount > 3) {
       return {
         status: GuardStatus.Error,
-        error: 'Element amount should be positive and less than 3.'
+        error: 'Element amount should be between 1 and 3.'
       };
     } else if (element.amount > 1) {
       if (

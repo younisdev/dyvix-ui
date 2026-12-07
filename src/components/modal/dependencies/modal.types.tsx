@@ -152,7 +152,7 @@ export interface DyvixModalElements {
   name: string[] | string;
   validation?: DyvixModalValidatorsWithRegex[] | DyvixModalValidatorsWithRegex;
   match?: string[] | string;
-  options?: string[] | string[][];
+  options?: (string | number)[] | (string | number)[][];
 }
 
 export interface NormalizedDyvixModalElements extends Omit<
