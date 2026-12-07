@@ -18,7 +18,7 @@ vi.mock('@gsap/react', () => ({
   useGSAP: vi.fn()
 }));
 
-describe('DyvixNav Test', () => {
+describe('DyvixNav Midnight theme', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
