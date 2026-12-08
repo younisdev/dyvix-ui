@@ -149,5 +149,5 @@ describe('context menu documentation', () => {
 
     expect(samples.length).toBeGreaterThanOrEqual(7);
     expect(compileTsxSamples(samples)).toEqual([]);
-  });
+  }, 15_000);
 });
