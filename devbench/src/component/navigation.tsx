@@ -3,7 +3,7 @@ import { DyvixNav } from '../../../src';
 export function NavTest() {
   return (
     <>
-      <DyvixNav animation="flip" theme="Ocean">
+      <DyvixNav animation="flip" theme="Forest">
         <DyvixNav.Brand href="/">GOO</DyvixNav.Brand>
         <DyvixNav.Menu>
           <DyvixNav.Link href="/docs">Docs</DyvixNav.Link>
