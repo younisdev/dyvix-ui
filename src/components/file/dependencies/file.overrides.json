@@ -11,7 +11,9 @@
     "--dyvix-file-hover-transform": "none || translateY(-1px) || scale(1.02) || string",
     "--dyvix-file-hover-border-width": "0px || 1px || 2px || string",
     "--dyvix-file-hover-border-style": "solid || dashed || string || none",
-    "--dyvix-file-hover-border-radius": "0px || 4px || 6px || 8px || 9999px || string"
+    "--dyvix-file-hover-border-radius": "0px || 4px || 6px || 8px || 9999px || string",
+    "--dyvix-file-disabled-cursor": "not-allowed || string",
+    "--dyvix-file-disabled-opacity": "0.5 || string"
   },
   "default": {
     "--dyvix-file-bg": "color || transparent || string",
