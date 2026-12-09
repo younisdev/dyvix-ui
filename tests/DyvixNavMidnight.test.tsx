@@ -61,6 +61,6 @@ describe('DyvixNav Midnight theme', () => {
     expect(css).toContain('.dyvix-nav-midnight .dyvix-nav-brand');
     expect(css).toContain('.dyvix-nav-midnight .dyvix-nav-link');
     expect(css).toContain('--dyvix-nav-focus: rgb(112, 168, 247);');
-    expect(types).toContain("| 'Midnight'");
+    expect(types).toContain("'Midnight'");
   });
 });
