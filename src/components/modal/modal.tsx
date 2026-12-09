@@ -284,7 +284,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
     radio: 65
   };
   const ROW_GAP = 25;
-  const BASEHEIGHT = 175; // Ceiling space + Floor space combined
+  const BASEHEIGHT = 192; // Ceiling space + Floor space combined
   const safeField = fields || [];
 
   let TOTAL_HEIGHT =
