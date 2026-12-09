@@ -21,9 +21,7 @@ vi.mock('@gsap/react', async () => {
       cb: () => void,
       deps?: unknown[] | { dependencies?: unknown[] }
     ) => {
-      const depArray = Array.isArray(deps)
-  ? deps
-  : (deps?.dependencies ?? []);
+      const depArray = Array.isArray(deps) ? deps : (deps?.dependencies ?? []);
       React.useEffect(() => {
         cb();
       }, depArray);
