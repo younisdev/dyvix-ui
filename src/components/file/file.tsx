@@ -12,6 +12,7 @@ const DyvixFile = React.forwardRef<HTMLDivElement, DyvixFileProps>(
   (
     {
       label = 'Upload File',
+      disabled,
       animation,
       className,
       theme,
@@ -43,6 +44,8 @@ const DyvixFile = React.forwardRef<HTMLDivElement, DyvixFileProps>(
     const instanceId = React.useId();
 
     function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+      if (disabled) return;
+
       const files = e.target.files;
       let displayName: string = '';
       const maxLength = 16;
@@ -131,7 +134,10 @@ const DyvixFile = React.forwardRef<HTMLDivElement, DyvixFileProps>(
           gsap.fromTo(internalRef.current, currentAnimation.from, toVars);
         }
       },
-      { scope: internalRef, dependencies: [currentAnimation, currentTheme] }
+      {
+        scope: internalRef,
+        dependencies: [currentAnimation, currentTheme, timeline]
+      }
     );
     const { style: splitElementStyles, ...restElementProps } = elementProps;
 
@@ -145,6 +151,7 @@ const DyvixFile = React.forwardRef<HTMLDivElement, DyvixFileProps>(
       style: {
         ...splitElementStyles
       },
+      'aria-disabled': disabled,
       ...restElementProps
     };
 
@@ -162,6 +169,7 @@ const DyvixFile = React.forwardRef<HTMLDivElement, DyvixFileProps>(
         ref={internalRef}
         {...wrapperProps}
         style={combinedWrapperStyle}
+        data-disabled={disabled ? 'true' : undefined}
       >
         <label {...props} htmlFor={`file-upload-${instanceId}`}>
           <div className="dyvix-file-ui">
@@ -169,11 +177,12 @@ const DyvixFile = React.forwardRef<HTMLDivElement, DyvixFileProps>(
             <p>{file !== null ? file : label}</p>
           </div>
           <input
+            disabled={disabled}
             type="file"
             className="dyvix-file-hidden"
             id={`file-upload-${instanceId}`}
             accept={accept}
-            onChange={(e) => handleFileChange(e)}
+            onChange={handleFileChange}
             {...(multiple && { multiple })}
           />
         </label>

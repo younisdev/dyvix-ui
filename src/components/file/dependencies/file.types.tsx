@@ -54,6 +54,8 @@ export interface DyvixFileBaseOverride {
     'solid' | 'dashed' | (string & {}) | 'none';
   '--dyvix-file-hover-border-radius'?:
     '0px' | '4px' | '6px' | '8px' | '9999px' | (string & {});
+  '--dyvix-file-disabled-cursor'?: 'not-allowed' | (string & {});
+  '--dyvix-file-disabled-opacity'?: 0.5 | (string & {});
 }
 
 export interface DyvixFileDefaultOverride {
