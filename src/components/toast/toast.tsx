@@ -49,7 +49,7 @@ const DyvixToastItem: React.FC<DyvixToastProps> = ({
   }, [duration, status]);
 
   React.useEffect(() => {
-    let timer: number;
+    let timer: undefined | ReturnType<typeof setTimeout>;
 
     if (status === 'active') {
       timer = setTimeout(() => {

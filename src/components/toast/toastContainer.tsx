@@ -16,7 +16,7 @@ const DyvixToastContainer: React.FC<DyvixToastContainerProps> = ({
   position = 'top-right',
   segments = 10,
   duration = 5000,
-  animation = 'zoom'
+  animation
 }) => {
   const [toasts, setToasts] = React.useState<ToastItem[]>([]);
   const [configs, SetConfig] = React.useState({});

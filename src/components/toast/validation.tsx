@@ -3,7 +3,6 @@ import {
   type StateSetter
 } from '../../utils/Smart Json Caching/SJCManager';
 import {
-  EvaluateFailure,
   GuardStatus,
   allowsNull
 } from '../../utils/DyvixGuard';
