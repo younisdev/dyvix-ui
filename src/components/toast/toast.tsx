@@ -27,7 +27,16 @@ const DyvixToastItem: React.FC<DyvixToastProps> = ({
   const currentAnimation = animation || null;
   const currentType = type ? (configs as any)['type'] : null;
   useGSAP(() => {
-    if (!toastRef.current || !currentAnimation) return;
+    if (!toastRef.current) return;
+
+    if (!currentAnimation) {
+      if (status === 'entering') {
+        SetStatus('active');
+      } else if (status === 'leaving') {
+        onClose?.();
+      }
+      return;
+    }
     const tl = gsap.timeline();
 
     if (status === 'entering') {
@@ -49,7 +58,7 @@ const DyvixToastItem: React.FC<DyvixToastProps> = ({
   }, [duration, status]);
 
   React.useEffect(() => {
-    let timer: number;
+    let timer: undefined | ReturnType<typeof setTimeout>;
 
     if (status === 'active') {
       timer = setTimeout(() => {

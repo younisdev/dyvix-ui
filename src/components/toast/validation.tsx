@@ -2,11 +2,7 @@ import {
   ValidateAndLoadJSON,
   type StateSetter
 } from '../../utils/Smart Json Caching/SJCManager';
-import {
-  EvaluateFailure,
-  GuardStatus,
-  allowsNull
-} from '../../utils/DyvixGuard';
+import { GuardStatus, allowsNull } from '../../utils/DyvixGuard';
 import type {
   DyvixToastAnimation,
   DyvixToastPosition,
