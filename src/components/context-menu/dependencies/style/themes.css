@@ -57,3 +57,61 @@
   background: var(--dyvix-context-menu-item-hover-bg, transparent);
   border-radius: var(--dyvix-context-menu-item-hover-border-radius, inherit);
 }
+.dyvix-context-menu-industrial {
+  font-family: var(
+    --dyvix-context-menu-font-family,
+    'Geist',
+    'Consolas',
+    'Monaco',
+    monospace
+  );
+  background: var(--dyvix-context-menu-bg, #0a1429);
+  color: var(--dyvix-context-menu-color, #f8fafc);
+  border-style: var(--dyvix-context-menu-border-style, solid);
+  border-width: var(--dyvix-context-menu-border-width, 1px);
+  border-color: var(--dyvix-context-menu-border-color, #374151);
+  border-radius: var(--dyvix-context-menu-border-radius, 6px);
+  box-shadow: var(
+    --dyvix-context-menu-box-shadow,
+    0 10px 25px -5px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05)
+  );
+  transition: var(
+    --dyvix-context-menu-transition,
+    transform 0.3s ease-in-out,
+    box-shadow 0.4s ease-in-out,
+    border-color 0.2s ease-in-out,
+    background 0.2s ease-in-out
+  );
+  font-size: var(--dyvix-context-menu-font-size, inherit);
+  font-weight: var(--dyvix-context-menu-font-weight, inherit);
+  letter-spacing: var(--dyvix-context-menu-letter-spacing, 0.25px);
+}
+.dyvix-context-menu-industrial:hover {
+  border-color: var(--dyvix-context-menu-hover-border-color, #6a6a6a);
+  box-shadow: var(
+    --dyvix-context-menu-hover-box-shadow,
+    inset 0 0 30px rgba(106, 106, 106, 0.1),
+    0 0 20px rgba(106, 106, 106, 0.15)
+  );
+  background: var(--dyvix-context-menu-hover-bg, #101f39);
+  transform: var(--dyvix-context-menu-hover-transform, scale(1.01));
+  border-radius: var(--dyvix-context-menu-hover-border-radius, 6px);
+}
+.dyvix-context-menu-industrial .dyvix-context-menu-separator {
+  background: var(--dyvix-context-menu-separator-bg, #374151);
+  height: var(--dyvix-context-menu-separator-height, 1px);
+}
+.dyvix-context-menu-industrial .dyvix-context-menu-item {
+  color: var(--dyvix-context-menu-item-color, #f8fafc);
+  background: var(--dyvix-context-menu-item-bg, transparent);
+  border-radius: var(--dyvix-context-menu-item-border-radius, 4px);
+}
+.dyvix-context-menu-industrial .dyvix-context-menu-item:hover {
+  color: var(--dyvix-context-menu-item-hover-color, #e2e8f0);
+  background: var(
+    --dyvix-context-menu-item-hover-bg,
+    rgba(106, 106, 106, 0.15)
+  );
+  border-radius: var(--dyvix-context-menu-item-hover-border-radius, 4px);
+}
