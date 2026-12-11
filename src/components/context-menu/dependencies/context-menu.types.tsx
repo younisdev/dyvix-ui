@@ -98,7 +98,7 @@ export interface DyvixContextMenuSeparatorOverride {
   '--dyvix-context-menu-separator-bg'?: (string & {}) | 'transparent';
 }
 
-export type DyvixContextMenuThemes = 'Singularity';
+export type DyvixContextMenuThemes = 'Singularity' | 'Industrial';
 
 /*--!/--*/
 
