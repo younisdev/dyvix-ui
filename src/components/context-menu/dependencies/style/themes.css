@@ -1,6 +1,6 @@
 .dyvix-context-menu-singularity {
   font-family: var(--dyvix-context-menu-font-family, 'Geist');
-  border-width: var(--dyvix-context-menu-border-width, 4px);
+  border-width: var(--dyvix-context-menu-border-width, 1px);
   border-style: var(--dyvix-context-menu-border-style, solid);
   border-color: var(--dyvix-context-menu-border-color, #3c0349);
   color: var(--dyvix-context-menu-color, white);
@@ -9,9 +9,18 @@
     --dyvix-context-menu-bg,
     radial-gradient(circle, rgba(0, 0, 0, 0.55) 0%, rgba(26, 26, 26, 0.72) 100%)
   );
-  box-shadow: var(--dyvix-context-menu-box-shadow, 0 0 30px #b903e2);
-  -webkit-box-shadow: var(--dyvix-context-menu-box-shadow, 0 0 30px #b903e2);
-  -moz-box-shadow: var(--dyvix-context-menu-box-shadow, 0 0 30px #b903e2);
+  box-shadow: var(
+    --dyvix-context-menu-box-shadow,
+    0 0 18px rgba(185, 3, 226, 0.3)
+  );
+  -webkit-box-shadow: var(
+    --dyvix-context-menu-box-shadow,
+    0 0 18px rgba(185, 3, 226, 0.3)
+  );
+  -moz-box-shadow: var(
+    --dyvix-context-menu-box-shadow,
+    0 0 18px rgba(185, 3, 226, 0.3)
+  );
   transition: var(
     --dyvix-context-menu-transition,
     transform ease-in-out 0.7s,
@@ -24,7 +33,7 @@
   letter-spacing: var(--dyvix-context-menu-letter-spacing, inherit);
 }
 .dyvix-context-menu-singularity:hover {
-  border-width: var(--dyvix-context-menu-hover-border-width, 4px);
+  border-width: var(--dyvix-context-menu-hover-border-width, 1px);
   border-style: var(--dyvix-context-menu-hover-border-style, solid);
   border-color: var(--dyvix-context-menu-hover-border-color, #27032f);
   background: var(
@@ -32,8 +41,11 @@
     radial-gradient(circle, rgba(0, 0, 0, 0.65) 0%, rgba(26, 26, 26, 0.82) 120%)
   );
   border-radius: var(--dyvix-context-menu-hover-border-radius, 1.2rem);
-  box-shadow: var(--dyvix-context-menu-hover-box-shadow, 0 0 50px #b903e2);
-  transform: var(--dyvix-context-menu-hover-transform, scale(1.02));
+  box-shadow: var(
+    --dyvix-context-menu-hover-box-shadow,
+    0 0 24px rgba(185, 3, 226, 0.4)
+  );
+  transform: var(--dyvix-context-menu-hover-transform, scale(1.01));
 }
 .dyvix-context-menu-singularity .dyvix-context-menu-separator {
   background: var(
