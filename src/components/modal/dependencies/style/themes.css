@@ -1,6 +1,6 @@
 .dyvix-modal-singularity {
   font-family: var(--dyvix-modal-font-family, 'Geist');
-  border-width: var(--dyvix-modal-border-width, 4px);
+  border-width: var(--dyvix-modal-border-width, 1px);
   border-style: var(--dyvix-modal-border-style, solid);
   border-color: var(--dyvix-modal-border-color, #3c0349);
   color: var(--dyvix-modal-color, white);
@@ -9,9 +9,15 @@
     --dyvix-modal-bg,
     radial-gradient(circle, #000000 0%, #1a1a1a 100%)
   );
-  box-shadow: var(--dyvix-modal-box-shadow, 0 0 30px #b903e2);
-  -webkit-box-shadow: var(--dyvix-modal-box-shadow, 0 0 30px #b903e2);
-  -moz-box-shadow: var(--dyvix-modal-box-shadow, 0 0 30px #b903e2);
+  box-shadow: var(--dyvix-modal-box-shadow, 0 0 18px rgba(185, 3, 226, 0.3));
+  -webkit-box-shadow: var(
+    --dyvix-modal-box-shadow,
+    0 0 18px rgba(185, 3, 226, 0.3)
+  );
+  -moz-box-shadow: var(
+    --dyvix-modal-box-shadow,
+    0 0 18px rgba(185, 3, 226, 0.3)
+  );
   aspect-ratio: 1 /1;
   transition: var(
     --dyvix-modal-transition,
@@ -24,7 +30,7 @@
   font-weight: var(--dyvix-modal-font-weight, inherit);
 }
 .dyvix-modal-singularity:hover {
-  border-width: var(--dyvix-modal-hover-border-width, 4px);
+  border-width: var(--dyvix-modal-hover-border-width, 1px);
   border-style: var(--dyvix-modal-hover-border-style, solid);
   border-color: var(--dyvix-modal-hover-border-color, #27032f);
   background: var(
@@ -32,15 +38,18 @@
     radial-gradient(circle, #000000 0%, #1a1a1a 120%)
   );
   border-radius: var(--dyvix-modal-hover-border-radius, 50%);
-  box-shadow: var(--dyvix-modal-hover-box-shadow, 0 0 50px #b903e2);
-  transform: var(--dyvix-modal-hover-transform, scale(1.02));
+  box-shadow: var(
+    --dyvix-modal-hover-box-shadow,
+    0 0 24px rgba(185, 3, 226, 0.4)
+  );
+  transform: var(--dyvix-modal-hover-transform, scale(1.01));
 }
 .dyvix-modal-singularity > div > .dyvix-modal-input {
   color: white;
 }
 .dyvix-modal-industrial {
   font-family: var(--dyvix-modal-font-family, 'Geist');
-  border-width: var(--dyvix-modal-border-width, 10px);
+  border-width: var(--dyvix-modal-border-width, 1px);
   border-style: var(--dyvix-modal-border-style, solid);
   border-color: var(--dyvix-modal-border-color, #374151);
   border-radius: var(--dyvix-modal-border-radius, 10px);
@@ -125,11 +134,11 @@
 }
 .dyvix-modal-frost {
   background: var(--dyvix-modal-bg, #ffffff1a);
-  border-width: var(--dyvix-modal-border-width, 5px);
+  border-width: var(--dyvix-modal-border-width, 2px);
   border-style: var(--dyvix-modal-border-style, groove);
   border-color: var(--dyvix-modal-border-color, #ffffff40);
   border-radius: var(--dyvix-modal-border-radius, 20px);
-  backdrop-filter: var(--dyvix-modal-backdrop-filter, blur(50px));
+  backdrop-filter: var(--dyvix-modal-backdrop-filter, blur(16px));
   box-shadow: var(
     --dyvix-modal-box-shadow,
     -6px 2px 51px -7px rgba(213, 255, 248, 1) inset
@@ -155,7 +164,7 @@
   font-weight: var(--dyvix-modal-font-weight, inherit);
 }
 .dyvix-modal-frost:hover {
-  border-width: var(--dyvix-modal-hover-border-width, 8px);
+  border-width: var(--dyvix-modal-hover-border-width, 2px);
   border-style: var(--dyvix-modal-hover-border-style, groove);
   border-color: var(--dyvix-modal-hover-border-color, #f8f8f840);
   transform: var(--dyvix-modal-hover-transform, scale(1.01));
@@ -226,12 +235,7 @@
 .dyvix-modal-neon {
   background: var(
     --dyvix-modal-bg,
-    radial-gradient(
-      circle,
-      rgba(77, 238, 234, 1) 0%,
-      rgba(112, 186, 239, 1) 43%,
-      rgba(240, 0, 255, 1) 100%
-    )
+    radial-gradient(circle, #0f596e 0%, #1e3a8a 43%, #6b1f7a 100%)
   );
   -webkit-box-shadow: var(
     --dyvix-modal-box-shadow,
@@ -251,24 +255,20 @@
     border-radius 0.2s ease-in-out,
     transform 0.3s ease-in-out
   );
+  color: var(--dyvix-modal-color, #f8fafc);
   font-family: var(--dyvix-modal-font-family, inherit);
   font-size: var(--dyvix-modal-font-size, inherit);
   font-weight: var(--dyvix-modal-font-weight, inherit);
-  border-color: var(--dyvix-modal-border-color, none);
+  border-color: var(--dyvix-modal-border-color, rgba(252, 46, 255, 1));
 }
 .dyvix-modal-neon:hover {
   border-radius: var(--dyvix-modal-hover-border-radius, 2rem);
   transform: var(--dyvix-modal-hover-transform, scale(1.01));
-  border-color: var(--dyvix-modal-hover-border-color, none);
+  border-color: var(--dyvix-modal-hover-border-color, rgba(252, 46, 255, 1));
   box-shadow: var(--dyvix-modal-hover-box-shadow, inherit);
   background: var(
     --dyvix-modal-hover-bg,
-    radial-gradient(
-      circle,
-      rgba(77, 238, 234, 1) 0%,
-      rgba(112, 186, 239, 1) 43%,
-      rgba(240, 0, 255, 1) 100%
-    )
+    radial-gradient(circle, #0f596e 0%, #1e3a8a 43%, #6b1f7a 100%)
   );
 }
 .dyvix-modal-aurora {
@@ -276,28 +276,29 @@
     --dyvix-modal-bg,
     linear-gradient(
       90deg,
-      rgba(20, 232, 30, 1) 0%,
-      rgba(0, 234, 141, 1) 21%,
-      rgba(1, 177, 179, 1) 46%,
-      rgba(1, 126, 213, 1) 76%,
-      rgba(181, 61, 255, 1) 100%
+      #14532d 0%,
+      #047857 21%,
+      #0f5f69 46%,
+      #1e40af 76%,
+      #6b21a8 100%
     )
   );
   border-radius: var(--dyvix-modal-border-radius, 2rem);
   border-width: var(--dyvix-modal-border-width, 1px);
   border-style: var(--dyvix-modal-border-style, solid);
   border-color: var(--dyvix-modal-border-color, rgba(255, 255, 255, 0.1));
+  color: var(--dyvix-modal-color, #f8fafc);
   -webkit-box-shadow: var(
     --dyvix-modal-box-shadow,
-    0px 0px 275px 0px rgba(1, 176, 179, 0.9)
+    0px 0px 48px 0px rgba(1, 176, 179, 0.35)
   );
   -moz-box-shadow: var(
     --dyvix-modal-box-shadow,
-    0px 0px 275px 0px rgba(1, 176, 179, 0.9)
+    0px 0px 48px 0px rgba(1, 176, 179, 0.35)
   );
   box-shadow: var(
     --dyvix-modal-box-shadow,
-    0px 0px 275px 0px rgba(1, 176, 179, 0.9)
+    0px 0px 48px 0px rgba(1, 176, 179, 0.35)
   );
   transition: var(
     --dyvix-modal-transition,
@@ -316,26 +317,26 @@
   transform: var(--dyvix-modal-hover-transform, scale(1.01));
   -webkit-box-shadow: var(
     --dyvix-modal-hover-box-shadow,
-    0px 0px 275px 88px rgba(1, 176, 179, 1)
+    0px 0px 56px 8px rgba(1, 176, 179, 0.45)
   );
   -moz-box-shadow: var(
     --dyvix-modal-hover-box-shadow,
-    0px 0px 275px 88px rgba(1, 176, 179, 1)
+    0px 0px 56px 8px rgba(1, 176, 179, 0.45)
   );
   box-shadow: var(
     --dyvix-modal-hover-box-shadow,
-    0px 0px 275px 88px rgba(1, 176, 179, 1)
+    0px 0px 56px 8px rgba(1, 176, 179, 0.45)
   );
   border-color: var(--dyvix-modal-hover-border-color, rgba(255, 255, 255, 0.1));
   background: var(
     --dyvix-modal-hover-bg,
     linear-gradient(
       90deg,
-      rgba(20, 232, 30, 1) 0%,
-      rgba(0, 234, 141, 1) 21%,
-      rgba(1, 177, 179, 1) 46%,
-      rgba(1, 126, 213, 1) 76%,
-      rgba(181, 61, 255, 1) 100%
+      #14532d 0%,
+      #047857 21%,
+      #0f5f69 46%,
+      #1e40af 76%,
+      #6b21a8 100%
     )
   );
 }
@@ -481,7 +482,7 @@
   font-weight: var(--dyvix-modal-font-weight, inherit);
 }
 .dyvix-modal-forest:hover {
-  transform: var(--dyvix-modal-hover-transform, skewX(-5deg) scale(1.05));
+  transform: var(--dyvix-modal-hover-transform, skewX(-2deg) scale(1.02));
   box-shadow: var(
     --dyvix-modal-hover-box-shadow,
     inset 0px 0px 50px 15px rgba(163, 236, 101, 0.5)
