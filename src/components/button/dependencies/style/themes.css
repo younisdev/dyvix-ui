@@ -493,7 +493,10 @@
 .dyvix-button-sunset:active {
   background: var(--dyvix-button-active-bg, #1a0a00);
   transform: var(--dyvix-button-active-transform, translateY(1px) scale(0.97));
-  border-color: var(--dyvix-button-active-border-color, rgba(255, 198, 15, 0.1));
+  border-color: var(
+    --dyvix-button-active-border-color,
+    rgba(255, 198, 15, 0.1)
+  );
   border-width: var(--dyvix-button-active-border-width, inherit);
   border-style: var(--dyvix-button-active-border-style, inherit);
   box-shadow: var(--dyvix-button-active-box-shadow, inherit);

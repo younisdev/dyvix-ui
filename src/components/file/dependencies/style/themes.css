@@ -306,7 +306,7 @@
 .dyvix-file-aurora:hover {
   border-radius: var(--dyvix-file-hover-border-radius, 3rem);
   transform: var(--dyvix-file-hover-transform, scale(1.01));
-  color: #f1f8ff;
+  color: var(--dyvix-file-hover-color, #f1f8ff);
   background-size: 110% 110%;
   -webkit-box-shadow: var(
     --dyvix-file-hover-box-shadow,

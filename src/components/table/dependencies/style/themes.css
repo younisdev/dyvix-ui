@@ -1,7 +1,7 @@
 .dyvix-table-singularity {
   border-radius: var(--dyvix-table-border-radius, 1rem);
   font-family: var(--dyvix-table-font-family, 'Geist');
-  border-width: var(--dyvix-table-border-width, 4px);
+  border-width: var(--dyvix-table-border-width, 1px);
   border-style: var(--dyvix-table-border-style, solid);
   border-color: var(--dyvix-table-border-color, #3c0349);
   color: var(--dyvix-table-color, white);
@@ -10,9 +10,15 @@
     --dyvix-table-bg,
     radial-gradient(circle, #000000 0%, #1a1a1a 100%)
   );
-  box-shadow: var(--dyvix-table-box-shadow, 0 0 30px #b903e2);
-  -webkit-box-shadow: var(--dyvix-table-box-shadow, 0 0 30px #b903e2);
-  -moz-box-shadow: var(--dyvix-table-box-shadow, 0 0 30px #b903e2);
+  box-shadow: var(--dyvix-table-box-shadow, 0 0 18px rgba(185, 3, 226, 0.3));
+  -webkit-box-shadow: var(
+    --dyvix-table-box-shadow,
+    0 0 18px rgba(185, 3, 226, 0.3)
+  );
+  -moz-box-shadow: var(
+    --dyvix-table-box-shadow,
+    0 0 18px rgba(185, 3, 226, 0.3)
+  );
   transition: var(
     --dyvix-table-transition,
     transform ease-in-out 0.7s,
@@ -24,15 +30,18 @@
   font-weight: var(--dyvix-table-font-weight, inherit);
 }
 .dyvix-table-singularity:hover {
-  border-width: var(--dyvix-table-hover-border-width, 4px);
+  border-width: var(--dyvix-table-hover-border-width, 1px);
   border-style: var(--dyvix-table-hover-border-style, solid);
   border-color: var(--dyvix-table-hover-border-color, #27032f);
   background: var(
     --dyvix-table-hover-bg,
     radial-gradient(circle, #000000 0%, #1a1a1a 120%)
   );
-  box-shadow: var(--dyvix-table-hover-box-shadow, 0 0 50px #b903e2);
-  transform: var(--dyvix-table-hover-transform, scale(1.02));
+  box-shadow: var(
+    --dyvix-table-hover-box-shadow,
+    0 0 24px rgba(185, 3, 226, 0.4)
+  );
+  transform: var(--dyvix-table-hover-transform, scale(1.01));
 }
 .dyvix-table-crimson {
   border-radius: var(--dyvix-table-border-radius, 1rem);
@@ -142,7 +151,7 @@
     )
   );
   border-width: var(--dyvix-table-border-width, 3px);
-  border-style: var(--dyvix-table-border-style, double);
+  border-style: var(--dyvix-table-border-style, solid);
   border-color: var(--dyvix-table-border-color, #86a86b);
   color: var(--dyvix-table-color, #d4eec4);
   box-shadow: var(
@@ -415,24 +424,17 @@
     --dyvix-table-bg,
     linear-gradient(
         90deg,
-        #14e81e 0%,
-        #00ea8d 21%,
-        #01b1b3 46%,
-        #017ed5 76%,
-        #b53dff 100%
+        #14532d 0%,
+        #047857 21%,
+        #0f5f69 46%,
+        #1e40af 76%,
+        #6b21a8 100%
       )
       border-box
   );
-  color: var(--dyvix-table-color, #e6fffb);
-  border-image: linear-gradient(
-      90deg,
-      rgba(20, 232, 30, 1) 0%,
-      rgba(0, 234, 141, 1) 21%,
-      rgba(1, 177, 179, 1) 46%,
-      rgba(1, 126, 213, 1) 76%,
-      rgba(181, 61, 255, 1) 100%
-    )
-    1;
+  background-clip: padding-box;
+  color: var(--dyvix-table-color, #f8fafc);
+  border-color: var(--dyvix-table-border-color, rgba(248, 250, 252, 0.35));
   box-shadow: var(
     --dyvix-table-box-shadow,
     0px 0px 35px 0px rgba(1, 176, 179, 0.35)
@@ -454,7 +456,6 @@
   );
   font-size: var(--dyvix-table-font-size, inherit);
   font-weight: var(--dyvix-table-font-weight, inherit);
-  border-color: var(--dyvix-table-border-color, inherit);
 }
 .dyvix-table-aurora:hover {
   box-shadow: var(
@@ -478,7 +479,7 @@
   font-family: var(--dyvix-table-font-family, 'Geist');
   background-color: #0a1429;
   color: var(--dyvix-table-color, #e5e7eb);
-  border-width: var(--dyvix-table-border-width, 4px);
+  border-width: var(--dyvix-table-border-width, 2px);
   border-style: var(--dyvix-table-border-style, solid);
   border-color: var(--dyvix-table-border-color, #6a6a6a);
   box-shadow: var(
@@ -544,8 +545,8 @@
 }
 .dyvix-table-ember {
   border-radius: var(--dyvix-table-border-radius, 10px);
-  background-color: #0f0a08;
-  border-bottom: #ff4500 3px solid;
+  background: var(--dyvix-table-bg, #000000);
+  border-bottom: 3px solid;
   box-shadow: var(
     --dyvix-table-box-shadow,
     0px 17px 12px -9px rgba(255, 69, 0, 0.73),
@@ -569,14 +570,13 @@
     -webkit-box-shadow 0.3s ease-in-out,
     -moz-box-shadow 0.3s ease-in-out
   );
-  background: var(--dyvix-table-bg, inherit);
   font-family: var(--dyvix-table-font-family, inherit);
   font-size: var(--dyvix-table-font-size, inherit);
   font-weight: var(--dyvix-table-font-weight, inherit);
-  border-color: var(--dyvix-table-border-color, inherit);
+  border-color: var(--dyvix-table-border-color, #ff4500);
 }
 .dyvix-table-ember:hover {
-  border-bottom: #ff6b00 3.1px solid;
+  border-bottom: 3.1px solid;
   transform: var(--dyvix-table-hover-transform, scale(1.002));
   box-shadow: var(
     --dyvix-table-hover-box-shadow,
@@ -593,17 +593,17 @@
     0px 17px 20px -9px rgba(255, 69, 0, 0.9),
     0px 0px 40px -5px rgba(255, 69, 0, 0.5)
   );
-  background: var(--dyvix-table-hover-bg, inherit);
-  border-color: var(--dyvix-table-hover-border-color, inherit);
+  background: var(--dyvix-table-hover-bg, #000000);
+  border-color: var(--dyvix-table-hover-border-color, #ff6b00);
 }
 .dyvix-table-frost {
   font-family: var(--dyvix-table-font-family, 'Geist');
   background-color: #ffffff1a;
-  border-width: var(--dyvix-table-border-width, 5px);
+  border-width: var(--dyvix-table-border-width, 2px);
   border-style: var(--dyvix-table-border-style, groove);
   border-color: var(--dyvix-table-border-color, #ffffff40);
   border-radius: var(--dyvix-table-border-radius, 20px);
-  backdrop-filter: blur(50px);
+  backdrop-filter: blur(16px);
   box-shadow: var(
     --dyvix-table-box-shadow,
     -6px 2px 51px -7px rgba(213, 255, 248, 1) inset
@@ -629,7 +629,7 @@
   font-weight: var(--dyvix-table-font-weight, inherit);
 }
 .dyvix-table-frost:hover {
-  border-width: var(--dyvix-table-hover-border-width, 5.5px);
+  border-width: var(--dyvix-table-hover-border-width, 2px);
   border-style: var(--dyvix-table-hover-border-style, groove);
   border-color: var(--dyvix-table-hover-border-color, #f8f8f840);
   transform: var(--dyvix-table-hover-transform, scale(1.01));

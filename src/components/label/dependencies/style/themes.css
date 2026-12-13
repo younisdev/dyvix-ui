@@ -62,7 +62,6 @@
   transform: var(--dyvix-label-hover-transform, inherit);
   box-shadow: var(--dyvix-label-hover-box-shadow, inherit);
   border-bottom: 2px solid #9ca3af;
-
 }
 .dyvix-label-ember {
   font-family: var(--dyvix-label-font-family, 'Geist');
