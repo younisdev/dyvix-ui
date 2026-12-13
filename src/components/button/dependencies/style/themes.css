@@ -3,9 +3,15 @@
     --dyvix-button-bg,
     radial-gradient(circle, #000000 0%, #1a1a1a 100%)
   );
-  box-shadow: var(--dyvix-button-box-shadow, 0 0 30px #b903e2);
-  -webkit-box-shadow: var(--dyvix-button-box-shadow, 0 0 30px #b903e2);
-  -moz-box-shadow: var(--dyvix-button-box-shadow, 0 0 30px #b903e2);
+  box-shadow: var(--dyvix-button-box-shadow, 0 0 18px rgba(185, 3, 226, 0.3));
+  -webkit-box-shadow: var(
+    --dyvix-button-box-shadow,
+    0 0 18px rgba(185, 3, 226, 0.3)
+  );
+  -moz-box-shadow: var(
+    --dyvix-button-box-shadow,
+    0 0 18px rgba(185, 3, 226, 0.3)
+  );
   border-color: var(--dyvix-button-border-color, #450343);
   border-width: var(--dyvix-button-border-width, 3px);
   border-style: var(--dyvix-button-border-style, double);
@@ -20,22 +26,22 @@
   border-color: var(--dyvix-button-hover-border-color, #000000);
   border-width: var(--dyvix-button-hover-border-width, 3px);
   border-style: var(--dyvix-button-hover-border-style, double);
-  transform: var(--dyvix-button-hover-transform, scale(1.09));
+  transform: var(--dyvix-button-hover-transform, scale(1.02));
   background: var(--dyvix-button-hover-bg, inherit);
   box-shadow: var(--dyvix-button-hover-box-shadow, inherit);
 }
 .dyvix-button-singularity:active {
   border-color: var(--dyvix-button-active-border-color, #000000);
-  border-width: var(--dyvix-button-active-border-width, 5px);
+  border-width: var(--dyvix-button-active-border-width, 2px);
   border-style: var(--dyvix-button-active-border-style, double);
-  transform: var(--dyvix-button-active-transform, scale(1.09));
+  transform: var(--dyvix-button-active-transform, scale(0.98));
   background: var(--dyvix-button-active-bg, inherit);
   box-shadow: var(--dyvix-button-active-box-shadow, inherit);
   border-radius: var(--dyvix-button-active-border-radius, 10rem);
 }
 .dyvix-button-industrial {
   font-family: var(--dyvix-button-font-family, 'Geist');
-  border-width: var(--dyvix-button-border-width, 4px);
+  border-width: var(--dyvix-button-border-width, 1px);
   border-style: var(--dyvix-button-border-style, solid);
   border-color: var(--dyvix-button-border-color, #374151);
   border-radius: var(--dyvix-button-border-radius, 10px);
@@ -61,7 +67,7 @@
     0 0 20px rgba(106, 106, 106, 0.15)
   );
   background: var(--dyvix-button-hover-bg, #101f39);
-  transform: var(--dyvix-button-hover-transform, scale(1.05));
+  transform: var(--dyvix-button-hover-transform, scale(1.02));
   border-radius: var(--dyvix-button-hover-border-radius, 13px);
 }
 .dyvix-button-industrial:active {
@@ -72,7 +78,7 @@
     0 0 30px rgba(106, 106, 106, 0.15)
   );
   background: var(--dyvix-button-active-bg, #101f39);
-  transform: var(--dyvix-button-active-transform, scale(0.9));
+  transform: var(--dyvix-button-active-transform, scale(0.97));
   border-radius: var(--dyvix-button-active-border-radius, 5px);
   border-width: var(--dyvix-button-active-border-width, inherit);
   border-style: var(--dyvix-button-active-border-style, inherit);
@@ -112,7 +118,6 @@
   border-bottom: #ff4500 3px solid;
 }
 .dyvix-button-ember:hover {
-  border-bottom: #ff6b00 3.1px solid;
   transform: var(--dyvix-button-hover-transform, scale(1.002));
   box-shadow: var(
     --dyvix-button-hover-box-shadow,
@@ -131,9 +136,10 @@
   );
   background: var(--dyvix-button-hover-bg, inherit);
   border-color: var(--dyvix-button-hover-border-color, inherit);
+  border-bottom: #ff6b00 3.1px solid;
 }
 .dyvix-button-ember:active {
-  transform: var(--dyvix-button-active-transform, scale(0.9));
+  transform: var(--dyvix-button-active-transform, scale(0.97));
   box-shadow: var(
     --dyvix-button-active-box-shadow,
     0px 17px 20px -12px rgba(255, 69, 0, 0.9),
@@ -158,11 +164,11 @@
 }
 .dyvix-button-frost {
   background: var(--dyvix-button-bg, #ffffff1a);
-  border-width: var(--dyvix-button-border-width, 5px);
+  border-width: var(--dyvix-button-border-width, 2px);
   border-style: var(--dyvix-button-border-style, groove);
   border-color: var(--dyvix-button-border-color, #ffffff40);
   border-radius: var(--dyvix-button-border-radius, 20px);
-  backdrop-filter: blur(50px);
+  backdrop-filter: blur(16px);
   box-shadow: var(
     --dyvix-button-box-shadow,
     -6px 2px 51px -7px rgba(213, 255, 248, 1) inset
@@ -189,10 +195,10 @@
   letter-spacing: var(--dyvix-button-letter-spacing, inherit);
 }
 .dyvix-button-frost:hover {
-  border-width: var(--dyvix-button-hover-border-width, 6px);
+  border-width: var(--dyvix-button-hover-border-width, 2px);
   border-style: var(--dyvix-button-hover-border-style, groove);
   border-color: var(--dyvix-button-hover-border-color, #f8f8f840);
-  transform: var(--dyvix-button-hover-transform, scale(1.07));
+  transform: var(--dyvix-button-hover-transform, scale(1.02));
   box-shadow: var(
     --dyvix-button-hover-box-shadow,
     -6px 2px 51px -23px rgba(213, 255, 248, 1) inset
@@ -280,7 +286,7 @@
 }
 .dyvix-button-blade:active {
   border-style: var(--dyvix-button-active-border-style, none);
-  transform: var(--dyvix-button-active-transform, scale(0.9));
+  transform: var(--dyvix-button-active-transform, scale(0.97));
   box-shadow: var(
     --dyvix-button-active-box-shadow,
     -6px -6px 30px rgba(255, 255, 255, 0.1)
@@ -299,22 +305,17 @@
   border-radius: var(--dyvix-button-active-border-radius, 6px);
 }
 .dyvix-button-neon {
-  background: var(--dyvix-button-bg, #4deeea);
+  background: var(--dyvix-button-bg, #0f596e);
   background: var(
     --dyvix-button-bg,
-    radial-gradient(
-      circle,
-      rgba(77, 238, 234, 1) 0%,
-      rgba(112, 186, 239, 1) 43%,
-      rgba(240, 0, 255, 1) 100%
-    )
+    radial-gradient(circle, #0f596e 0%, #1e3a8a 43%, #6b1f7a 100%)
   );
   box-shadow: var(
     --dyvix-button-box-shadow,
     0px 0px 20px 2px rgba(252, 46, 255, 0.4)
   );
   border-style: var(--dyvix-button-border-style, none);
-  color: var(--dyvix-button-color, white);
+  color: var(--dyvix-button-color, #f8fafc);
   font-weight: var(--dyvix-button-font-weight, bold);
   border-radius: var(--dyvix-button-border-radius, 4rem);
   transition: var(
@@ -335,12 +336,7 @@
   background: var(--dyvix-button-hover-bg, #1c4241);
   background: var(
     --dyvix-button-hover-bg,
-    radial-gradient(
-      circle,
-      rgba(112, 186, 239, 1) 0%,
-      rgba(77, 238, 234, 1) 43%,
-      rgba(240, 0, 255, 1) 90%
-    )
+    radial-gradient(circle, #1e3a8a 0%, #0f596e 43%, #6b1f7a 90%)
   );
   box-shadow: var(
     --dyvix-button-hover-box-shadow,
@@ -349,15 +345,10 @@
   border-color: var(--dyvix-button-hover-border-color, inherit);
 }
 .dyvix-button-neon:active {
-  background: var(--dyvix-button-active-bg, #5eeeec);
+  background: var(--dyvix-button-active-bg, #0f596e);
   background: var(
     --dyvix-button-active-bg,
-    radial-gradient(
-      circle,
-      rgb(10, 152, 150) 0%,
-      rgb(110, 167, 207) 43%,
-      rgb(84, 4, 90) 100%
-    )
+    radial-gradient(circle, #0f596e 0%, #1e3a8a 43%, #6b1f7a 100%)
   );
   transform: var(--dyvix-button-active-transform, scale(0.97));
   border-color: var(--dyvix-button-active-border-color, inherit);
@@ -371,11 +362,11 @@
     --dyvix-button-bg,
     linear-gradient(
       99deg,
-      rgba(20, 232, 30, 1) 0%,
-      rgba(0, 234, 141, 1) 21%,
-      rgba(1, 177, 179, 1) 46%,
-      rgba(1, 126, 213, 1) 67%,
-      rgba(181, 61, 255, 1) 100%
+      #14532d 0%,
+      #047857 21%,
+      #0f5f69 46%,
+      #1e40af 67%,
+      #6b21a8 100%
     )
   );
   border-radius: var(--dyvix-button-border-radius, 3rem);
@@ -395,24 +386,25 @@
   );
   font-size: var(--dyvix-button-font-size, inherit);
   font-weight: var(--dyvix-button-font-weight, inherit);
+  color: var(--dyvix-button-color, #f8fafc);
   font-family: var(--dyvix-button-font-family, inherit);
   letter-spacing: var(--dyvix-button-letter-spacing, inherit);
 }
 .dyvix-button-aurora:hover {
   border-radius: var(--dyvix-button-hover-border-radius, 5rem);
-  background: var(--dyvix-button-hover-bg, #14e81e);
+  background: var(--dyvix-button-hover-bg, #14532d);
   background: var(
     --dyvix-button-hover-bg,
     linear-gradient(
       99deg,
-      rgb(93, 189, 98) 0%,
-      rgba(0, 234, 141, 1) 21%,
-      rgba(1, 177, 179, 1) 46%,
-      rgb(100, 187, 250) 67%,
-      rgba(181, 61, 255, 1) 100%
+      #14532d 0%,
+      #047857 21%,
+      #0f5f69 46%,
+      #1e40af 67%,
+      #6b21a8 100%
     )
   );
-  transform: var(--dyvix-button-hover-transform, scale(1.04));
+  transform: var(--dyvix-button-hover-transform, scale(1.02));
   box-shadow: var(
     --dyvix-button-hover-box-shadow,
     0px 0px 50px 10px rgba(1, 176, 179, 0.8)
@@ -425,15 +417,14 @@
     --dyvix-button-active-bg,
     linear-gradient(
       99deg,
-      rgb(165, 255, 169) 0%,
-      rgb(166, 248, 215) 21%,
-      rgb(189, 250, 251) 46%,
-      #b7ddf8 67%,
-      rgb(227, 181, 255) 100%
+      #14532d 0%,
+      #047857 21%,
+      #0f5f69 46%,
+      #1e40af 67%,
+      #6b21a8 100%
     )
   );
   transform: var(--dyvix-button-active-transform, scale(0.98));
-  filter: brightness(1.2);
   box-shadow: var(
     --dyvix-button-active-box-shadow,
     0px 0px 5px 8px rgba(1, 176, 179, 1)
@@ -483,7 +474,7 @@
     --dyvix-button-hover-bg,
     linear-gradient(140deg, #1a0a00 0%, #3d1a00 40%, #6b2d00 70%, #af4901 100%)
   );
-  transform: var(--dyvix-button-hover-transform, translateY(5px));
+  transform: var(--dyvix-button-hover-transform, translateY(1px));
   box-shadow: var(
     --dyvix-button-hover-box-shadow,
     0 20px 50px -10px rgba(255, 198, 15, 0.6)
@@ -497,12 +488,12 @@
     0 20px 50px -10px rgba(255, 198, 15, 0.6)
   );
   border-radius: var(--dyvix-button-hover-border-radius, 20px);
-  border-color: var(--dyvix-button-hover-border-color, inherit);
+  border-color: var(--dyvix-button-hover-border-color, rgba(255, 198, 15, 0.1));
 }
 .dyvix-button-sunset:active {
   background: var(--dyvix-button-active-bg, #1a0a00);
-  transform: var(--dyvix-button-active-transform, translateY(1px) scale(0.9));
-  border-color: var(--dyvix-button-active-border-color, inherit);
+  transform: var(--dyvix-button-active-transform, translateY(1px) scale(0.97));
+  border-color: var(--dyvix-button-active-border-color, rgba(255, 198, 15, 0.1));
   border-width: var(--dyvix-button-active-border-width, inherit);
   border-style: var(--dyvix-button-active-border-style, inherit);
   box-shadow: var(--dyvix-button-active-box-shadow, inherit);
@@ -561,7 +552,7 @@
   border-width: var(--dyvix-button-active-border-width, 3px);
   border-style: var(--dyvix-button-active-border-style, solid);
   border-color: var(--dyvix-button-active-border-color, rgba(0, 0, 0, 0.6));
-  transform: var(--dyvix-button-active-transform, scale(0.9));
+  transform: var(--dyvix-button-active-transform, scale(0.97));
   box-shadow: var(
     --dyvix-button-active-box-shadow,
     0 0 70px rgba(190, 216, 255, 0.25),
@@ -608,7 +599,7 @@
   letter-spacing: var(--dyvix-button-letter-spacing, inherit);
 }
 .dyvix-button-forest:hover {
-  transform: var(--dyvix-button-hover-transform, skewX(-5deg) scale(1.05));
+  transform: var(--dyvix-button-hover-transform, skewX(-2deg) scale(1.02));
   box-shadow: var(
     --dyvix-button-hover-box-shadow,
     inset 0px 0px 50px 15px rgba(163, 236, 101, 0.5)
@@ -622,10 +613,10 @@
     inset 0px 0px 50px 15px rgba(163, 236, 101, 0.5)
   );
   background: var(--dyvix-button-hover-bg, inherit);
-  border-color: var(--dyvix-button-hover-border-color, inherit);
+  border-color: var(--dyvix-button-hover-border-color, #86a86b);
 }
 .dyvix-button-forest:active {
-  transform: var(--dyvix-button-active-transform, skewX(5deg) scale(0.9));
+  transform: var(--dyvix-button-active-transform, skewX(2deg) scale(0.97));
   box-shadow: var(
     --dyvix-button-active-box-shadow,
     inset 0px 0px 50px 15px rgba(194, 250, 145, 0.5)
@@ -702,7 +693,7 @@
     0 0 60px 10px rgba(99, 102, 241, 0.4),
     inset 0 0 20px rgba(112, 168, 247, 0.2)
   );
-  transform: var(--dyvix-button-hover-transform, translateY(-3px) scale(1.01));
+  transform: var(--dyvix-button-hover-transform, translateY(-1px) scale(1.01));
 }
 .dyvix-button-midnight:active {
   background: var(
@@ -724,7 +715,7 @@
     0 0 60px 10px rgba(99, 102, 241, 0.4),
     inset 0 0 20px rgba(112, 168, 247, 0.2)
   );
-  transform: var(--dyvix-button-active-transform, translateY(3px) scale(0.9));
+  transform: var(--dyvix-button-active-transform, translateY(1px) scale(0.97));
   border-color: var(--dyvix-button-active-border-color, inherit);
   border-width: var(--dyvix-button-active-border-width, inherit);
   border-style: var(--dyvix-button-active-border-style, inherit);
@@ -798,7 +789,7 @@
   letter-spacing: var(--dyvix-button-letter-spacing, inherit);
 }
 .dyvix-button-coffee:hover {
-  transform: var(--dyvix-button-hover-transform, translateY(-3px));
+  transform: var(--dyvix-button-hover-transform, translateY(-1px));
   border-color: var(--dyvix-button-hover-border-color, #f3c88c);
   box-shadow: var(
     --dyvix-button-hover-box-shadow,
@@ -857,7 +848,7 @@
   letter-spacing: var(--dyvix-button-letter-spacing, inherit);
 }
 .dyvix-button-sakura:hover {
-  transform: var(--dyvix-button-hover-transform, translateY(-3px));
+  transform: var(--dyvix-button-hover-transform, translateY(-1px));
   border-color: var(
     --dyvix-button-hover-border-color,
     rgba(255, 180, 200, 0.8)
@@ -916,7 +907,7 @@
   letter-spacing: var(--dyvix-button-letter-spacing, inherit);
 }
 .dyvix-button-volcanic:hover {
-  transform: var(--dyvix-button-hover-transform, scale(1.04) translateY(-2px));
+  transform: var(--dyvix-button-hover-transform, scale(1.02) translateY(-1px));
   border-color: var(--dyvix-button-hover-border-color, rgba(255, 140, 0, 0.7));
   box-shadow: var(
     --dyvix-button-hover-box-shadow,
@@ -986,7 +977,7 @@
   letter-spacing: var(--dyvix-button-letter-spacing, inherit);
 }
 .dyvix-button-cosmos:hover {
-  transform: var(--dyvix-button-hover-transform, translateY(-3px) scale(1.03));
+  transform: var(--dyvix-button-hover-transform, translateY(-1px) scale(1.02));
   border-color: var(
     --dyvix-button-hover-border-color,
     rgba(196, 181, 253, 0.9)
