@@ -5,7 +5,6 @@
   height: var(--dyvix-input-height, 40px);
   box-sizing: border-box;
   min-width: 50px;
-  padding: 2px 20px;
 }
 .dyvix-input {
   box-sizing: border-box;
