@@ -101,6 +101,8 @@ const DyvixNav = Object.assign(
             microanimation,
             theme,
             children,
+            brand,
+            items,
             SetConfig,
             instanceId
           );
