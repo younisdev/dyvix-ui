@@ -2,6 +2,10 @@ import type { ReactNode } from 'react';
 import { GuardStatus, allowsNull } from '../../utils/DyvixGuard';
 import { ValidateAndLoadJSON } from '../../utils/Smart Json Caching/SJCManager';
 import type { StateSetter } from '../../utils/Smart Json Caching/SJCManager';
+import type {
+  DyvixConfigBrandProps,
+  DyvixConfigItemsProps
+} from './dependencies/navigation.types';
 
 const component = 'Nav';
 const CacheMapping = {
@@ -25,6 +29,8 @@ export async function ValidateNavigation(
   microanimation: string | null | undefined,
   theme: string | null | undefined,
   children: ReactNode,
+  brand: DyvixConfigBrandProps | undefined,
+  items: DyvixConfigItemsProps[] | undefined,
   callback: StateSetter,
   instance: string | number
 ) {
@@ -89,5 +95,51 @@ export async function ValidateNavigation(
       error: 'Please provide a valid theme.'
     };
   }
+
+  if (!children) {
+    if (brand !== undefined) {
+      if (
+        brand === null ||
+        typeof brand !== 'object' ||
+        typeof brand.label !== 'string' ||
+        brand.label.trim() === ''
+      ) {
+        return {
+          status: GuardStatus.Error,
+          error: 'brand prop must be an object with a non-empty label.'
+        };
+      }
+    }
+
+    if (!Array.isArray(items)) {
+      return {
+        status: GuardStatus.Error,
+        error: 'items prop must be a valid array.'
+      };
+    }
+
+    if (items.length === 0) {
+      return {
+        status: GuardStatus.Error,
+        error: 'items prop cannot be empty.'
+      };
+    }
+
+    const hasInvalidItem = items.some(
+      (item) =>
+        item === null ||
+        typeof item !== 'object' ||
+        typeof item.label !== 'string' ||
+        item.label.trim() === ''
+    );
+
+    if (hasInvalidItem) {
+      return {
+        status: GuardStatus.Error,
+        error: 'All item entries must be objects with a non-empty label.'
+      };
+    }
+  }
+
   return { status: GuardStatus.Success };
 }

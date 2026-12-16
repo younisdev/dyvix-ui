@@ -134,12 +134,12 @@ export interface DyvixNavLinkOverride {
 
 // Edit here safely
 
-interface DyvixConfigBrandProps {
+export interface DyvixConfigBrandProps {
   label: string;
   href?: string;
   onClick?: Function;
 }
-interface DyvixConfigItemsProps {
+export interface DyvixConfigItemsProps {
   label: string;
   href?: string;
   onClick?: Function;
