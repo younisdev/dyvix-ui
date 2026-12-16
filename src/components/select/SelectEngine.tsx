@@ -2,6 +2,7 @@ import './dependencies/style/styles.css';
 import React, { forwardRef, useEffect } from 'react';
 import gsap from 'gsap';
 import type { DyvixSelectEngineProps } from './dependencies/select.types';
+import { ConstructClasses } from '../../utils/utils';;
 
 const SelectEngine = forwardRef<HTMLUListElement, DyvixSelectEngineProps>(
   (
@@ -9,13 +10,10 @@ const SelectEngine = forwardRef<HTMLUListElement, DyvixSelectEngineProps>(
       elements = [],
       is_open,
       is_rendered,
-      selectedElement = '',
-      placeholder = '',
       controller,
       activeIndex,
       inputRef,
       OnChangeCallback,
-      type,
       background,
       className,
       activeOptionId,
@@ -85,7 +83,7 @@ const SelectEngine = forwardRef<HTMLUListElement, DyvixSelectEngineProps>(
       <>
         {is_rendered && (
           <ul
-            className={`dyvix-select-dropdown dyvix-dropdown-default ${className}`.trim()}
+            className={ConstructClasses('dyvix-select-dropdown', 'dyvix-dropdown-default', className)}
 
             role="listbox"
             ref={ref}
