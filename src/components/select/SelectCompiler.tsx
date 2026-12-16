@@ -74,7 +74,7 @@ const DyvixSelect = React.forwardRef<HTMLDivElement, DyvixSelectProps>(
         controller((prevData) => ({
           ...prevData,
           is_open: handler === 'focus',
-          elements: elements
+          ...(handler === 'focus' && { elements })
         }));
       }
     }
@@ -104,7 +104,6 @@ const DyvixSelect = React.forwardRef<HTMLDivElement, DyvixSelectProps>(
       if (result.length == 0) {
         controller((prevData) => ({
           ...prevData,
-          elements: [],
           is_open: false
         }));
 

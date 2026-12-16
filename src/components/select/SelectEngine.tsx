@@ -1,7 +1,6 @@
 import './dependencies/style/styles.css';
 import React, { forwardRef, useEffect } from 'react';
 import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
 import type { DyvixSelectEngineProps } from './dependencies/select.types';
 
 const SelectEngine = forwardRef<HTMLUListElement, DyvixSelectEngineProps>(
@@ -43,12 +42,14 @@ const SelectEngine = forwardRef<HTMLUListElement, DyvixSelectEngineProps>(
       OnChangeCallback(value);
     }
 
-    useGSAP(() => {
-      if (!ref || typeof ref === 'function' || !ref?.current) return;
+    React.useLayoutEffect(() => {
+      if (!ref || typeof ref === 'function' || !ref.current) return;
 
+      const dropdown = ref.current;
+      gsap.killTweensOf(dropdown);
       if (is_open) {
         gsap.fromTo(
-          ref.current,
+          dropdown,
           {
             height: 0,
             opacity: 0
@@ -62,7 +63,7 @@ const SelectEngine = forwardRef<HTMLUListElement, DyvixSelectEngineProps>(
           }
         );
       } else {
-        gsap.to(ref.current, {
+        gsap.to(dropdown, {
           height: 0,
           opacity: 0,
           duration: 0.3,
@@ -70,6 +71,9 @@ const SelectEngine = forwardRef<HTMLUListElement, DyvixSelectEngineProps>(
           overwrite: 'auto'
         });
       }
+      return () => {
+        gsap.killTweensOf(dropdown);
+      };
     }, [is_open, elements]);
 
     useEffect(() => {
@@ -85,41 +89,42 @@ const SelectEngine = forwardRef<HTMLUListElement, DyvixSelectEngineProps>(
 
             role="listbox"
             ref={ref}
+            aria-hidden={!is_open}
             style={
               {
                 ...(background && {
                   '--dyvix-select-dropdown-bg': background
                 }),
-                ...style
+                ...style,
+                pointerEvents: is_open ? 'auto' : 'none'
               } as React.CSSProperties
             }
           >
-            {is_open &&
-              elements.map((element, index) => (
-                <li
-                  role="option"
-                  className="dyvix-select-dropdown-item"
-                  ref={(ele) => {
-                    if (ele) itemsRef.current[index] = ele;
-                  }}
-                  aria-selected={index === activeIndex}
-                  key={`${element}-${index}`}
-                  data-active={index === activeIndex}
-                  onMouseDown={(e) => {
-                    e.preventDefault();
-                    ChangeValue(element);
-                  }}
-                  onMouseEnter={() => {
-                    controller((prevData) => ({
-                      ...prevData,
-                      activeIndex: index
-                    }));
-                  }}
-                  {...(index === activeIndex && { id: activeOptionId })}
-                >
-                  {element}
-                </li>
-              ))}
+            {elements.map((element, index) => (
+              <li
+                role="option"
+                className="dyvix-select-dropdown-item"
+                ref={(ele) => {
+                  if (ele) itemsRef.current[index] = ele;
+                }}
+                aria-selected={index === activeIndex}
+                key={`${element}-${index}`}
+                data-active={index === activeIndex}
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  ChangeValue(element);
+                }}
+                onMouseEnter={() => {
+                  controller((prevData) => ({
+                    ...prevData,
+                    activeIndex: index
+                  }));
+                }}
+                {...(index === activeIndex && { id: activeOptionId })}
+              >
+                {element}
+              </li>
+            ))}
             {is_open && elements.length === 0 && (
               <li
                 role="option"

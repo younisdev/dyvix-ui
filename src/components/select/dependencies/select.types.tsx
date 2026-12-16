@@ -163,7 +163,7 @@ export interface DyvixSelectProps extends Omit<
   'type' | 'onChange' | 'onFocus' | 'onBlur' | 'onKeyDown'
 > {
   elements: (string | number)[];
-  type: 'select' | 'autocomplete';
+  type?: 'select' | 'autocomplete';
   animation?: DyvixSelectAnimation | null;
   theme?: DyvixSelectThemes | null | undefined;
   style?: React.CSSProperties;
