@@ -4,14 +4,14 @@ title: Dyvix Context Menu
 
 # Dyvix Context Menu
 
-DyvixContextMenu is an animated context menu that opens at the cursor when the page is right-clicked. It supports two usage patterns:
+DyvixContextMenu is an animated context menu that opens at the cursor when its parent element is right-clicked. It supports two usage patterns:
 
 - **Config-driven mode** for rendering menu items, groups, and separators from structured data.
 - **Composable mode** for building custom menu layouts using sub-components.
 
 ## Trigger area and positioning
 
-`DyvixContextMenu` does not render its own visible trigger or require a wrapper. It listens for context-menu events on the document, so right-clicking anywhere on the page opens it regardless of where the component is rendered. Mount one instance per page; multiple instances all respond to the same event.
+`DyvixContextMenu` does not render its own visible trigger. Instead, it attaches the context-menu listener to its immediate DOM parent. Place the component as a direct child of the element that should act as the right-click target:
 
 ```tsx
 import { useState } from 'react';
@@ -43,16 +43,22 @@ export default function ContextMenuTriggerExample() {
   ];
 
   return (
-    <>
-      <p>Right-click anywhere on the page.</p>
+    <section
+      style={{
+        minHeight: 160,
+        padding: 24,
+        border: '1px dashed currentColor'
+      }}
+    >
+      <p>Right-click this panel.</p>
       <p>Last action: {lastAction}</p>
       <DyvixContextMenu animation="flip" items={items} />
-    </>
+    </section>
   );
 }
 ```
 
-Right-clicking anywhere prevents the browser's native context menu and opens the Dyvix menu at the mouse position. The menu uses fixed positioning and is shifted left or upward when it would otherwise overflow the viewport.
+In this example, the `<section>` is the trigger area because it is the menu's immediate parent. Right-clicking that section prevents the browser's native context menu, stops the event from propagating, and opens the Dyvix menu at the mouse position. The menu uses fixed positioning and is shifted left or upward when it would otherwise overflow the viewport.
 
 ## Close interactions
 
