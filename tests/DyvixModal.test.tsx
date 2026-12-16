@@ -14,6 +14,7 @@ vi.mock('gsap', () => ({
     set: vi.fn(),
     fromTo: vi.fn(),
     to: vi.fn(),
+    killTweensOf: vi.fn(),
     timeline: vi.fn(() => ({
       to: vi.fn().mockReturnThis()
     }))
