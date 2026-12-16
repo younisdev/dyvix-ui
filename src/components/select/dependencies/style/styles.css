@@ -5,6 +5,9 @@
   z-index: 1;
   display: var(--dyvix-select-display, block);
 }
+.dyvix-select-wrapper[data-disabled='true'] {
+  cursor: var(--dyvix-select-disabled-cursor, not-allowed);
+}
 .dyvix-select {
   width: 100%;
   letter-spacing: var(--dyvix-select-letter-spacing, 0.05em);
@@ -24,6 +27,23 @@
   );
   font-size: var(--dyvix-select-font-size, 0.9rem);
   font-weight: var(--dyvix-select-font-weight, 900);
+}
+
+.dyvix-select .dyvix-select-input:not(:disabled) {
+  cursor: pointer;
+}
+
+.dyvix-select .dyvix-select-input:not(:disabled):hover {
+  transform: var(--dyvix-select-hover-transform, translateY(-1px));
+}
+
+.dyvix-select .dyvix-select-input:not(:disabled):active {
+  transform: var(--dyvix-select-active-transform, translateY(2px));
+}
+.dyvix-select .dyvix-select-input:disabled,
+.dyvix-select .dyvix-select-input[aria-disabled='true'] {
+  opacity: var(--dyvix-select-input-disabled-opacity, 0.5);
+  pointer-events: none;
 }
 .dyvix-select .dyvix-select-input {
   border-width: var(

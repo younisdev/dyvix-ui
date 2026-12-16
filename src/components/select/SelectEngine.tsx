@@ -2,7 +2,7 @@ import './dependencies/style/styles.css';
 import React, { forwardRef, useEffect } from 'react';
 import gsap from 'gsap';
 import type { DyvixSelectEngineProps } from './dependencies/select.types';
-import { ConstructClasses } from '../../utils/utils';;
+import { ConstructClasses } from '../../utils/utils';
 
 const SelectEngine = forwardRef<HTMLUListElement, DyvixSelectEngineProps>(
   (
@@ -12,6 +12,7 @@ const SelectEngine = forwardRef<HTMLUListElement, DyvixSelectEngineProps>(
       is_rendered,
       controller,
       activeIndex,
+      disabled = false,
       inputRef,
       OnChangeCallback,
       background,
@@ -24,7 +25,7 @@ const SelectEngine = forwardRef<HTMLUListElement, DyvixSelectEngineProps>(
     const itemsRef = React.useRef<(HTMLLIElement | null)[]>([]);
 
     function ChangeValue(value: string | number) {
-      if (!value) {
+      if (value === null || value === undefined) {
         return;
       }
 
@@ -83,10 +84,15 @@ const SelectEngine = forwardRef<HTMLUListElement, DyvixSelectEngineProps>(
       <>
         {is_rendered && (
           <ul
-            className={ConstructClasses('dyvix-select-dropdown', 'dyvix-dropdown-default', className)}
+            className={ConstructClasses(
+              'dyvix-select-dropdown',
+              'dyvix-dropdown-default',
+              className
+            )}
 
             role="listbox"
             ref={ref}
+            aria-disabled={disabled}
             aria-hidden={!is_open}
             style={
               {
@@ -103,7 +109,7 @@ const SelectEngine = forwardRef<HTMLUListElement, DyvixSelectEngineProps>(
                 role="option"
                 className="dyvix-select-dropdown-item"
                 ref={(ele) => {
-                  if (ele) itemsRef.current[index] = ele;
+                  itemsRef.current[index] = ele;
                 }}
                 aria-selected={index === activeIndex}
                 key={`${element}-${index}`}

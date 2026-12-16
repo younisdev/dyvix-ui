@@ -81,6 +81,7 @@ export interface DyvixSelectWrapperOverride {
     | 'grid'
     | 'none'
     | (string & {});
+  '--dyvix-select-disabled-cursor'?: 'not-allowed' | (string & {});
 }
 
 export interface DyvixSelectInputOverride {
@@ -116,6 +117,7 @@ export interface DyvixSelectInputOverride {
     'solid' | 'dashed' | 'dotted' | 'double' | 'none' | (string & {});
   '--dyvix-select-input-focus-border-radius'?:
     '0px' | '4px' | '6px' | '8px' | '9999px' | (string & {});
+  '--dyvix-select-input-disabled-opacity'?: 0.5 | (string & {});
 }
 
 export interface DyvixSelectDropdownOverride {
@@ -185,6 +187,7 @@ export interface DyvixSelectEngineProps {
   is_rendered: boolean;
   selectedElement: string;
   placeholder?: string;
+  disabled?: boolean;
   style?: React.CSSProperties;
   controller: Dispatch<SetStateAction<DyvixSelectState>>;
   activeIndex: number;

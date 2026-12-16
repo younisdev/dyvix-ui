@@ -18,6 +18,7 @@ const DyvixSelect = React.forwardRef<HTMLDivElement, DyvixSelectProps>(
       elements = [],
       onChange,
       type = 'select',
+      disabled = false,
       animation = 'fade',
       overrides,
       theme,
@@ -304,18 +305,23 @@ const DyvixSelect = React.forwardRef<HTMLDivElement, DyvixSelectProps>(
       OnChangeCallback: (value: string | number) =>
         onChangeInternalCallback(value),
       placeholder: placeholder || undefined,
-      activeOptionId: activeOptionId
+      activeOptionId: activeOptionId,
+      disabled
     };
 
     return (
-      <div {...props} ref={internalRef}>
+      <div
+        {...props}
+        ref={internalRef}
+        data-disabled={disabled ? 'true' : undefined}
+      >
         <div
           className={ConstructClasses(
             'dyvix-select',
             !currentTheme?.class ? 'dyvix-select-default' : ''
           )}
         >
-          <input {...inputProps} />
+          <input disabled={disabled} {...inputProps} />
         </div>
         <SelectEngine {...engineProps} />
       </div>

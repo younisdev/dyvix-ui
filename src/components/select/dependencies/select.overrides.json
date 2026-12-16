@@ -26,7 +26,8 @@
   "wrapper": {
     "--dyvix-select-width": "fit-content || 100% || auto || string",
     "--dyvix-select-height": "fit-content || 100% || auto || string",
-    "--dyvix-select-display": "inline-block || block || inline-flex || flex || inline || grid || none || string"
+    "--dyvix-select-display": "inline-block || block || inline-flex || flex || inline || grid || none || string",
+    "--dyvix-select-disabled-cursor": "not-allowed || string"
   },
   "input": {
     "--dyvix-select-input-bg": "color || transparent || string",
@@ -49,7 +50,8 @@
     "--dyvix-select-input-focus-color": "color || string",
     "--dyvix-select-input-focus-border-width": "0px || 1px || 2px || string",
     "--dyvix-select-input-focus-border-style": "solid || dashed || dotted || double || none || string",
-    "--dyvix-select-input-focus-border-radius": "0px || 4px || 6px || 8px || 9999px || string"
+    "--dyvix-select-input-focus-border-radius": "0px || 4px || 6px || 8px || 9999px || string",
+    "--dyvix-select-input-disabled-opacity": "0.5 || string"
   },
   "dropdown": {
     "--dyvix-select-dropdown-bg": "color || transparent || string",
