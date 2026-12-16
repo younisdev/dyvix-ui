@@ -77,8 +77,8 @@ const SelectEngine = forwardRef<HTMLUListElement, DyvixSelectEngineProps>(
     }, [is_open, elements]);
 
     useEffect(() => {
-      if (activeIndex >= 0 && itemsRef.current[activeIndex]) {
-        itemsRef.current[activeIndex].scrollIntoView({ block: 'nearest' });
+      if (activeIndex >= 0) {
+        itemsRef.current[activeIndex]?.scrollIntoView?.({ block: 'nearest' });
       }
     }, [activeIndex]);
     return (
