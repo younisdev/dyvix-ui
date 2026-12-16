@@ -157,6 +157,8 @@ export type DyvixContextMenuOverride = DyvixContextMenuBaseOverride &
 export interface DyvixContextMenuBaseProps extends React.HTMLAttributes<HTMLDivElement> {
   timeline?: gsap.core.Timeline | null;
   animation?: DyvixContextMenuAnimation | null;
+  background?: string & {};
+  color?: string & {};
   theme?: DyvixContextMenuThemes | null;
   overrides?: DyvixContextMenuOverride;
 }

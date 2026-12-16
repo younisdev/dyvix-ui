@@ -27,6 +27,8 @@ const DyvixContextMenu = Object.assign(
         timeline,
         theme,
         overrides,
+        background,
+        color,
         style,
         className,
         ...rest
@@ -303,6 +305,13 @@ const DyvixContextMenu = Object.assign(
         top: computedCord.y,
         left: computedCord.x,
         ...splitWrapperStyles,
+        ...{
+          ...(background && {
+            '--dyvix-context-menu-bg': background,
+            '--dyvix-context-menu-hover-bg': background
+          }),
+          ...(color && { '--dyvix-context-menu-color': color })
+        },
         ...overrides
       };
 
