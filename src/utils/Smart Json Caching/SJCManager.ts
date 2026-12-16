@@ -32,7 +32,7 @@ export async function SJCManager(
   jsonfield: string | null
 ) {
   let result = null;
-  const key = generateCacheKey(component, utility);
+  const key = generateCacheKey(component, utility, csspath);
 
   jsonfield = jsonfield || utility;
 
@@ -254,10 +254,22 @@ async function extractFile(path: string | null) {
     return null;
   }
 }
-function generateCacheKey(component: string, utility: string) {
-  const key = `DYVIX_${VERSION}_${component}_${utility}`;
+function generateCacheKey(
+  component: string,
+  utility: string,
+  csspath: string | null
+) {
+  const baseKey = `DYVIX_${VERSION}_${component}_${utility}`;
+  const css = csspath ? CSS_LIBRARY[csspath] : null;
 
-  return key;
+  if (!css) return baseKey;
+
+  let hash = 2166136261;
+  for (let index = 0; index < css.length; index += 1) {
+    hash = Math.imul(hash ^ css.charCodeAt(index), 16777619);
+  }
+
+  return `${baseKey}_${(hash >>> 0).toString(36)}`;
 }
 
 interface ThemeConfig {
