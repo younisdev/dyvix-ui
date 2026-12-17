@@ -27,6 +27,8 @@ const DyvixContextMenu = Object.assign(
         timeline,
         theme,
         overrides,
+        background,
+        color,
         style,
         className,
         ...rest
@@ -78,22 +80,34 @@ const DyvixContextMenu = Object.assign(
       }, [animation, children, items]);
       React.useEffect(() => {
         const parent = controllerRef.current?.parentElement;
-
         if (!parent) return;
 
-        const handleContextMenu = (e: MouseEvent) => {
+        const handleContextMenuCapture = (e: MouseEvent) => {
           e.preventDefault();
-          e.stopPropagation();
 
-          setRawCords({ x: e.clientX, y: e.clientY });
+          setRawCords({
+            x: e.clientX,
+            y: e.clientY
+          });
+
           setMounted(true);
           SetStatus('entering');
         };
 
-        parent.addEventListener('contextmenu', handleContextMenu);
+        const handleContextMenuBubble = (e: MouseEvent) => {
+          e.stopPropagation();
+        };
+
+        parent.addEventListener('contextmenu', handleContextMenuCapture, true);
+        parent.addEventListener('contextmenu', handleContextMenuBubble);
 
         return () => {
-          parent.removeEventListener('contextmenu', handleContextMenu);
+          parent.removeEventListener(
+            'contextmenu',
+            handleContextMenuCapture,
+            true
+          );
+          parent.removeEventListener('contextmenu', handleContextMenuBubble);
         };
       }, []);
 
@@ -147,14 +161,18 @@ const DyvixContextMenu = Object.assign(
       }, [mounted]);
 
       const compiledChildren = React.useMemo(() => {
-        if (children || !items) return children;
+        if (children || !Array.isArray(items) || items?.length === 0)
+          return children;
 
         const renderItems = (
           entries: DyvixContextMenuItemConfig[],
           index: string,
           separated?: boolean
-        ): React.ReactElement[] =>
-          entries.flatMap((ele, eleIndex) => {
+        ): React.ReactElement[] => {
+          if (!Array.isArray(entries)) return [];
+
+          return entries.flatMap((ele, eleIndex) => {
+            if (!ele || typeof ele !== 'object') return [];
             const renderedProps = {
               ...(ele.href && { href: ele.href }),
               ...(ele.onClick && { onClick: ele.onClick }),
@@ -178,8 +196,10 @@ const DyvixContextMenu = Object.assign(
 
             return [itemEl];
           });
+        };
 
         return items?.map((entry, index) => {
+          if (!entry || typeof entry !== 'object') return null;
           const type = entry.type;
 
           if (type === 'separator') {
@@ -269,6 +289,7 @@ const DyvixContextMenu = Object.assign(
       const { style: splitWrapperStyles, ...restWrapperProps } = wrapperProps;
       const props = {
         ...restElementProps,
+        role: 'menu',
         className: ConstructClasses(
           'dyvix-context-menu',
           !currentTheme?.class ? 'dyvix-context-menu-default' : '',
@@ -284,6 +305,13 @@ const DyvixContextMenu = Object.assign(
         top: computedCord.y,
         left: computedCord.x,
         ...splitWrapperStyles,
+        ...{
+          ...(background && {
+            '--dyvix-context-menu-bg': background,
+            '--dyvix-context-menu-hover-bg': background
+          }),
+          ...(color && { '--dyvix-context-menu-color': color })
+        },
         ...overrides
       };
 

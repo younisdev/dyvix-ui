@@ -1,0 +1,222 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { render, screen, waitFor, within } from '@testing-library/react';
+import {
+  DyvixContextMenu,
+  DyvixContextMenuGroup,
+  DyvixContextMenuItem,
+  DyvixContextMenuSeparator
+} from '../src';
+import userEvent from '@testing-library/user-event';
+import { expectErrorTransaction } from './utils/testHelpers';
+
+vi.mock('gsap', async () => ({
+  default: (await import('./utils/gsapTestHelpers')).gsapMock,
+  gsap: (await import('./utils/gsapTestHelpers')).gsapMock
+}));
+
+vi.mock('@gsap/react', async () => ({
+  useGSAP: (await import('./utils/gsapTestHelpers')).useGSAPMock
+}));
+
+describe('DyvixContextMenu Test', () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it('renders context-menu children', async () => {
+    const user = userEvent.setup();
+    const onRefresh = vi.fn();
+    const onAdd = vi.fn();
+    const onDelete = vi.fn();
+
+    const { container } = render(
+      <DyvixContextMenu>
+        <DyvixContextMenuGroup>
+          <DyvixContextMenuItem onClick={onRefresh}>
+            Refresh
+          </DyvixContextMenuItem>
+          <DyvixContextMenuItem onClick={onAdd}>Add</DyvixContextMenuItem>
+        </DyvixContextMenuGroup>
+        <DyvixContextMenuSeparator />
+        <DyvixContextMenuGroup>
+          <DyvixContextMenuItem onClick={onDelete}>Delete</DyvixContextMenuItem>
+        </DyvixContextMenuGroup>
+      </DyvixContextMenu>
+    );
+
+    const triggerArea = container;
+    await user.pointer({ keys: '[MouseRight]', target: triggerArea });
+
+    const menu = await screen.findByRole('menu');
+    expect(menu).toBeInTheDocument();
+
+    const seperator = within(menu).getByRole('separator');
+    expect(seperator).toBeInTheDocument();
+
+    const groups = within(menu).getAllByRole('group') as HTMLElement[];
+    expect(groups).toHaveLength(2);
+
+    const itemsOfGroup1 = within(groups[0]!).getAllByRole(
+      'menuitem'
+    ) as HTMLElement[];
+    expect(itemsOfGroup1).toHaveLength(2);
+
+    const sampleItem = itemsOfGroup1[0] as HTMLElement;
+
+    await user.click(sampleItem);
+
+    expect(onRefresh).toHaveBeenCalledOnce();
+  });
+
+  it('renders context-menu using config-driven mode', async () => {
+    const user = userEvent.setup();
+    const onRefresh = vi.fn();
+    const onAdd = vi.fn();
+    const onDelete = vi.fn();
+
+    const { container } = render(
+      <DyvixContextMenu
+        items={[
+          {
+            type: 'group',
+            items: [
+              { label: 'Refresh', onClick: onRefresh },
+              { label: 'Add', onClick: onAdd }
+            ]
+          },
+          { type: 'separator' },
+          { type: 'group', items: [{ label: 'Delete', onClick: onDelete }] }
+        ]}
+      />
+    );
+
+    const triggerArea = container;
+    await user.pointer({ keys: '[MouseRight]', target: triggerArea });
+
+    const menu = await screen.findByRole('menu');
+    expect(menu).toBeInTheDocument();
+
+    const seperator = within(menu).getByRole('separator');
+    expect(seperator).toBeInTheDocument();
+
+    const groups = within(menu).getAllByRole('group') as HTMLElement[];
+    expect(groups).toHaveLength(2);
+
+    const itemsOfGroup1 = within(groups[0]!).getAllByRole(
+      'menuitem'
+    ) as HTMLElement[];
+    expect(itemsOfGroup1).toHaveLength(2);
+
+    const sampleItem = itemsOfGroup1[0] as HTMLElement;
+
+    expect(sampleItem).toHaveTextContent('Refresh');
+
+    await user.click(sampleItem);
+
+    expect(onRefresh).toHaveBeenCalledOnce();
+  });
+
+  it('prevents item from triggering when disabled', async () => {
+    const user = userEvent.setup();
+    const onDelete = vi.fn();
+
+    const { container } = render(
+      <DyvixContextMenu>
+        <DyvixContextMenuGroup>
+          <DyvixContextMenuItem onClick={onDelete} disabled>
+            Delete (disabled)
+          </DyvixContextMenuItem>
+        </DyvixContextMenuGroup>
+      </DyvixContextMenu>
+    );
+    const triggerArea = container;
+    await user.pointer({ keys: '[MouseRight]', target: triggerArea });
+
+    const menu = await screen.findByRole('menu');
+    expect(menu).toBeInTheDocument();
+
+    const group = within(menu).getByRole('group') as HTMLElement;
+    expect(group).toBeInTheDocument();
+
+    const disabledItem = within(group).getByRole('menuitem') as HTMLElement;
+    expect(disabledItem).toHaveAttribute('aria-disabled', 'true');
+    expect(disabledItem).toHaveClass('disabled');
+
+    await user.click(disabledItem);
+    expect(onDelete).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    {
+      name: 'children and items are both missing',
+      items: undefined,
+      expectedError: 'items prop must be a valid array.'
+    },
+    {
+      name: 'items is empty when children are omitted',
+      items: [],
+      expectedError: 'items prop must be a valid array.'
+    },
+    {
+      name: 'entry is null',
+      items: [null] as any,
+      expectedError: 'All menu item entries must be objects containing a label.'
+    },
+    {
+      name: 'entry is not an object',
+      items: ['not-an-object'] as any,
+      expectedError: 'All menu item entries must be objects containing a label.'
+    },
+    {
+      name: 'entry has an unknown type',
+      items: [{ type: 'unknown', label: 'Bad' }] as any,
+      expectedError: 'All menu item entries must be objects containing a label.'
+    },
+    {
+      name: 'group items array is empty',
+      items: [{ type: 'group', items: [] }] as any,
+      expectedError: 'All menu item entries must be objects containing a label.'
+    },
+    {
+      name: 'group items is not an array',
+      items: [{ type: 'group', items: 'not-an-array' }] as any,
+      expectedError: 'All menu item entries must be objects containing a label.'
+    },
+    {
+      name: 'item entry is missing label',
+      items: [{}] as any,
+      expectedError: 'All menu item entries must be objects containing a label.'
+    }
+  ])('logs an error when $name', async ({ items, expectedError }) => {
+    await expectErrorTransaction(
+      <DyvixContextMenu items={items} />,
+      expectedError
+    );
+  });
+  it('applies background, color, and CSS variable overrides to wrapper', async () => {
+    const user = userEvent.setup();
+
+    const { container } = render(
+      <DyvixContextMenu
+        items={[
+          {
+            type: 'group',
+            items: [{ label: 'Refresh' }, { label: 'Add' }]
+          }
+        ]}
+        background="#111827"
+        color="#f9fafb"
+        overrides={{ '--dyvix-context-menu-border-radius': '8px' }}
+      />
+    );
+    const triggerArea = container;
+    await user.pointer({ keys: '[MouseRight]', target: triggerArea });
+    await waitFor(() => {
+      const wrapper = screen.getByRole('menu').parentElement;
+
+      expect(wrapper).toHaveStyle({
+        '--dyvix-context-menu-bg': '#111827',
+        '--dyvix-context-menu-color': '#f9fafb',
+        '--dyvix-context-menu-border-radius': '8px'
+      });
+    });
+  });
+});

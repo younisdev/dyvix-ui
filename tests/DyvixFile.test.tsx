@@ -2,28 +2,20 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { DyvixFile } from '../src';
 import userEvent from '@testing-library/user-event';
+import { createMockAnimationAndThemeConfig } from './utils/testHelpers';
 
-vi.mock('gsap', () => ({
-  default: {
-    set: vi.fn(),
-    fromTo: vi.fn(),
-    to: vi.fn(),
-    timeline: vi.fn(() => ({
-      to: vi.fn().mockReturnThis()
-    }))
-  }
+vi.mock('gsap', async () => ({
+  default: (await import('./utils/gsapTestHelpers')).gsapMock,
+  gsap: (await import('./utils/gsapTestHelpers')).gsapMock
 }));
 
-vi.mock('@gsap/react', () => ({
-  useGSAP: vi.fn()
+vi.mock('@gsap/react', async () => ({
+  useGSAP: (await import('./utils/gsapTestHelpers')).useGSAPMock
 }));
 
 vi.mock('../src/components/file/validation', () => ({
   Validatefile: vi.fn(async (_animation, theme, setConfig) => {
-    setConfig({
-      theme: theme ? { class: `dyvix-file-${theme.toLowerCase()}` } : null,
-      animation: { 'default-duration': 0.3, ease: 'power2.out' }
-    });
+    setConfig(createMockAnimationAndThemeConfig('File', theme));
     return { status: 'ok' };
   })
 }));

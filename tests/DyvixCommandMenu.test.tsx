@@ -1,32 +1,22 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { DyvixCommandMenu } from '../src';
 import userEvent from '@testing-library/user-event';
+import { createMockAnimationAndThemeConfig } from './utils/testHelpers';
 
-vi.mock('gsap', () => ({
-  default: {
-    set: vi.fn(),
-    fromTo: vi.fn(),
-    to: vi.fn(),
-    timeline: vi.fn(() => ({
-      to: vi.fn().mockReturnThis()
-    }))
-  }
+vi.mock('gsap', async () => ({
+  default: (await import('./utils/gsapTestHelpers')).gsapMock,
+  gsap: (await import('./utils/gsapTestHelpers')).gsapMock
 }));
 
-vi.mock('@gsap/react', () => ({
-  useGSAP: vi.fn()
+vi.mock('@gsap/react', async () => ({
+  useGSAP: (await import('./utils/gsapTestHelpers')).useGSAPMock
 }));
 
 vi.mock('../src/components/command-menu/validation', () => ({
   ValidateCommandMenu: vi.fn(
     async (_commands, _animation, theme, setConfig) => {
-      setConfig({
-        theme: theme
-          ? { class: `dyvix-command-menu-${theme.toLowerCase()}` }
-          : null,
-        animation: { 'default-duration': 0.3, ease: 'power2.out' }
-      });
+      setConfig(createMockAnimationAndThemeConfig('Command-Menu', theme));
       return { status: 'ok' };
     }
   )
@@ -141,6 +131,114 @@ describe('DyvixCommandMenu Test', () => {
       expect(screen.queryByText('pong')).not.toBeInTheDocument();
       expect(screen.queryByText('clear')).not.toBeInTheDocument();
     });
+  });
+
+  it('prints command results and reports synchronous and asynchronous errors', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <DyvixCommandMenu
+        commands={[
+          {
+            name: 'result',
+            description: 'Returns a value',
+            execute: () => 'done'
+          },
+          {
+            name: 'async',
+            description: 'Returns asynchronously',
+            execute: async () => 'async done'
+          },
+          {
+            name: 'throw',
+            description: 'Throws synchronously',
+            execute: () => {
+              throw new Error('sync failure');
+            }
+          },
+          {
+            name: 'reject',
+            description: 'Rejects asynchronously',
+            execute: async () => {
+              throw new Error('async failure');
+            }
+          }
+        ]}
+      />
+    );
+
+    const input = screen.getByRole('textbox');
+    await user.type(input, 'result{Enter}');
+    expect(await screen.findByText('done')).toBeInTheDocument();
+
+    await user.type(input, 'async{Enter}');
+    expect(await screen.findByText('async done')).toBeInTheDocument();
+
+    await user.type(input, 'throw{Enter}');
+    expect(
+      await screen.findByText(/Command error: Error: sync failure/)
+    ).toBeInTheDocument();
+
+    await user.type(input, 'reject{Enter}');
+    expect(
+      await screen.findByText(/Command error: Error: async failure/)
+    ).toBeInTheDocument();
+  });
+
+  it('captures console output and global errors as command-menu logs', async () => {
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const { unmount } = render(<DyvixCommandMenu />);
+
+    console.log('captured', { ok: true });
+    window.dispatchEvent(
+      new ErrorEvent('error', {
+        message: 'window failure',
+        filename: 'app.js',
+        lineno: 2,
+        colno: 3
+      })
+    );
+    const rejection = Object.assign(new Event('unhandledrejection'), {
+      reason: new Error('promise failure')
+    });
+    window.dispatchEvent(rejection);
+
+    expect(await screen.findByText('captured {"ok":true}')).toBeInTheDocument();
+    expect(
+      await screen.findByText('[CRASH] window failure (app.js:2:3)')
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByText('[UNHANDLED REJECTION] promise failure')
+    ).toBeInTheDocument();
+
+    unmount();
+    expect(logSpy).toHaveBeenCalledWith('captured', { ok: true });
+    logSpy.mockRestore();
+  });
+
+  it('drags the command menu when enabled and leaves it fixed when disabled', () => {
+    const { container, rerender } = render(<DyvixCommandMenu />);
+    const wrapper = container.querySelector(
+      '.dyvix-command-menu-wrapper'
+    ) as HTMLDivElement;
+    const header = container.querySelector(
+      '.dyvix-command-menu-header'
+    ) as HTMLHeadingElement;
+
+    fireEvent.mouseDown(header, { clientX: 20, clientY: 30 });
+    fireEvent.mouseMove(window, { clientX: 70, clientY: 90 });
+    expect(wrapper.style.left).toBe('50px');
+    expect(wrapper.style.top).toBe('60px');
+    fireEvent.mouseUp(window);
+
+    rerender(<DyvixCommandMenu draggable={false} />);
+    const fixedHeader = container.querySelector(
+      '.dyvix-command-menu-header'
+    ) as HTMLHeadingElement;
+    fireEvent.mouseDown(fixedHeader, { clientX: 10, clientY: 10 });
+    fireEvent.mouseMove(window, { clientX: 100, clientY: 100 });
+    expect(wrapper.style.left).toBe('50px');
+    expect(wrapper.style.top).toBe('60px');
   });
 
   it('applies background, color, and CSS variable overrides to wrapper', async () => {
