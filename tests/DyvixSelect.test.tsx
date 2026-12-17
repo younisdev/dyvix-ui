@@ -12,14 +12,17 @@ vi.mock('@gsap/react', async () => ({
   useGSAP: (await import('./utils/gsapTestHelpers')).useGSAPMock
 }));
 
-vi.mock('../src/components/button/validation', () => ({
-  Validatebtn: vi.fn(async (_animation, theme, setConfig) => {
-    setConfig({
-      theme: theme ? { class: `dyvix-button-${theme.toLowerCase()}` } : null,
-      animation: { 'default-duration': 0.3, ease: 'power2.out' }
-    });
-    return { status: 'ok' };
-  })
+vi.mock('../src/components/select/validation', () => ({
+  ValidateSelect: vi.fn(
+    async (_elements, _parsedType, _animation, theme, setConfig) => {
+      setConfig({
+        theme: theme ? { class: `dyvix-select-${theme.toLowerCase()}` } : null,
+        animation: { 'default-duration': 0.3, ease: 'power2.out' }
+      });
+
+      return { status: 'ok' };
+    }
+  )
 }));
 
 describe('DyvixSelect Test', () => {
