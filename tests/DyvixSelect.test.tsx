@@ -1,10 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import {
-  render,
-  screen,
-  waitFor,
-  within
-} from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { DyvixSelect } from '../src';
 import userEvent from '@testing-library/user-event';
 
