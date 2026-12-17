@@ -4,19 +4,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { DyvixNav } from '../src';
 
-vi.mock('gsap', () => ({
-  default: {
-    set: vi.fn(),
-    fromTo: vi.fn(),
-    to: vi.fn(),
-    timeline: vi.fn(() => ({
-      to: vi.fn().mockReturnThis()
-    }))
-  }
+vi.mock('gsap', async () => ({
+  default: (await import('./utils/gsapTestHelpers')).gsapMock,
+  gsap: (await import('./utils/gsapTestHelpers')).gsapMock
 }));
 
-vi.mock('@gsap/react', () => ({
-  useGSAP: vi.fn()
+vi.mock('@gsap/react', async () => ({
+  useGSAP: (await import('./utils/gsapTestHelpers')).useGSAPMock
 }));
 
 describe('DyvixNav Crimson theme', () => {

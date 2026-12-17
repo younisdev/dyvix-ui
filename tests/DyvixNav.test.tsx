@@ -4,19 +4,13 @@ import { DyvixNav } from '../src';
 import userEvent from '@testing-library/user-event';
 import { expectErrorTransaction } from './utils/testHelpers';
 
-vi.mock('gsap', () => ({
-  default: {
-    set: vi.fn(),
-    fromTo: vi.fn(),
-    to: vi.fn(),
-    timeline: vi.fn(() => ({
-      to: vi.fn().mockReturnThis()
-    }))
-  }
+vi.mock('gsap', async () => ({
+  default: (await import('./utils/gsapTestHelpers')).gsapMock,
+  gsap: (await import('./utils/gsapTestHelpers')).gsapMock
 }));
 
-vi.mock('@gsap/react', () => ({
-  useGSAP: vi.fn()
+vi.mock('@gsap/react', async () => ({
+  useGSAP: (await import('./utils/gsapTestHelpers')).useGSAPMock
 }));
 
 describe('DyvixNav Test', () => {

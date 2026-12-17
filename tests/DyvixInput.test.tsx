@@ -2,28 +2,22 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, waitFor } from '@testing-library/react';
 import { DyvixInput, type DyvixInputType } from '../src';
 import userEvent from '@testing-library/user-event';
+import { createMockAnimationAndThemeConfig } from './utils/testHelpers';
 
-vi.mock('gsap', () => ({
-  default: {
-    set: vi.fn(),
-    fromTo: vi.fn(),
-    to: vi.fn(),
-    timeline: vi.fn(() => ({
-      to: vi.fn().mockReturnThis()
-    }))
-  }
+vi.mock('gsap', async () => ({
+  default: (await import('./utils/gsapTestHelpers')).gsapMock,
+  gsap: (await import('./utils/gsapTestHelpers')).gsapMock
 }));
 
-vi.mock('@gsap/react', () => ({
-  useGSAP: vi.fn()
+vi.mock('@gsap/react', async () => ({
+  useGSAP: (await import('./utils/gsapTestHelpers')).useGSAPMock
 }));
 
 vi.mock('../src/components/input/validation', () => ({
   Validateinput: vi.fn(async (_animation, theme, type, setConfig) => {
     setConfig({
-      theme: theme ? { class: `dyvix-input-${theme.toLowerCase()}` } : null,
-      type: { type: type, class: `dyvix-input-${type}` },
-      animation: { 'default-duration': 0.3, ease: 'power2.out' }
+      ...createMockAnimationAndThemeConfig('Input', theme),
+      type: { type: type, class: `dyvix-input-${type}` }
     });
     return { status: 'ok' };
   })

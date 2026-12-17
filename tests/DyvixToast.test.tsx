@@ -3,31 +3,14 @@ import { act, render, screen } from '@testing-library/react';
 import { DyvixToastContainer, dyvixToast } from '../src';
 import typesList from '../src/components/toast/dependencies/types.json';
 
-vi.mock('gsap', () => ({
-  default: {
-    set: vi.fn(),
-    fromTo: vi.fn(),
-    to: vi.fn(),
-    timeline: vi.fn(() => ({
-      fromTo: vi.fn().mockReturnThis(),
-      to: vi.fn().mockReturnThis()
-    }))
-  }
+vi.mock('gsap', async () => ({
+  default: (await import('./utils/gsapTestHelpers')).gsapMock,
+  gsap: (await import('./utils/gsapTestHelpers')).gsapMock
 }));
-vi.mock('@gsap/react', async () => {
-  const React = await import('react');
-  return {
-    useGSAP: (
-      cb: () => void,
-      deps?: unknown[] | { dependencies?: unknown[] }
-    ) => {
-      const depArray = Array.isArray(deps) ? deps : (deps?.dependencies ?? []);
-      React.useEffect(() => {
-        cb();
-      }, depArray);
-    }
-  };
-});
+
+vi.mock('@gsap/react', async () => ({
+  useGSAP: (await import('./utils/gsapTestHelpers')).useGSAPMock
+}));
 
 vi.mock('../src/components/toast/validation', () => ({
   ValidateToast: vi.fn(async (...args: unknown[]) => {
