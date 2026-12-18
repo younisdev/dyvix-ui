@@ -799,6 +799,12 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
                                       )
                                     }
                                     {...(id && { id: `${id}-${index}` })}
+                                    {...(fieldError && {
+                                      'aria-invalid': true
+                                    })}
+                                    {...(ErrorId && {
+                                      'aria-describedby': ErrorId
+                                    })}
                                   />
                                   {opt}
                                 </DyvixLabel>
