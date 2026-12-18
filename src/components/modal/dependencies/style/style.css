@@ -403,18 +403,20 @@
 .grouped-elements:has(.dyvix-file-wrapper) {
   flex-direction: row;
   align-items: center;
-  width: 80%;
+  gap: 12px;
+  width: 100%;
   max-width: 100%;
   min-height: 0;
   height: auto;
-  max-height: 50px;
+  max-height: none;
 }
 .grouped-elements .dyvix-file-wrapper {
-  flex: 1;
+  flex: 1 1 calc(50% - 6px);
   max-width: 15rem;
   min-width: 0;
   width: 100%;
-  max-height: 50px;
+  max-height: none;
+  margin: 0;
 }
 .dyvix-modal-file .dyvix-file-ui p {
   font-size: 0.5rem;

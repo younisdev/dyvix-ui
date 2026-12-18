@@ -290,6 +290,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
     radio: 72
   };
   const ROW_GAP = 24;
+  const FILE_ROW_GAP = 12;
   const BASEHEIGHT = 200; // Ceiling space + Floor space combined
   const safeField = fields || [];
 
@@ -299,8 +300,10 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
       const type = field?.type;
       const gap = index < safeField.length - 1 ? ROW_GAP : 0;
       const height = ROW_HEIGHT[type] ?? ROW_HEIGHT.text;
+      const fileRows = type === 'file' ? Math.ceil(field.amount / 2) : 1;
+      const fileRowGaps = Math.max(0, fileRows - 1) * FILE_ROW_GAP;
 
-      return acc + height! + gap;
+      return acc + height! * fileRows + fileRowGaps + gap;
     }, 0);
 
   const geometryBuffer =
