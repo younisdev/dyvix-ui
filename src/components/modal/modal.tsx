@@ -523,6 +523,8 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
       {visibility && (
         <dialog
           onCancel={(event) => {
+            if (event.target !== event.currentTarget) return;
+
             event.preventDefault();
             handleModalClose();
           }}
