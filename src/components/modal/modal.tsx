@@ -354,6 +354,11 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
     height: dynamicHeight,
     width: dynamicWidth,
     maxHeight: 'calc(100dvh - 6rem)',
+    ...(!dynamicPositioning &&
+      safeField.length > 4 && {
+        overflowY: 'auto',
+        overscrollBehavior: 'contain'
+      }),
     maxWidth: 'min(100%, 95vh)',
     transition: 'all 0.3s ease-out',
     ...(fields?.length > 7 &&
