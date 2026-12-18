@@ -3,7 +3,6 @@ import DyvixSelect from '../select/SelectCompiler';
 import validationData from './dependencies/validator/validators.json';
 import typesData from './dependencies/types.json';
 import './dependencies/style/style.css';
-import * as validatorsFunctions from './dependencies/validator/validators';
 import {
   ExecuteValidator,
   ExecuteRegex
@@ -101,6 +100,14 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
   const latestConfig = React.useRef({ steps, elements });
   latestConfig.current = { steps, elements };
 
+  const instanceId = React.useId();
+  const modalRef = React.useRef<HTMLFormElement | null>(null);
+  const wrapperRef = React.useRef<HTMLDialogElement | null>(null);
+  const addedToTimeLineRef = React.useRef<{
+    theme: string | null;
+    animation: string | null;
+  } | null>(null);
+
   React.useEffect(() => {
     async function GetFields() {
       const { steps, elements } = latestConfig.current;
@@ -141,13 +148,6 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
     };
   }, [theme, stepsKey, elementsKey, preset, animation, title]);
 
-  const instanceId = React.useId();
-  const modalRef = React.useRef<HTMLFormElement | null>(null);
-  const wrapperRef = React.useRef<HTMLDivElement | null>(null);
-  const addedToTimeLineRef = React.useRef<{
-    theme: string | null;
-    animation: string | null;
-  } | null>(null);
   function handleInputChange(name: string, value: any) {
     const nextData = { ...data, [name]: value };
     SetData(nextData);
@@ -163,7 +163,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
       onClose();
     }
   }
-  function handleValidation(data: Record<string, string | number>) {
+  function handleValidation(data: Record<string, any>) {
     const newErrors: Record<string, string | null> = {};
     for (const field of fields) {
       if (field && Array.isArray(field.match) && field.match !== undefined) {
@@ -280,11 +280,18 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
   // text row height seem to be suitable for other elements
   // Add more mapping keys if other elements started spacing weird
   const ROW_HEIGHT: Record<string, number> = {
-    text: 56,
-    radio: 65
+    text: 58,
+    textarea: 90,
+    select: 58,
+    'd-select': 58,
+    autocomplete: 58,
+    checkbox: 58,
+    file: 58,
+    radio: 72
   };
-  const ROW_GAP = 25;
-  const BASEHEIGHT = 192; // Ceiling space + Floor space combined
+  const ROW_GAP = 24;
+  const FILE_ROW_GAP = 12;
+  const BASEHEIGHT = 200; // Ceiling space + Floor space combined
   const safeField = fields || [];
 
   let TOTAL_HEIGHT =
@@ -293,8 +300,10 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
       const type = field?.type;
       const gap = index < safeField.length - 1 ? ROW_GAP : 0;
       const height = ROW_HEIGHT[type] ?? ROW_HEIGHT.text;
+      const fileRows = type === 'file' ? Math.ceil(field.amount / 2) : 1;
+      const fileRowGaps = Math.max(0, fileRows - 1) * FILE_ROW_GAP;
 
-      return acc + height! + gap;
+      return acc + height! * fileRows + fileRowGaps + gap;
     }, 0);
 
   const geometryBuffer =
@@ -330,16 +339,26 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
   const combinedWrapperStyle = {
     ...(!animation && { opacity: 1 }),
     ...wrapperProps.style,
+    ...(!dynamicPositioning && {
+      position: 'static',
+      inset: 'auto',
+      margin: '5px'
+    }),
     ...{
       ...(background && { '--dyvix-modal-bg': background })
     },
     ...overrides
   };
   const modalStyles = {
-    margin: 'auto',
+    margin: dynamicPositioning ? 'auto' : '0',
     height: dynamicHeight,
     width: dynamicWidth,
     maxHeight: 'calc(100dvh - 6rem)',
+    ...(!dynamicPositioning &&
+      safeField.length > 4 && {
+        overflowY: 'auto',
+        overscrollBehavior: 'contain'
+      }),
     maxWidth: 'min(100%, 95vh)',
     transition: 'all 0.3s ease-out',
     ...(fields?.length > 7 &&
@@ -347,11 +366,10 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
     ...splitElementStyles
   };
 
-  title = modalSteps[currentStep]?.title || title;
-
-  if (currentPreset && !title) {
-    title = currentPreset['default-title'] || title;
-  }
+  const resolvedTitle =
+    modalSteps[currentStep]?.title ||
+    title ||
+    (currentPreset ? currentPreset['default-title'] : undefined);
   React.useEffect(() => {
     modalSteps.forEach((fields) =>
       fields.elements?.forEach((field) => {
@@ -388,13 +406,31 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
     }
   }, [visibility, modalSteps, currentStep]); // It only runs when the modal opens/closes
 
+  React.useLayoutEffect(() => {
+    const dialog = wrapperRef.current;
+
+    if (visibility && dialog && !dialog.open) {
+      dynamicPositioning ? dialog.showModal() : dialog.show();
+    }
+  }, [visibility, dynamicPositioning]);
+
+  function finishModalClose() {
+    const dialog = wrapperRef.current;
+
+    if (dialog?.open) {
+      dialog.close();
+    }
+
+    SetVisibility(false);
+  }
+
   useGSAP(
     () => {
       if (!wrapperRef.current) return;
 
       if (!currentAnimation) {
         if (status === 'leaving') {
-          SetVisibility(false);
+          finishModalClose();
         }
 
         return;
@@ -437,7 +473,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
             ...currentAnimation.from,
             duration: currentAnimation['default-duration'],
             ease: currentAnimation.ease,
-            onComplete: () => SetVisibility(false)
+            onComplete: () => finishModalClose()
           });
           timeline.add(leavingTween, '+=0');
           addedToTimeLineRef.current = null;
@@ -462,7 +498,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
           ...currentAnimation.from,
           duration: currentAnimation['default-duration'],
           ease: currentAnimation.ease,
-          onComplete: () => SetVisibility(false)
+          onComplete: () => finishModalClose()
         });
       }
     },
@@ -495,14 +531,18 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
   return (
     <>
       {visibility && (
-        <div
+        <dialog
+          onCancel={(event) => {
+            if (event.target !== event.currentTarget) return;
+
+            event.preventDefault();
+            handleModalClose();
+          }}
           ref={wrapperRef}
           className={ConstructClasses(
             'dyvix-modal-wrapper',
             currentTheme?.radiused ? 'dyvix-modal-radiused' : ''
           )}
-          role="dialog"
-          aria-modal="true"
           aria-labelledby={`header_${instanceId}`}
           {...wrapperProps}
           style={combinedWrapperStyle}
@@ -521,11 +561,11 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
                 onClick={() => handleModalClose()}
                 aria-label="Close modal"
                 style={{
-                  top: currentTheme?.radiused ? '2rem' : '1rem',
-                  right: currentTheme?.radiused ? '9rem' : '1rem'
+                  top: currentTheme?.radiused ? '4.5rem' : '1rem',
+                  right: currentTheme?.radiused ? '2rem' : '1rem'
                 }}
               >
-                ✕
+                ×
               </button>
             )}
             <h3
@@ -533,7 +573,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
               id={`header_${instanceId}`}
               style={themeTextStyle}
             >
-              {title}
+              {resolvedTitle}
             </h3>
 
             {modalSteps.length > 1 && (
@@ -628,6 +668,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
                         `dyvix-modal-element ` + elementDef?.['default-class'],
                       name: name,
                       theme: theme,
+                      ...(fieldError && { 'aria-invalid': true }),
                       style: {
                         fontSize: fontSize,
                         fontWeight: fontWeight,
@@ -694,7 +735,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
                     };
 
                     return (
-                      <div className="dyvix-field-wrapper" key={name}>
+                      <div className="dyvix-field-wrapper" key={`${name}-${j}`}>
                         {elementDef!['requires-options'] && Tag === 'select' ? (
                           (() => {
                             // strip the element from any value props
@@ -750,7 +791,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
                                 >
                                   <input
                                     type="radio"
-                                    className=".dyvix-modal-radio"
+                                    className="dyvix-modal-radio"
                                     name={name}
                                     value={optionValue}
                                     checked={
@@ -763,6 +804,12 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
                                       )
                                     }
                                     {...(id && { id: `${id}-${index}` })}
+                                    {...(fieldError && {
+                                      'aria-invalid': true
+                                    })}
+                                    {...(ErrorId && {
+                                      'aria-describedby': ErrorId
+                                    })}
                                   />
                                   {opt}
                                 </DyvixLabel>
@@ -836,7 +883,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
               )}
             </div>
           </form>
-        </div>
+        </dialog>
       )}
     </>
   );

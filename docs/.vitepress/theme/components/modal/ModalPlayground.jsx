@@ -182,7 +182,11 @@ export default function ModalPlayground() {
       componentCallback={setConfig}
       tag={'DyvixModal'}
     >
-      <DyvixModal onClick={() => console.log('clicked')} {...probs} />
+      <DyvixModal
+        dynamicPositioning={false}
+        onClick={() => console.log('clicked')}
+        {...probs}
+      />
     </Wrapper>
   );
 }

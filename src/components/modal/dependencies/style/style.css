@@ -10,6 +10,9 @@
   opacity: 0;
   z-index: var(--dyvix-modal-z-index, 300);
   pointer-events: none;
+  border: none;
+  padding: 0;
+  color: inherit;
 }
 .dyvix-modal-radiused,
 .dyvix-modal-radiused * {
@@ -204,7 +207,10 @@
   min-height: 2.8rem;
 }
 .dyvix-modal-wrapper .dyvix-modal .dyvix-button-wrapper {
-  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
   height: 2.8rem;
   flex: 0;
   min-height: 2.8rem;
@@ -216,8 +222,10 @@
 .dyvix-modal-button-holder {
   display: flex;
   flex-direction: row;
-  gap: 0;
-  margin-top: 10px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-block: auto;
   flex-wrap: wrap;
   width: 100%;
 }
@@ -270,7 +278,8 @@
   border-radius: 50%;
   background: transparent;
   color: rgb(103, 102, 102);
-  font-size: 1rem;
+  font-size: 1.5rem;
+  line-height: 1;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -397,18 +406,20 @@
 .grouped-elements:has(.dyvix-file-wrapper) {
   flex-direction: row;
   align-items: center;
-  width: 80%;
+  gap: 12px;
+  width: 100%;
   max-width: 100%;
   min-height: 0;
   height: auto;
-  max-height: 50px;
+  max-height: none;
 }
 .grouped-elements .dyvix-file-wrapper {
-  flex: 1;
+  flex: 1 1 calc(50% - 6px);
   max-width: 15rem;
   min-width: 0;
   width: 100%;
-  max-height: 50px;
+  max-height: none;
+  margin: 0;
 }
 .dyvix-modal-file .dyvix-file-ui p {
   font-size: 0.5rem;
