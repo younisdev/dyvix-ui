@@ -10,6 +10,9 @@
   opacity: 0;
   z-index: var(--dyvix-modal-z-index, 300);
   pointer-events: none;
+  border: none;
+  padding: 0;
+  color: inherit;
 }
 .dyvix-modal-radiused,
 .dyvix-modal-radiused * {
