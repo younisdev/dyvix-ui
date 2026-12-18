@@ -280,11 +280,17 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
   // text row height seem to be suitable for other elements
   // Add more mapping keys if other elements started spacing weird
   const ROW_HEIGHT: Record<string, number> = {
-    text: 56,
-    radio: 65
+    text: 58,
+    textarea: 90,
+    select: 58,
+    'd-select': 58,
+    autocomplete: 58,
+    checkbox: 58,
+    file: 58,
+    radio: 72
   };
-  const ROW_GAP = 25;
-  const BASEHEIGHT = 192; // Ceiling space + Floor space combined
+  const ROW_GAP = 24;
+  const BASEHEIGHT = 200; // Ceiling space + Floor space combined
   const safeField = fields || [];
 
   let TOTAL_HEIGHT =
@@ -540,11 +546,11 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
                 onClick={() => handleModalClose()}
                 aria-label="Close modal"
                 style={{
-                  top: currentTheme?.radiused ? '2rem' : '1rem',
-                  right: currentTheme?.radiused ? '9rem' : '1rem'
+                  top: currentTheme?.radiused ? '4.5rem' : '1rem',
+                  right: currentTheme?.radiused ? '2rem' : '1rem'
                 }}
               >
-                ✕
+                ×
               </button>
             )}
             <h3

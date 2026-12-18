@@ -204,7 +204,10 @@
   min-height: 2.8rem;
 }
 .dyvix-modal-wrapper .dyvix-modal .dyvix-button-wrapper {
-  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
   height: 2.8rem;
   flex: 0;
   min-height: 2.8rem;
@@ -216,8 +219,10 @@
 .dyvix-modal-button-holder {
   display: flex;
   flex-direction: row;
-  gap: 0;
-  margin-top: 10px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-block: auto;
   flex-wrap: wrap;
   width: 100%;
 }
@@ -270,7 +275,8 @@
   border-radius: 50%;
   background: transparent;
   color: rgb(103, 102, 102);
-  font-size: 1rem;
+  font-size: 1.5rem;
+  line-height: 1;
   cursor: pointer;
   display: flex;
   align-items: center;
