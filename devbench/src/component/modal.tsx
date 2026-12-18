@@ -40,7 +40,7 @@ export function ModalTest() {
 
   return (
     <DyvixModal
-      animation={'aurora'}
+      animation={'flip'}
       steps={[
         {
           title: 'Account Details',
