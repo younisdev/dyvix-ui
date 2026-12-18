@@ -40,6 +40,7 @@ export function ModalTest() {
 
   return (
     <DyvixModal
+    dynamicPositioning={false}
       animation={'flip'}
       steps={[
         {

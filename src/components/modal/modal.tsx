@@ -339,13 +339,18 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
   const combinedWrapperStyle = {
     ...(!animation && { opacity: 1 }),
     ...wrapperProps.style,
+    ...(!dynamicPositioning && {
+      position: 'static',
+      inset: 'auto',
+      margin: '5px'
+    }),
     ...{
       ...(background && { '--dyvix-modal-bg': background })
     },
     ...overrides
   };
   const modalStyles = {
-    margin: 'auto',
+    margin: dynamicPositioning ? 'auto' : '0',
     height: dynamicHeight,
     width: dynamicWidth,
     maxHeight: 'calc(100dvh - 6rem)',
@@ -400,9 +405,9 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
     const dialog = wrapperRef.current;
 
     if (visibility && dialog && !dialog.open) {
-      dialog.showModal();
+      dynamicPositioning ? dialog.showModal() : dialog.show();
     }
-  }, [visibility]);
+  }, [visibility, dynamicPositioning]);
 
   function finishModalClose() {
     const dialog = wrapperRef.current;
