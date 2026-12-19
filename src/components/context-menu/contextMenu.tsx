@@ -120,17 +120,20 @@ const DyvixContextMenu = Object.assign(
       React.useEffect(() => {
         const parent = controllerRef.current?.parentElement;
         if (!parent) return;
+        const addedTabIndex = !parent.hasAttribute('tabindex') && parent.tabIndex < 0;
+
+        if (addedTabIndex) {
+          parent.tabIndex = 0;
+        }
 
         const handleContextMenuCapture = (e: MouseEvent) => {
           exitDirectionRef.current = 'prev';
           e.preventDefault();
+
           previousFocusRef.current =
             document.activeElement as HTMLElement | null;
-          setRawCords({
-            x: e.clientX,
-            y: e.clientY
-          });
 
+          setRawCords({ x: e.clientX, y: e.clientY });
           setMounted(true);
           SetStatus('entering');
         };
@@ -139,10 +142,55 @@ const DyvixContextMenu = Object.assign(
           e.stopPropagation();
         };
 
+        const handleContextMenuExternalKey = (e: KeyboardEvent) => {
+          const isShortcut =
+            (e.shiftKey && e.key === 'F10') || e.key === 'ContextMenu';
+          const activeElement = document.activeElement;
+
+          if (
+            !isShortcut ||
+            !(activeElement instanceof HTMLElement) ||
+            !parent.contains(activeElement)
+          ) {
+            return;
+          }
+
+          e.preventDefault();
+          e.stopPropagation();
+
+          exitDirectionRef.current = 'prev';
+          previousFocusRef.current = activeElement;
+
+          const rect = activeElement.getBoundingClientRect();
+
+          setRawCords({
+            x: rect.left,
+            y: rect.top
+          });
+
+          setMounted(true);
+          SetStatus('entering');
+        };
+
+        document.addEventListener(
+          'keydown',
+          handleContextMenuExternalKey,
+          true
+        );
         parent.addEventListener('contextmenu', handleContextMenuCapture, true);
         parent.addEventListener('contextmenu', handleContextMenuBubble);
 
         return () => {
+          if (addedTabIndex && parent.getAttribute('tabindex') === '0') {
+            parent.removeAttribute('tabindex');
+          }
+
+          document.removeEventListener(
+            'keydown',
+            handleContextMenuExternalKey,
+            true
+          );
+
           parent.removeEventListener(
             'contextmenu',
             handleContextMenuCapture,
@@ -151,7 +199,6 @@ const DyvixContextMenu = Object.assign(
           parent.removeEventListener('contextmenu', handleContextMenuBubble);
         };
       }, []);
-
       React.useLayoutEffect(() => {
         if (!mounted || !internalRef.current) return;
 

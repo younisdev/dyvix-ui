@@ -1,5 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within
+} from '@testing-library/react';
 import {
   DyvixContextMenu,
   DyvixContextMenuGroup,
@@ -113,6 +119,33 @@ describe('DyvixContextMenu Test', () => {
     await user.click(sampleItem);
 
     expect(onRefresh).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    ['Shift+F10', { key: 'F10', shiftKey: true }],
+    ['Context Menu key', { key: 'ContextMenu' }]
+  ])('opens from the %s keyboard shortcut', async (_, keyEvent) => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <section>
+        <p>Trigger area</p>
+        <DyvixContextMenu items={[{ label: 'Open' }]} />
+      </section>
+    );
+    const trigger = container.querySelector('section')!;
+    expect(trigger).toHaveAttribute('tabindex', '0');
+    await user.tab();
+    expect(trigger).toHaveFocus();
+
+    fireEvent.keyDown(trigger, keyEvent);
+
+    const menu = await screen.findByRole('menu');
+    const menuItem = within(menu).getByRole('menuitem');
+    await waitFor(() => expect(menuItem).toHaveFocus());
+
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+    expect(trigger).toHaveFocus();
   });
 
   it('focuses on the first item and triggers context-menu item using keyboard', async () => {
