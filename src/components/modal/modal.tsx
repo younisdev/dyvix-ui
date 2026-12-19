@@ -752,10 +752,8 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
                                 </option>
                                 {options?.map((opt, index) => (
                                   <option
-                                    role="option"
                                     key={index}
                                     value={opt}
-                                    tabIndex={index}
                                   >
                                     {opt}
                                   </option>
