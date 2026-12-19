@@ -48,8 +48,8 @@ describe('DyvixContextMenu Test', () => {
     const menu = await screen.findByRole('menu');
     expect(menu).toBeInTheDocument();
 
-    const seperator = within(menu).getByRole('separator');
-    expect(seperator).toBeInTheDocument();
+    const separator = within(menu).getByRole('separator');
+    expect(separator).toBeInTheDocument();
 
     const groups = within(menu).getAllByRole('group') as HTMLElement[];
     expect(groups).toHaveLength(2);
@@ -94,8 +94,8 @@ describe('DyvixContextMenu Test', () => {
     const menu = await screen.findByRole('menu');
     expect(menu).toBeInTheDocument();
 
-    const seperator = within(menu).getByRole('separator');
-    expect(seperator).toBeInTheDocument();
+    const separator = within(menu).getByRole('separator');
+    expect(separator).toBeInTheDocument();
 
     const groups = within(menu).getAllByRole('group') as HTMLElement[];
     expect(groups).toHaveLength(2);
@@ -112,6 +112,150 @@ describe('DyvixContextMenu Test', () => {
     await user.click(sampleItem);
 
     expect(onRefresh).toHaveBeenCalledOnce();
+  });
+
+  it('focuses on the first item and triggers context-menu item using keyboard', async () => {
+    const user = userEvent.setup();
+    const onRefresh = vi.fn();
+    const onAdd = vi.fn();
+    const onDelete = vi.fn();
+
+    const { container } = render(
+      <DyvixContextMenu>
+        <DyvixContextMenuGroup>
+          <DyvixContextMenuItem onClick={onRefresh}>
+            Refresh
+          </DyvixContextMenuItem>
+          <DyvixContextMenuItem onClick={onAdd}>Add</DyvixContextMenuItem>
+        </DyvixContextMenuGroup>
+        <DyvixContextMenuSeparator />
+        <DyvixContextMenuGroup>
+          <DyvixContextMenuItem onClick={onDelete}>Delete</DyvixContextMenuItem>
+        </DyvixContextMenuGroup>
+      </DyvixContextMenu>
+    );
+
+    const triggerArea = container;
+    await user.pointer({ keys: '[MouseRight]', target: triggerArea });
+
+    const menu = await screen.findByRole('menu');
+    expect(menu).toBeInTheDocument();
+
+    const items = within(menu).getAllByRole('menuitem') as HTMLElement[];
+    expect(items).toHaveLength(3);
+
+    expect(items[0]).toHaveFocus();
+    await user.keyboard('{ArrowDown}{ArrowDown}');
+    expect(items[2]).toHaveFocus();
+    await user.keyboard('{Enter}');
+
+    expect(onDelete).toHaveBeenCalledTimes(1);
+    await waitFor(() => {
+      expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    });
+  });
+
+  it('exits when escape and tab is pressed', async () => {
+    const user = userEvent.setup();
+    const onRefresh = vi.fn();
+    const onAdd = vi.fn();
+    const onDelete = vi.fn();
+
+    const { container } = render(
+      <DyvixContextMenu>
+        <DyvixContextMenuGroup>
+          <DyvixContextMenuItem onClick={onRefresh}>
+            Refresh
+          </DyvixContextMenuItem>
+          <DyvixContextMenuItem onClick={onAdd}>Add</DyvixContextMenuItem>
+        </DyvixContextMenuGroup>
+        <DyvixContextMenuSeparator />
+        <DyvixContextMenuGroup>
+          <DyvixContextMenuItem onClick={onDelete}>Delete</DyvixContextMenuItem>
+        </DyvixContextMenuGroup>
+      </DyvixContextMenu>
+    );
+
+    const triggerArea = container;
+    await user.pointer({ keys: '[MouseRight]', target: triggerArea });
+
+    const getMenu = async () => await screen.findByRole('menu');
+    let menu = await getMenu();
+    expect(menu).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+    await waitFor(() => {
+      expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    });
+
+    await user.pointer({ keys: '[MouseRight]', target: triggerArea });
+    menu = await getMenu();
+    expect(menu).toBeInTheDocument();
+
+    await user.keyboard('{Tab}');
+    await waitFor(() => {
+      expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    });
+  });
+
+  it('navigate to first and last items with home and end keys', async () => {
+    const user = userEvent.setup();
+
+    const { container } = render(
+      <DyvixContextMenu>
+        <DyvixContextMenuGroup>
+          <DyvixContextMenuItem>Refresh</DyvixContextMenuItem>
+          <DyvixContextMenuItem>Add</DyvixContextMenuItem>
+        </DyvixContextMenuGroup>
+        <DyvixContextMenuSeparator />
+        <DyvixContextMenuGroup>
+          <DyvixContextMenuItem>Delete</DyvixContextMenuItem>
+        </DyvixContextMenuGroup>
+      </DyvixContextMenu>
+    );
+
+    const triggerArea = container;
+    await user.pointer({ keys: '[MouseRight]', target: triggerArea });
+
+    const menu = await screen.findByRole('menu');
+    expect(menu).toBeInTheDocument();
+
+    const items = within(menu).getAllByRole('menuitem') as HTMLElement[];
+
+    await user.keyboard('{End}');
+    expect(items[items.length - 1]).toHaveFocus();
+    await user.keyboard('{Home}');
+    expect(items[0]).toHaveFocus();
+  });
+
+  it('Ignores disabled elements', async () => {
+    const user = userEvent.setup();
+
+    const { container } = render(
+      <DyvixContextMenu>
+        <DyvixContextMenuGroup>
+          <DyvixContextMenuItem disabled>Refresh</DyvixContextMenuItem>
+          <DyvixContextMenuItem>Add</DyvixContextMenuItem>
+        </DyvixContextMenuGroup>
+        <DyvixContextMenuSeparator />
+        <DyvixContextMenuGroup>
+          <DyvixContextMenuItem>Delete</DyvixContextMenuItem>
+        </DyvixContextMenuGroup>
+      </DyvixContextMenu>
+    );
+
+    const triggerArea = container;
+    await user.pointer({ keys: '[MouseRight]', target: triggerArea });
+
+    const menu = await screen.findByRole('menu');
+    expect(menu).toBeInTheDocument();
+
+    const items = within(menu).getAllByRole('menuitem') as HTMLElement[];
+
+    await waitFor(() => {
+      expect(items[1]).toHaveFocus();
+    });
+    expect(items[0]).not.toHaveFocus();
   });
 
   it('prevents item from triggering when disabled', async () => {
