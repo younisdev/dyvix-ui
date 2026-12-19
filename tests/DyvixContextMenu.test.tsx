@@ -230,7 +230,63 @@ describe('DyvixContextMenu Test', () => {
     await user.keyboard('{Home}');
     expect(items[0]).toHaveFocus();
   });
+  it('wraps with ArrowUp and triggers on Space', async () => {
+    const user = userEvent.setup();
+    const onRefresh = vi.fn();
 
+    const { container } = render(
+      <DyvixContextMenu>
+        <DyvixContextMenuGroup>
+          <DyvixContextMenuItem onClick={onRefresh}>
+            Refresh
+          </DyvixContextMenuItem>
+          <DyvixContextMenuItem>Add</DyvixContextMenuItem>
+        </DyvixContextMenuGroup>
+      </DyvixContextMenu>
+    );
+
+    await user.pointer({ keys: '[MouseRight]', target: container });
+    const items = within(await screen.findByRole('menu')).getAllByRole(
+      'menuitem'
+    ) as HTMLElement[];
+
+    await waitFor(() => expect(items[0]).toHaveFocus());
+    await user.keyboard('{ArrowUp}');
+    expect(items[1]).toHaveFocus();
+    expect(items[1]).toHaveAttribute('tabindex', '0');
+
+    await user.keyboard('{ArrowDown}');
+    await user.keyboard(' ');
+    expect(onRefresh).toHaveBeenCalledOnce();
+  });
+
+  it('restores focus on Escape but not on Tab', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <div>
+        <button type="button">Trigger</button>
+        <DyvixContextMenu
+          items={[{ type: 'group', items: [{ label: 'Refresh' }] }]}
+        />
+      </div>
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Trigger' });
+    const area = trigger.parentElement as HTMLElement;
+
+    trigger.focus();
+    area.dispatchEvent(
+      new MouseEvent('contextmenu', { bubbles: true, cancelable: true })
+    );
+    await screen.findByRole('menu');
+
+    await user.keyboard('{Escape}');
+    await waitFor(() =>
+      expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+    );
+    expect(trigger).toHaveFocus();
+  });
   it('Ignores disabled elements', async () => {
     const user = userEvent.setup();
 

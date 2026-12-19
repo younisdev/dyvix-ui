@@ -61,6 +61,7 @@ const DyvixContextMenu = Object.assign(
       });
 
       const previousFocusRef = React.useRef<HTMLElement | null>(null);
+      const exitDirectionRef = React.useRef<'next' | 'prev'>('prev');
       const close = React.useCallback(() => SetStatus('leaving'), []);
       const getMenuItems = React.useCallback((): HTMLElement[] => {
         const root = internalRef.current;
@@ -73,22 +74,30 @@ const DyvixContextMenu = Object.assign(
       }, []);
 
       React.useEffect(() => {
-        if (!mounted || status === 'leaving') return;
+        if (!mounted) return;
+
         const raf = requestAnimationFrame(() => {
           const items = getMenuItems();
+
           items.forEach((el, idx) =>
             el.setAttribute('tabindex', idx === 0 ? '0' : '-1')
           );
+
           items[0]?.focus();
         });
+
         return () => cancelAnimationFrame(raf);
-      }, [mounted, status, getMenuItems]);
+      }, [mounted, getMenuItems]);
 
       React.useEffect(() => {
         if (mounted) return;
-        previousFocusRef.current?.focus();
+
+        if (exitDirectionRef.current === 'prev') {
+          previousFocusRef.current?.focus();
+        }
+
         previousFocusRef.current = null;
-      }, [mounted]);
+      }, [mounted, exitDirectionRef]);
 
       React.useEffect(() => {
         async function validate() {
@@ -107,12 +116,13 @@ const DyvixContextMenu = Object.assign(
         }
 
         validate();
-      }, [animation, children, items]);
+      }, [animation, theme, children, items, instanceId]);
       React.useEffect(() => {
         const parent = controllerRef.current?.parentElement;
         if (!parent) return;
 
         const handleContextMenuCapture = (e: MouseEvent) => {
+          exitDirectionRef.current = 'prev';
           e.preventDefault();
           previousFocusRef.current =
             document.activeElement as HTMLElement | null;
@@ -175,21 +185,29 @@ const DyvixContextMenu = Object.assign(
           ) {
             return;
           }
+          exitDirectionRef.current = 'next';
           SetStatus('leaving');
         };
         const handleKeyDown = (e: KeyboardEvent) => {
           if (e.key === 'Escape') {
             e.preventDefault();
+            exitDirectionRef.current = 'prev';
             SetStatus('leaving');
             return;
           }
 
+          if (e.key === 'Tab') {
+            exitDirectionRef.current = 'next';
+            SetStatus('leaving');
+            return;
+          }
           const items = getMenuItems() as HTMLElement[];
           if (items.length === 0) return;
-
           const currentIndex = items.findIndex(
             (el) => el === document.activeElement
           );
+
+          if (currentIndex === -1) return;
 
           const focusItem = (index: number) => {
             const wrapped = (index + items.length) % items.length;
@@ -198,7 +216,6 @@ const DyvixContextMenu = Object.assign(
             );
             items[wrapped]?.focus();
           };
-
           if (e.key === 'ArrowDown') {
             e.preventDefault();
             focusItem(currentIndex + 1);
@@ -211,18 +228,24 @@ const DyvixContextMenu = Object.assign(
           } else if (e.key === 'End') {
             e.preventDefault();
             focusItem(items.length - 1);
-          } else if (e.key === 'Tab') {
-            SetStatus('leaving');
           } else if (e.key === 'Enter') {
             if (currentIndex === -1) return;
-            const target = e.target as HTMLElement | null;
-            const isNativeInteractive =
-              target?.tagName === 'BUTTON' ||
-              (target?.tagName === 'A' && target.hasAttribute('href'));
-            if (!isNativeInteractive) {
+
+            const currentItem = items[currentIndex];
+            const isNativeEnter = currentItem?.matches('button, a[href]');
+
+            exitDirectionRef.current = 'next';
+
+            if (!isNativeEnter) {
               e.preventDefault();
-              items[currentIndex]?.click();
+              currentItem?.click();
             }
+          } else if (e.key === ' ') {
+            if (currentIndex === -1) return;
+
+            e.preventDefault();
+            exitDirectionRef.current = 'next';
+            items[currentIndex]?.click();
           }
         };
 
@@ -232,7 +255,7 @@ const DyvixContextMenu = Object.assign(
           document.removeEventListener('mousedown', handleOutsideClick);
           document.removeEventListener('keydown', handleKeyDown);
         };
-      }, [mounted]);
+      }, [mounted, getMenuItems]);
 
       const compiledChildren = React.useMemo(() => {
         if (children || !Array.isArray(items) || items?.length === 0)
