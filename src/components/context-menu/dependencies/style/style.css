@@ -89,7 +89,8 @@
     background-color 0.12s ease,
     color 0.12s ease;
 }
-.dyvix-context-menu-item:hover {
+.dyvix-context-menu .dyvix-context-menu-item:hover,
+.dyvix-context-menu .dyvix-context-menu-item:focus {
   background: var(
     --dyvix-context-menu-item-hover-bg,
     rgba(255, 255, 255, 0.12)
