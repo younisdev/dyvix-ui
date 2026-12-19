@@ -59,7 +59,46 @@ const DyvixContextMenu = Object.assign(
         style,
         ...rest
       });
+
+      const previousFocusRef = React.useRef<HTMLElement | null>(null);
+      const exitDirectionRef = React.useRef<'next' | 'prev'>('prev');
       const close = React.useCallback(() => SetStatus('leaving'), []);
+      const getMenuItems = React.useCallback((): HTMLElement[] => {
+        const root = internalRef.current;
+        if (!root) return [];
+        return Array.from(
+          root.querySelectorAll<HTMLElement>(
+            '[role="menuitem"]:not([aria-disabled="true"]):not([disabled])'
+          )
+        );
+      }, []);
+
+      React.useEffect(() => {
+        if (!mounted) return;
+
+        const raf = requestAnimationFrame(() => {
+          const items = getMenuItems();
+
+          items.forEach((el, idx) =>
+            el.setAttribute('tabindex', idx === 0 ? '0' : '-1')
+          );
+
+          items[0]?.focus();
+        });
+
+        return () => cancelAnimationFrame(raf);
+      }, [mounted, getMenuItems]);
+
+      React.useEffect(() => {
+        if (mounted) return;
+
+        if (exitDirectionRef.current === 'prev') {
+          previousFocusRef.current?.focus();
+        }
+
+        previousFocusRef.current = null;
+      }, [mounted, exitDirectionRef]);
+
       React.useEffect(() => {
         async function validate() {
           const validator = await ValidateContextMenu(
@@ -77,19 +116,24 @@ const DyvixContextMenu = Object.assign(
         }
 
         validate();
-      }, [animation, children, items]);
+      }, [animation, theme, children, items, instanceId]);
       React.useEffect(() => {
         const parent = controllerRef.current?.parentElement;
         if (!parent) return;
+        const addedTabIndex = !parent.hasAttribute('tabindex') && parent.tabIndex < 0;
+
+        if (addedTabIndex) {
+          parent.tabIndex = 0;
+        }
 
         const handleContextMenuCapture = (e: MouseEvent) => {
+          exitDirectionRef.current = 'prev';
           e.preventDefault();
 
-          setRawCords({
-            x: e.clientX,
-            y: e.clientY
-          });
+          previousFocusRef.current =
+            document.activeElement as HTMLElement | null;
 
+          setRawCords({ x: e.clientX, y: e.clientY });
           setMounted(true);
           SetStatus('entering');
         };
@@ -98,10 +142,55 @@ const DyvixContextMenu = Object.assign(
           e.stopPropagation();
         };
 
+        const handleContextMenuExternalKey = (e: KeyboardEvent) => {
+          const isShortcut =
+            (e.shiftKey && e.key === 'F10') || e.key === 'ContextMenu';
+          const activeElement = document.activeElement;
+
+          if (
+            !isShortcut ||
+            !(activeElement instanceof HTMLElement) ||
+            !parent.contains(activeElement)
+          ) {
+            return;
+          }
+
+          e.preventDefault();
+          e.stopPropagation();
+
+          exitDirectionRef.current = 'prev';
+          previousFocusRef.current = activeElement;
+
+          const rect = activeElement.getBoundingClientRect();
+
+          setRawCords({
+            x: rect.left,
+            y: rect.top
+          });
+
+          setMounted(true);
+          SetStatus('entering');
+        };
+
+        document.addEventListener(
+          'keydown',
+          handleContextMenuExternalKey,
+          true
+        );
         parent.addEventListener('contextmenu', handleContextMenuCapture, true);
         parent.addEventListener('contextmenu', handleContextMenuBubble);
 
         return () => {
+          if (addedTabIndex && parent.getAttribute('tabindex') === '0') {
+            parent.removeAttribute('tabindex');
+          }
+
+          document.removeEventListener(
+            'keydown',
+            handleContextMenuExternalKey,
+            true
+          );
+
           parent.removeEventListener(
             'contextmenu',
             handleContextMenuCapture,
@@ -110,7 +199,6 @@ const DyvixContextMenu = Object.assign(
           parent.removeEventListener('contextmenu', handleContextMenuBubble);
         };
       }, []);
-
       React.useLayoutEffect(() => {
         if (!mounted || !internalRef.current) return;
 
@@ -144,21 +232,77 @@ const DyvixContextMenu = Object.assign(
           ) {
             return;
           }
+          exitDirectionRef.current = 'next';
           SetStatus('leaving');
         };
-        const handleExitClick = (e: KeyboardEvent) => {
-          if (e.key !== 'Escape') return;
-          e.preventDefault();
-          SetStatus('leaving');
+        const handleKeyDown = (e: KeyboardEvent) => {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            exitDirectionRef.current = 'prev';
+            SetStatus('leaving');
+            return;
+          }
+
+          if (e.key === 'Tab') {
+            exitDirectionRef.current = 'next';
+            SetStatus('leaving');
+            return;
+          }
+          const items = getMenuItems() as HTMLElement[];
+          if (items.length === 0) return;
+          const currentIndex = items.findIndex(
+            (el) => el === document.activeElement
+          );
+
+          if (currentIndex === -1) return;
+
+          const focusItem = (index: number) => {
+            const wrapped = (index + items.length) % items.length;
+            items.forEach((el, idx) =>
+              el.setAttribute('tabindex', idx === wrapped ? '0' : '-1')
+            );
+            items[wrapped]?.focus();
+          };
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            focusItem(currentIndex + 1);
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            focusItem(currentIndex - 1);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            focusItem(0);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            focusItem(items.length - 1);
+          } else if (e.key === 'Enter') {
+            if (currentIndex === -1) return;
+
+            const currentItem = items[currentIndex];
+            const isNativeEnter = currentItem?.matches('button, a[href]');
+
+            exitDirectionRef.current = 'next';
+
+            if (!isNativeEnter) {
+              e.preventDefault();
+              currentItem?.click();
+            }
+          } else if (e.key === ' ') {
+            if (currentIndex === -1) return;
+
+            e.preventDefault();
+            exitDirectionRef.current = 'next';
+            items[currentIndex]?.click();
+          }
         };
 
         document.addEventListener('mousedown', handleOutsideClick);
-        document.addEventListener('keydown', handleExitClick);
+        document.addEventListener('keydown', handleKeyDown);
         return () => {
           document.removeEventListener('mousedown', handleOutsideClick);
-          document.removeEventListener('keydown', handleExitClick);
+          document.removeEventListener('keydown', handleKeyDown);
         };
-      }, [mounted]);
+      }, [mounted, getMenuItems]);
 
       const compiledChildren = React.useMemo(() => {
         if (children || !Array.isArray(items) || items?.length === 0)

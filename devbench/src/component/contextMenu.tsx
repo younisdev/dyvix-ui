@@ -38,7 +38,7 @@ export function CommandMenuTest() {
   ];
   return (
     <div>
-      <DyvixContextMenu animation={'flip'}>
+      <DyvixContextMenu>
         <DyvixContextMenu.Item onClick={() => console.log('refresh')}>
           Refresh
         </DyvixContextMenu.Item>
