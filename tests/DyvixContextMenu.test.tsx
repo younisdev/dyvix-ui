@@ -225,6 +225,10 @@ describe('DyvixContextMenu Test', () => {
 
     const items = within(menu).getAllByRole('menuitem') as HTMLElement[];
 
+    await waitFor(() => {
+      expect(items[0]).toHaveFocus();
+    });
+
     await user.keyboard('{End}');
     expect(items[items.length - 1]).toHaveFocus();
     await user.keyboard('{Home}');
