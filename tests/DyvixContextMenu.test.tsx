@@ -8,6 +8,7 @@ import {
 } from '../src';
 import userEvent from '@testing-library/user-event';
 import { expectErrorTransaction } from './utils/testHelpers';
+import { axe } from 'vitest-axe';
 
 vi.mock('gsap', async () => ({
   default: (await import('./utils/gsapTestHelpers')).gsapMock,
@@ -144,7 +145,9 @@ describe('DyvixContextMenu Test', () => {
     const items = within(menu).getAllByRole('menuitem') as HTMLElement[];
     expect(items).toHaveLength(3);
 
-    expect(items[0]).toHaveFocus();
+    await waitFor(() => {
+      expect(items[0]).toHaveFocus();
+    });
     await user.keyboard('{ArrowDown}{ArrowDown}');
     expect(items[2]).toHaveFocus();
     await user.keyboard('{Enter}');
@@ -334,6 +337,28 @@ describe('DyvixContextMenu Test', () => {
       <DyvixContextMenu items={items} />,
       expectedError
     );
+  });
+  it('has no accessibility violations when open', async () => {
+    const user = userEvent.setup();
+
+    const { container } = render(
+      <DyvixContextMenu
+        items={[
+          {
+            type: 'group',
+            items: [{ label: 'Refresh' }, { label: 'Add' }]
+          },
+          { type: 'separator' },
+          { type: 'group', items: [{ label: 'Delete', disabled: true }] }
+        ]}
+      />
+    );
+
+    await user.pointer({ keys: '[MouseRight]', target: container });
+
+    const menu = await screen.findByRole('menu');
+    const results = await axe(menu);
+    expect(results).toHaveNoViolations();
   });
   it('applies background, color, and CSS variable overrides to wrapper', async () => {
     const user = userEvent.setup();
