@@ -8,6 +8,7 @@ import {
 import { expectErrorTransaction, InterceptAnyError } from './utils/testHelpers';
 import presetList from '../src/components/modal/dependencies/presets.json';
 import userEvent from '@testing-library/user-event';
+import { axe } from 'vitest-axe';
 
 vi.mock('gsap', async () => ({
   default: (await import('./utils/gsapTestHelpers')).gsapMock,
@@ -63,6 +64,186 @@ describe('DyvixModal Test', () => {
       expect(header).toHaveTextContent(headerText);
     });
   });
+
+  type ModalA11yCase = {
+    name: string;
+    props:
+      | {
+          steps: DyvixModalStep[];
+          title?: never;
+          elements?: never;
+          preset?: never;
+        }
+      | {
+          title: string;
+          elements: DyvixModalElements[];
+          steps?: never;
+          preset?: never;
+        };
+  };
+
+  it.each([
+    {
+      name: 'multi-step (text, password)',
+      props: {
+        steps: [
+          {
+            title: 'Account Details',
+            elements: [
+              {
+                type: 'text',
+                placeholder: ['First Name', 'Last Name'],
+                id: 'name',
+                name: ['firstName', 'lastName'],
+                amount: 2
+              }
+            ]
+          },
+          {
+            title: 'Security',
+            elements: [
+              {
+                type: 'password',
+                placeholder: ['Password'],
+                validation: ['password'],
+                id: ['password'],
+                name: ['password'],
+                amount: 1
+              },
+              {
+                type: 'password',
+                placeholder: ['Confirm Password'],
+                validation: ['password'],
+                id: ['confirm-password'],
+                name: ['confirmPassword'],
+                match: ['password'],
+                amount: 1
+              }
+            ]
+          }
+        ] as DyvixModalStep[]
+      }
+    },
+    {
+      name: 'elements: textarea',
+      props: {
+        title: 'Notes',
+        elements: [
+          {
+            type: 'textarea' as const,
+            placeholder: ['Notes'],
+            id: ['notes'],
+            name: ['notes'],
+            amount: 1
+          }
+        ]
+      }
+    },
+    {
+      name: 'elements: select',
+      props: {
+        title: 'Country',
+        elements: [
+          {
+            type: 'select' as const,
+            placeholder: ['Country'],
+            options: ['US', 'CA', 'UK'],
+            id: ['country'],
+            name: ['country'],
+            amount: 1
+          }
+        ]
+      }
+    },
+    {
+      name: 'elements: d-select',
+      props: {
+        title: 'Dynamic Select',
+        elements: [
+          {
+            type: 'd-select' as const,
+            placeholder: ['Option'],
+            options: ['One', 'Two'],
+            id: ['d-select'],
+            name: ['dSelect'],
+            amount: 1
+          }
+        ]
+      }
+    },
+    {
+      name: 'elements: autocomplete',
+      props: {
+        title: 'Search',
+        elements: [
+          {
+            type: 'autocomplete' as const,
+            placeholder: ['Search'],
+            options: ['Alpha', 'Beta'],
+            id: ['autocomplete'],
+            name: ['autocomplete'],
+            amount: 1
+          }
+        ]
+      }
+    },
+    {
+      name: 'elements: checkbox',
+      props: {
+        title: 'Terms',
+        elements: [
+          {
+            type: 'checkbox' as const,
+            placeholder: ['Accept terms'],
+            id: ['terms'],
+            name: ['terms'],
+            amount: 1
+          }
+        ]
+      }
+    },
+    {
+      name: 'elements: file',
+      props: {
+        title: 'Upload',
+        elements: [
+          {
+            type: 'file' as const,
+            placeholder: ['Attachment'],
+            id: ['attachment'],
+            name: ['attachment'],
+            amount: 1
+          }
+        ]
+      }
+    },
+    {
+      name: 'elements: radio',
+      props: {
+        title: 'Plan',
+        elements: [
+          {
+            type: 'radio' as const,
+            placeholder: ['Plan'],
+            options: ['Free', 'Pro'],
+            id: ['plan'],
+            name: ['plan'],
+            amount: 1
+          }
+        ]
+      }
+    }
+  ] as ModalA11yCase[])(
+    'has no accessibility violations when open ($name)',
+    async ({ props }) => {
+      render(<DyvixModal {...props} />);
+
+      const modal = await screen.findByRole('dialog');
+      expect(modal).toBeInTheDocument();
+      const results = await axe(modal);
+      expect(results).toHaveNoViolations();
+    }
+  );
 
   // preset test
   it.each(presetList)('$preset is valid preset', async (presetItem) => {

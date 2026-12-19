@@ -751,10 +751,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
                                   {field.placeholder[j]}
                                 </option>
                                 {options?.map((opt, index) => (
-                                  <option
-                                    key={index}
-                                    value={opt}
-                                  >
+                                  <option key={index} value={opt}>
                                     {opt}
                                   </option>
                                 ))}
