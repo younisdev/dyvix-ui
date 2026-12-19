@@ -1,6 +1,9 @@
 import '@testing-library/jest-dom/vitest';
 import { vi } from 'vitest';
+import * as matchers from 'vitest-axe/matchers';
+import { expect } from 'vitest';
 
+expect.extend(matchers);
 const memoryStore = new Map<IDBValidKey, unknown>();
 
 vi.mock('idb-keyval', () => ({

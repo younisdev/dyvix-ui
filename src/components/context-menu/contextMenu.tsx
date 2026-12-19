@@ -59,7 +59,37 @@ const DyvixContextMenu = Object.assign(
         style,
         ...rest
       });
+
+      const previousFocusRef = React.useRef<HTMLElement | null>(null);
       const close = React.useCallback(() => SetStatus('leaving'), []);
+      const getMenuItems = React.useCallback((): HTMLElement[] => {
+        const root = internalRef.current;
+        if (!root) return [];
+        return Array.from(
+          root.querySelectorAll<HTMLElement>(
+            '[role="menuitem"]:not([aria-disabled="true"]):not([disabled])'
+          )
+        );
+      }, []);
+
+      React.useEffect(() => {
+        if (!mounted || status === 'leaving') return;
+        const raf = requestAnimationFrame(() => {
+          const items = getMenuItems();
+          items.forEach((el, idx) =>
+            el.setAttribute('tabindex', idx === 0 ? '0' : '-1')
+          );
+          items[0]?.focus();
+        });
+        return () => cancelAnimationFrame(raf);
+      }, [mounted, status, getMenuItems]);
+
+      React.useEffect(() => {
+        if (mounted) return;
+        previousFocusRef.current?.focus();
+        previousFocusRef.current = null;
+      }, [mounted]);
+
       React.useEffect(() => {
         async function validate() {
           const validator = await ValidateContextMenu(
@@ -84,7 +114,8 @@ const DyvixContextMenu = Object.assign(
 
         const handleContextMenuCapture = (e: MouseEvent) => {
           e.preventDefault();
-
+          previousFocusRef.current =
+            document.activeElement as HTMLElement | null;
           setRawCords({
             x: e.clientX,
             y: e.clientY
@@ -146,17 +177,60 @@ const DyvixContextMenu = Object.assign(
           }
           SetStatus('leaving');
         };
-        const handleExitClick = (e: KeyboardEvent) => {
-          if (e.key !== 'Escape') return;
-          e.preventDefault();
-          SetStatus('leaving');
+        const handleKeyDown = (e: KeyboardEvent) => {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            SetStatus('leaving');
+            return;
+          }
+
+          const items = getMenuItems() as HTMLElement[];
+          if (items.length === 0) return;
+
+          const currentIndex = items.findIndex(
+            (el) => el === document.activeElement
+          );
+
+          const focusItem = (index: number) => {
+            const wrapped = (index + items.length) % items.length;
+            items.forEach((el, idx) =>
+              el.setAttribute('tabindex', idx === wrapped ? '0' : '-1')
+            );
+            items[wrapped]?.focus();
+          };
+
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            focusItem(currentIndex + 1);
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            focusItem(currentIndex - 1);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            focusItem(0);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            focusItem(items.length - 1);
+          } else if (e.key === 'Tab') {
+            SetStatus('leaving');
+          } else if (e.key === 'Enter') {
+            if (currentIndex === -1) return;
+            const target = e.target as HTMLElement | null;
+            const isNativeInteractive =
+              target?.tagName === 'BUTTON' ||
+              (target?.tagName === 'A' && target.hasAttribute('href'));
+            if (!isNativeInteractive) {
+              e.preventDefault();
+              items[currentIndex]?.click();
+            }
+          }
         };
 
         document.addEventListener('mousedown', handleOutsideClick);
-        document.addEventListener('keydown', handleExitClick);
+        document.addEventListener('keydown', handleKeyDown);
         return () => {
           document.removeEventListener('mousedown', handleOutsideClick);
-          document.removeEventListener('keydown', handleExitClick);
+          document.removeEventListener('keydown', handleKeyDown);
         };
       }, [mounted]);
 
