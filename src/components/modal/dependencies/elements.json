@@ -106,7 +106,6 @@
     "tag": "DyvixFile",
     "default-class": "dyvix-modal-file",
     "aria": {
-      "role": "button",
       "aria-label": "File upload"
     },
     "supports-placeholder": false,
