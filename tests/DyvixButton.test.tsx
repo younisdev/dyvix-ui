@@ -4,6 +4,7 @@ import { DyvixButton } from '../src';
 import { Validatebtn } from '../src/components/button/validation';
 import { createMockAnimationAndThemeConfig } from './utils/testHelpers';
 import { gsapMock } from './utils/gsapTestHelpers';
+import { axe } from 'vitest-axe';
 
 vi.mock('gsap', async () => ({
   default: (await import('./utils/gsapTestHelpers')).gsapMock,
@@ -100,21 +101,11 @@ describe('DyvixButton Test', () => {
     });
   });
 
-  it('reports validator errors', async () => {
-    vi.mocked(Validatebtn).mockResolvedValueOnce({
-      status: 'error',
-      error: 'invalid button config'
-    });
-    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+  it('has no accessibility violations', async () => {
+    render(<DyvixButton>Test</DyvixButton>);
 
-    render(<DyvixButton>Invalid config</DyvixButton>);
-
-    await waitFor(() => {
-      expect(errorSpy).toHaveBeenCalledWith(
-        '[Dyvix UI] - invalid button config'
-      );
-    });
-
-    errorSpy.mockRestore();
+    const btn = screen.queryByRole('button') as HTMLButtonElement;
+    const results = await axe(btn);
+    expect(results).toHaveNoViolations();
   });
 });

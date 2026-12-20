@@ -193,11 +193,7 @@ describe('DyvixFile Test', () => {
   });
 
   it('has no accessibility violations', async () => {
-    const { container } = render(
-      <DyvixFile
-        label="Upload Test"
-      />
-    );
+    const { container } = render(<DyvixFile label="Upload Test" />);
 
     const file = container.querySelector('.dyvix-file-wrapper') as HTMLElement;
     const results = await axe(file);
