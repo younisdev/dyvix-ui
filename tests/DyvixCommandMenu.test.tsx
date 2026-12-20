@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { DyvixCommandMenu } from '../src';
 import userEvent from '@testing-library/user-event';
 import { createMockAnimationAndThemeConfig } from './utils/testHelpers';
+import { axe } from 'vitest-axe';
 
 vi.mock('gsap', async () => ({
   default: (await import('./utils/gsapTestHelpers')).gsapMock,
@@ -274,8 +275,7 @@ describe('DyvixCommandMenu Test', () => {
 
     render(<DyvixCommandMenu triggerKey={'-'} showOnRender={true} />);
     const input = screen.getByRole('textbox');
-
-    expect(input).toHaveFocus();
+    await waitFor(() => expect(input).toHaveFocus());
     await user.keyboard('{-}');
     expect(input).toHaveValue('-');
     expect(screen.getByText('Console')).toBeInTheDocument();
@@ -286,11 +286,21 @@ describe('DyvixCommandMenu Test', () => {
 
     render(<DyvixCommandMenu />);
 
-    const closeButton = screen.getByRole('button', { name: 'X' });
+    const closeButton = screen.getByRole('button', { name: 'Close console' });
     closeButton.focus();
     expect(closeButton).toHaveFocus();
 
     await user.keyboard('{Enter}');
     expect(closeButton).toBeInTheDocument();
+  });
+
+  it('has no accessibility violations', async () => {
+    render(<DyvixCommandMenu />);
+
+    const menu = document.querySelector(
+      '.dyvix-command-menu-wrapper'
+    ) as HTMLElement;
+    const results = await axe(menu);
+    expect(results).toHaveNoViolations();
   });
 });
