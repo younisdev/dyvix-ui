@@ -578,11 +578,12 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
 
             {modalSteps.length > 1 && (
               <div className="dyvix-modal-step-indicator">
-                {modalSteps.map((step, idx) => (
+                {modalSteps.map((_step, idx) => (
+                  // Consider transforming these into interactive button ?/!
                   <span
                     key={`step-${idx}`}
                     className={`step-dot${currentStep === idx ? ' active' : ''}${currentStep > idx ? ' completed' : ''}`}
-                    aria-label={`step ${idx + 1}: ${step.title}`}
+                    aria-hidden="true"
                   />
                 ))}
               </div>
@@ -750,12 +751,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
                                   {field.placeholder[j]}
                                 </option>
                                 {options?.map((opt, index) => (
-                                  <option
-                                    role="option"
-                                    key={index}
-                                    value={opt}
-                                    tabIndex={index}
-                                  >
+                                  <option key={index} value={opt}>
                                     {opt}
                                   </option>
                                 ))}

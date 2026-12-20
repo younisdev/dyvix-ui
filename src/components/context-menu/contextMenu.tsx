@@ -120,7 +120,8 @@ const DyvixContextMenu = Object.assign(
       React.useEffect(() => {
         const parent = controllerRef.current?.parentElement;
         if (!parent) return;
-        const addedTabIndex = !parent.hasAttribute('tabindex') && parent.tabIndex < 0;
+        const addedTabIndex =
+          !parent.hasAttribute('tabindex') && parent.tabIndex < 0;
 
         if (addedTabIndex) {
           parent.tabIndex = 0;

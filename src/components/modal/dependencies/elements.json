@@ -44,7 +44,6 @@
     "tag": "select",
     "default-class": "modal-dyvix-select",
     "aria": {
-      "role": "combobox",
       "aria-label": ""
     },
     "supports-placeholder": true,
@@ -107,7 +106,6 @@
     "tag": "DyvixFile",
     "default-class": "dyvix-modal-file",
     "aria": {
-      "role": "button",
       "aria-label": "File upload"
     },
     "supports-placeholder": false,
