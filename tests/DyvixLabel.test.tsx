@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { DyvixLabel } from '../src';
 import { createMockAnimationAndThemeConfig } from './utils/testHelpers';
+import { axe } from 'vitest-axe';
 
 vi.mock('gsap', async () => ({
   default: (await import('./utils/gsapTestHelpers')).gsapMock,
@@ -68,5 +69,16 @@ describe('DyvixLabel Test', () => {
 
     const lbl = await screen.findByText('Test');
     expect(lbl).toHaveAttribute('for', 'tst-input');
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(
+      <>
+        <DyvixLabel htmlFor="tst-input">Test</DyvixLabel>
+        <input type="text" id={'tst-input'} />
+      </>
+    );
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
   });
 });

@@ -191,7 +191,9 @@ describe('DyvixInput Test', () => {
   it('has no accessibility violations', async () => {
     const { container } = render(<DyvixInput placeholder="Test placeholder" />);
 
-    const input = container.querySelector('.dyvix-input-wrapper') as HTMLElement;
+    const input = container.querySelector(
+      '.dyvix-input-wrapper'
+    ) as HTMLElement;
     const results = await axe(input);
     expect(results).toHaveNoViolations();
   });
