@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
 import { DyvixToastContainer, dyvixToast } from '../src';
 import typesList from '../src/components/toast/dependencies/types.json';
+import userEvent from '@testing-library/user-event';
+import { axe } from 'vitest-axe';
 
 vi.mock('gsap', async () => ({
   default: (await import('./utils/gsapTestHelpers')).gsapMock,
@@ -113,5 +115,33 @@ describe('DyvixToast Test', () => {
     });
 
     expect(screen.queryByText('This is a test')).not.toBeInTheDocument();
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(<DyvixToastContainer duration={100000} />);
+
+    const toast = container.querySelector(
+      '.dyvix-toast-container'
+    ) as HTMLElement;
+
+    await act(async () => {
+      dyvixToast.success('Success Message');
+      dyvixToast.error('Error Message');
+      dyvixToast.warning('Warning Message');
+      dyvixToast.info('Info Message');
+    });
+
+    vi.useRealTimers();
+    try {
+      const results = await axe(toast);
+      expect(results).toHaveNoViolations();
+    } finally {
+      vi.useFakeTimers();
+    }
+
+    expect(screen.queryByText('Success Message')).toBeInTheDocument();
+    expect(screen.queryByText('Error Message')).toBeInTheDocument();
+    expect(screen.queryByText('Warning Message')).toBeInTheDocument();
+    expect(screen.queryByText('Info Message')).toBeInTheDocument();
   });
 });
