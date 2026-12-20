@@ -107,15 +107,21 @@ describe('default command implementations', () => {
   });
 
   it('prints the current local time', () => {
-    const context = createContext();
-    const time = new Date().toLocaleTimeString();
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-20T22:47:12'));
+    try {
+      const context = createContext();
+      const time = new Date().toLocaleTimeString();
 
-    defaultCommands[3]!.execute([], context);
+      defaultCommands[3]!.execute([], context);
 
-    expect(context.printOutput).toHaveBeenCalledWith(
-      `System Time: ${time}`,
-      'Log'
-    );
+      expect(context.printOutput).toHaveBeenCalledWith(
+        `System Time: ${time}`,
+        'Log'
+      );
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import { DyvixSelect } from '../src';
 import userEvent from '@testing-library/user-event';
+import { axe } from 'vitest-axe';
 
 vi.mock('gsap', async () => ({
   default: (await import('./utils/gsapTestHelpers')).gsapMock,
@@ -181,5 +182,23 @@ describe('DyvixSelect Test', () => {
         '--dyvix-select-dropdown-bg': '#111827'
       });
     });
+  });
+
+  it('has no accessibility violations', async () => {
+    const user = userEvent.setup();
+
+    const { container } = render(<DyvixSelect elements={[1, 2, 3]} />);
+
+    const select = container.querySelector(
+      '.dyvix-select-wrapper'
+    ) as HTMLElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
+    expect(input).toBeInTheDocument();
+
+    await user.click(input);
+    expect(screen.getByRole('listbox')).toBeInTheDocument();
+
+    const results = await axe(select);
+    expect(results).toHaveNoViolations();
   });
 });

@@ -197,6 +197,8 @@ export interface DyvixSelectEngineProps {
   background?: string & {};
   className?: string;
   activeOptionId?: string;
+  listboxId?: string;
+  listboxLabel?: string;
 }
 
 export interface DyvixSelectState {

@@ -252,6 +252,11 @@ const DyvixSelect = React.forwardRef<HTMLDivElement, DyvixSelectProps>(
       Select.activeIndex >= 0
         ? `dyvix-select-active-${Select.activeIndex}-${instanceId}`
         : undefined;
+
+    const listboxId = `dyvix-select-listbox-${instanceId}`;
+    const hasExplicitLabel = Boolean(
+      rest['aria-label'] || rest['aria-labelledby']
+    );
     const inputProps: React.ComponentPropsWithRef<'input'> = {
       style: {
         ...splitElementStyles
@@ -261,6 +266,10 @@ const DyvixSelect = React.forwardRef<HTMLDivElement, DyvixSelectProps>(
       role: 'combobox',
       'aria-autocomplete': 'list' as const,
       'aria-expanded': Select.is_open,
+      'aria-controls': listboxId,
+      ...(!hasExplicitLabel && {
+        'aria-label': placeholder || 'Select an option'
+      }),
       'aria-haspopup': 'listbox' as const,
       'aria-activedescendant': activeOptionId,
       className: ConstructClasses('dyvix-select-input', inputThemeClass),
@@ -306,7 +315,11 @@ const DyvixSelect = React.forwardRef<HTMLDivElement, DyvixSelectProps>(
         onChangeInternalCallback(value),
       placeholder: placeholder || undefined,
       activeOptionId: activeOptionId,
-      disabled
+      disabled,
+      listboxId: listboxId,
+      listboxLabel:
+        (rest['aria-label'] as string | undefined) ??
+        (placeholder ? `${placeholder} options` : 'Options')
     };
 
     return (
