@@ -13,7 +13,7 @@ export function MarqueeTest() {
           { label: 'Next.js', href: 'https://nextjs.org' },
           { label: 'GSAP Animations', href: 'https://gsap.com' },
           { label: 'Dyvix UI Headless', href: '/docs' },
-          { label: 'Tailwind CSS' }
+          { label: 'Tailwind CSS', onClick: () => console.log('test') }
         ]}
       />
     </>

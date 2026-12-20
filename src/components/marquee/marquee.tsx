@@ -1,4 +1,4 @@
-import React, { Children } from 'react';
+import React from 'react';
 import './dependencies/style/style.css';
 import type { DyvixMarqueeProps } from './dependencies/marquee.types';
 import DyvixMarqueeItem from './DyvixMarqueeItem';
@@ -19,13 +19,13 @@ const DyvixMarquee = Object.assign(
         color,
         className,
         animation = 'fade',
-        direction = 'horizantal',
+        direction = 'horizontal',
         reverse = false,
         overrides,
         theme,
         repeat = -1,
         speed = 1,
-        pauseOnHover = false,
+        pauseOnHover = true,
         timeline,
         style,
         ...rest
@@ -63,6 +63,7 @@ const DyvixMarquee = Object.assign(
             <DyvixMarqueeItem
               key={`item-${indx}`}
               {...(item.href && { href: item.href })}
+              {...(item.onClick && { onClick: item.onClick })}
             >
               {item.label}
             </DyvixMarqueeItem>
@@ -94,6 +95,7 @@ const DyvixMarquee = Object.assign(
       };
 
       const props = {
+        role: 'marquee',
         className: ConstructClasses(
           'dyvix-marquee',
           !currentTheme?.class ? 'dyvix-marquee-default' : '',
@@ -103,6 +105,7 @@ const DyvixMarquee = Object.assign(
         style: {
           ...splitElementStyles
         },
+        'aria-label': 'Items marquee',
         ...restElementProps
       };
 
@@ -129,7 +132,7 @@ const DyvixMarquee = Object.assign(
           const ele = document.getElementById(key);
           if (ele) ele.remove();
         };
-      }, [theme, animation]);
+      }, [theme, animation, children, items]);
       React.useLayoutEffect(() => {
         if (!internalRef.current) return;
 
@@ -274,23 +277,48 @@ const DyvixMarquee = Object.assign(
             }
           );
 
-          const handleTrackOnMouseEnter = () => {
-            if (pauseOnHover) {
+          const isHoveredRef = { current: false };
+          const isFocusedRef = { current: false };
+          const syncPlayback = () => {
+            if (
+              isFocusedRef.current ||
+              (pauseOnHover && isHoveredRef.current)
+            ) {
               activeTween.pause();
-            }
-          };
-          const handleTrackOnMouseLeave = () => {
-            if (pauseOnHover) {
+            } else {
               activeTween.play();
             }
           };
+          const handleTrackOnMouseEnter = () => {
+            isHoveredRef.current = true;
+            syncPlayback();
+          };
+          const handleTrackOnMouseLeave = () => {
+            isHoveredRef.current = false;
+            syncPlayback();
+          };
+          const handleTrackOnFocus = () => {
+            isFocusedRef.current = true;
+            syncPlayback();
+          };
+          const handleTrackOnBlur = (e: FocusEvent) => {
+            if (!track.contains(e.relatedTarget as Node | null)) {
+              isFocusedRef.current = false;
+              syncPlayback();
+            }
+          };
+
           track.addEventListener('mouseenter', handleTrackOnMouseEnter);
           track.addEventListener('mouseleave', handleTrackOnMouseLeave);
+          track.addEventListener('focusin', handleTrackOnFocus);
+          track.addEventListener('focusout', handleTrackOnBlur);
 
           return () => {
             if (activeTween) activeTween.kill();
             track.removeEventListener('mouseenter', handleTrackOnMouseEnter);
             track.removeEventListener('mouseleave', handleTrackOnMouseLeave);
+            track.removeEventListener('focusin', handleTrackOnFocus);
+            track.removeEventListener('focusout', handleTrackOnBlur);
           };
         },
         {

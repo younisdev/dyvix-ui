@@ -24,7 +24,7 @@ DyvixMarquee is an animated Marquee component that supports both themed and unst
 - `reverse`
   - : `boolean`. Defaults to `false`. Reverses the scroll movement along the current axis.
 - `pauseOnHover`
-  - : `boolean`. Defaults to `false`. Pauses on hover if true.
+  - : `boolean`. Defaults to `true`. Pauses on hover if true.
 - `overrides`
   - : `Record<string, string | number>`. An object of typed CSS Variables allowing easy-customization of the component. See [marquee overrides](/components/marquee/overrides.md) for more information.
 - `theme`
