@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { DyvixFile } from '../src';
 import userEvent from '@testing-library/user-event';
 import { createMockAnimationAndThemeConfig } from './utils/testHelpers';
+import { axe } from 'vitest-axe';
 
 vi.mock('gsap', async () => ({
   default: (await import('./utils/gsapTestHelpers')).gsapMock,
@@ -189,5 +190,17 @@ describe('DyvixFile Test', () => {
         '--dyvix-file-border-radius': '8px'
       });
     });
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(
+      <DyvixFile
+        label="Upload Test"
+      />
+    );
+
+    const file = container.querySelector('.dyvix-file-wrapper') as HTMLElement;
+    const results = await axe(file);
+    expect(results).toHaveNoViolations();
   });
 });
