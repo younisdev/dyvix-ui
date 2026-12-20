@@ -69,7 +69,7 @@ export async function ValidateMarquee(
     component
   );
 
-  if (!isAnimation.status && !allowsNull(normalizedAnimation)) {
+  if (!isAnimation?.status && !allowsNull(normalizedAnimation)) {
     return {
       status: GuardStatus.Error,
       error: 'Please provide a valid animation.'
