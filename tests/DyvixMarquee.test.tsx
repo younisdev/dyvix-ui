@@ -7,6 +7,7 @@ import { ValidateAndLoadJSON } from '../src/utils/Smart Json Caching/SJCManager'
 import { ValidateMarquee } from '../src/components/marquee/validation';
 import { mockAnimationAndThemeConfig } from './utils/testHelpers';
 import { axe } from 'vitest-axe';
+import Version from '../package.json';
 
 const { tween, fromTo, set, killTweensOf } = vi.hoisted(() => {
   const tween = {
@@ -272,13 +273,15 @@ describe('DyvixMarquee Test', () => {
     await waitFor(() => expect(fromTo).toHaveBeenCalled());
     const instance = vi.mocked(ValidateAndLoadJSON).mock.calls[0]?.[5];
     const style = document.createElement('style');
-    style.id = `DYVIX_0.6.1_Marquee_theme_${instance}`;
+    style.id = `DYVIX_${Version['version']}_Marquee_theme_${instance}`;
     document.head.append(style);
 
     unmount();
 
     expect(tween.kill).toHaveBeenCalled();
-    expect(style).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(document.getElementById(style.id)).not.toBeInTheDocument();
+    });
   });
 
   it('logs validation failures', async () => {
