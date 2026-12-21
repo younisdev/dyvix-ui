@@ -17,6 +17,8 @@ const SelectEngine = forwardRef<HTMLUListElement, DyvixSelectEngineProps>(
       OnChangeCallback,
       background,
       className,
+      listboxId,
+      listboxLabel,
       activeOptionId,
       style
     },
@@ -89,7 +91,8 @@ const SelectEngine = forwardRef<HTMLUListElement, DyvixSelectEngineProps>(
               'dyvix-dropdown-default',
               className
             )}
-
+            id={listboxId}
+            aria-label={listboxLabel ?? 'Options'}
             role="listbox"
             ref={ref}
             aria-disabled={disabled}

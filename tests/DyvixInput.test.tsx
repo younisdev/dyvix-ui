@@ -3,6 +3,7 @@ import { render, waitFor } from '@testing-library/react';
 import { DyvixInput, type DyvixInputType } from '../src';
 import userEvent from '@testing-library/user-event';
 import { createMockAnimationAndThemeConfig } from './utils/testHelpers';
+import { axe } from 'vitest-axe';
 
 vi.mock('gsap', async () => ({
   default: (await import('./utils/gsapTestHelpers')).gsapMock,
@@ -185,5 +186,15 @@ describe('DyvixInput Test', () => {
         '--dyvix-input-border-radius': '8px'
       });
     });
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(<DyvixInput placeholder="Test placeholder" />);
+
+    const input = container.querySelector(
+      '.dyvix-input-wrapper'
+    ) as HTMLElement;
+    const results = await axe(input);
+    expect(results).toHaveNoViolations();
   });
 });

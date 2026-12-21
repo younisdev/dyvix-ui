@@ -14,13 +14,26 @@ const DyvixMarqueeItem = React.forwardRef<
 
   const { style: splitElementStyles, ...restElementProps } = elementProps;
   const { style: splitWrapperStyles, ...restWrapperProps } = wrapperProps;
+  const isClickableDiv = Boolean(onClick && !href);
+
   const props = {
     className: ConstructClasses('dyvix-marquee-item', className),
     ...(href && { href: href }),
     ...(onClick && { onClick: onClick }),
+    ...(isClickableDiv && {
+      tabIndex: 0,
+      role: 'button',
+      onKeyDown: (e: React.KeyboardEvent<HTMLElement>) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClick?.(e as unknown as React.MouseEvent<HTMLElement>);
+        }
+      }
+    }),
     ...(splitElementStyles && { style: splitElementStyles }),
     ...restElementProps
   };
+
   const Component = href ? 'a' : 'div';
 
   return (

@@ -431,28 +431,6 @@ describe('DyvixContextMenu Test', () => {
       expectedError
     );
   });
-  it('has no accessibility violations when open', async () => {
-    const user = userEvent.setup();
-
-    const { container } = render(
-      <DyvixContextMenu
-        items={[
-          {
-            type: 'group',
-            items: [{ label: 'Refresh' }, { label: 'Add' }]
-          },
-          { type: 'separator' },
-          { type: 'group', items: [{ label: 'Delete', disabled: true }] }
-        ]}
-      />
-    );
-
-    await user.pointer({ keys: '[MouseRight]', target: container });
-
-    const menu = await screen.findByRole('menu');
-    const results = await axe(menu);
-    expect(results).toHaveNoViolations();
-  });
   it('applies background, color, and CSS variable overrides to wrapper', async () => {
     const user = userEvent.setup();
 
@@ -480,5 +458,28 @@ describe('DyvixContextMenu Test', () => {
         '--dyvix-context-menu-border-radius': '8px'
       });
     });
+  });
+
+  it('has no accessibility violations when open', async () => {
+    const user = userEvent.setup();
+
+    const { container } = render(
+      <DyvixContextMenu
+        items={[
+          {
+            type: 'group',
+            items: [{ label: 'Refresh' }, { label: 'Add' }]
+          },
+          { type: 'separator' },
+          { type: 'group', items: [{ label: 'Delete', disabled: true }] }
+        ]}
+      />
+    );
+
+    await user.pointer({ keys: '[MouseRight]', target: container });
+
+    const menu = await screen.findByRole('menu');
+    const results = await axe(menu);
+    expect(results).toHaveNoViolations();
   });
 });

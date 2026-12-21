@@ -3,6 +3,17 @@
   display: var(--dyvix-marquee-display, block);
   overflow: hidden;
 }
+.dyvix-marquee-control {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.dyvix-marquee-control:disabled {
+  cursor: not-allowed;
+}
 .dyvix-marquee-wrapper.dyvix-marquee-horizontal {
   width: var(--dyvix-marquee-width, 100%);
   height: var(--dyvix-marquee-height, fit-content);

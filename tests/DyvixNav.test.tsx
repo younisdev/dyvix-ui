@@ -3,6 +3,7 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import { DyvixNav } from '../src';
 import userEvent from '@testing-library/user-event';
 import { expectErrorTransaction } from './utils/testHelpers';
+import { axe } from 'vitest-axe';
 
 vi.mock('gsap', async () => ({
   default: (await import('./utils/gsapTestHelpers')).gsapMock,
@@ -178,5 +179,20 @@ describe('DyvixNav Test', () => {
         '--dyvix-nav-border-radius': '8px'
       });
     });
+  });
+  it('has no accessibility violations', async () => {
+    const { container } = render(
+      <DyvixNav>
+        <DyvixNav.Brand href="/">Brand</DyvixNav.Brand>
+        <DyvixNav.Menu>
+          <DyvixNav.Link href="/link1">link 1</DyvixNav.Link>
+          <DyvixNav.Link href="/link2">link 2</DyvixNav.Link>
+        </DyvixNav.Menu>
+      </DyvixNav>
+    );
+
+    const nav = container.querySelector('.dyvix-nav-wrapper') as HTMLElement;
+    const results = await axe(nav);
+    expect(results).toHaveNoViolations();
   });
 });

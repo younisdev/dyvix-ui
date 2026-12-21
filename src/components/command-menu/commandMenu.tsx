@@ -95,6 +95,7 @@ const DyvixCommandMenu = React.forwardRef<
       theme: string | null;
       animation: string | null;
     } | null>(null);
+    const previousFocusRef = React.useRef<HTMLElement | null>(null);
     const [logs, setLogs] = React.useState<DyvixLog[]>(() => {
       if (!welcomeMessage) return [];
 
@@ -198,7 +199,6 @@ const DyvixCommandMenu = React.forwardRef<
       []
     );
     React.useEffect(() => {
-      inputRef.current?.focus();
       const unsubscribeConsoleLogs = subscribeToConsoleLogs(pushLog);
 
       const handleGlobalError = (e: ErrorEvent) => {
@@ -226,7 +226,25 @@ const DyvixCommandMenu = React.forwardRef<
         unsubscribeConsoleLogs();
       };
     }, [pushLog]);
+    React.useEffect(() => {
+      if (!visibility || status !== 'entering') return;
+      const raf = requestAnimationFrame(() => {
+        if (!previousFocusRef.current) {
+          previousFocusRef.current =
+            document.activeElement as HTMLElement | null;
+        }
 
+        inputRef.current?.focus();
+      });
+      return () => cancelAnimationFrame(raf);
+    }, [visibility, status]);
+
+    React.useEffect(() => {
+      if (visibility) return;
+
+      previousFocusRef.current?.focus();
+      previousFocusRef.current = null;
+    }, [visibility]);
     React.useEffect(() => {
       async function validate() {
         const validator = await ValidateCommandMenu(
@@ -364,6 +382,9 @@ const DyvixCommandMenu = React.forwardRef<
 
           const nextStatus = status === 'leaving' ? 'entering' : 'leaving';
           if (nextStatus === 'entering') {
+            previousFocusRef.current =
+              document.activeElement as HTMLElement | null;
+
             SetVisibility(true);
           }
 
@@ -447,6 +468,8 @@ const DyvixCommandMenu = React.forwardRef<
     });
 
     const { style: splitElementStyles, ...restElementProps } = elementProps;
+    const titleId = `${instanceId}-title`;
+
     const props = {
       ...restElementProps,
       className: ConstructClasses(
@@ -455,6 +478,8 @@ const DyvixCommandMenu = React.forwardRef<
         currentTheme?.class,
         className
       ),
+      role: 'region',
+      'aria-labelledby': titleId,
       style: {
         ...splitElementStyles
       }
@@ -485,12 +510,14 @@ const DyvixCommandMenu = React.forwardRef<
             style={combinedWrapperStyle}
           >
             <div {...props}>
-              <h1
+              <div
                 className="dyvix-command-menu-header"
                 onMouseDown={handleMouseDown}
               >
-                <span>{headerText ?? 'Console'}</span>
+                <h1 id={titleId}>{headerText ?? 'Console'}</h1>
                 <button
+                  type="button"
+                  aria-label="Close console"
                   onClick={() => {
                     setBackgroundTask(false);
                     SetStatus('leaving');
@@ -498,35 +525,45 @@ const DyvixCommandMenu = React.forwardRef<
                 >
                   X
                 </button>
-              </h1>
+              </div>
               <div
                 className="dyvix-command-menu-container"
                 ref={logContainerRef}
                 onClick={handelContainerClick}
               >
-                {logs.map((log: DyvixLog) => {
-                  return (
-                    <div
-                      key={log.id}
-                      className={`dyvix-command-menu-${log.type.toLocaleLowerCase()} dyvix-command-menu-item`}
-                    >
-                      {log?.timestamp && (
-                        <span style={{ opacity: 0.7 }}>[{log.timestamp}]</span>
-                      )}
-                      <span
-                        style={{
-                          whiteSpace: 'pre-wrap',
-                          fontFamily: 'monospace'
-                        }}
+                <div
+                  role="log"
+                  aria-label="Console output"
+                  aria-relevant="additions"
+                  aria-atomic="false"
+                >
+                  {logs.map((log: DyvixLog) => {
+                    return (
+                      <div
+                        key={log.id}
+                        className={`dyvix-command-menu-${log.type.toLocaleLowerCase()} dyvix-command-menu-item`}
                       >
-                        {log.text}
-                      </span>
-                    </div>
-                  );
-                })}
+                        {log?.timestamp && (
+                          <span style={{ opacity: 0.7 }}>
+                            [{log.timestamp}]
+                          </span>
+                        )}
+                        <span
+                          style={{
+                            whiteSpace: 'pre-wrap',
+                            fontFamily: 'monospace'
+                          }}
+                        >
+                          {log.text}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
                 <input
                   className={`dyvix-command-menu-button`}
                   type="text"
+                  aria-label="Console command"
                   ref={inputRef}
                   onKeyDown={handleInputSubmit}
                 />

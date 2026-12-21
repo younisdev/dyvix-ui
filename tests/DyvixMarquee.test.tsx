@@ -6,6 +6,7 @@ import { GuardStatus } from '../src/utils/DyvixGuard';
 import { ValidateAndLoadJSON } from '../src/utils/Smart Json Caching/SJCManager';
 import { ValidateMarquee } from '../src/components/marquee/validation';
 import { mockAnimationAndThemeConfig } from './utils/testHelpers';
+import { axe } from 'vitest-axe';
 
 const { tween, fromTo, set, killTweensOf } = vi.hoisted(() => {
   const tween = {
@@ -44,6 +45,12 @@ vi.mock('../src/utils/Smart Json Caching/SJCManager', () => ({
   ValidateAndLoadJSON: vi.fn()
 }));
 
+class ResizeObserverMock {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
 describe('DyvixMarquee Test', () => {
   afterEach(() => {
     vi.restoreAllMocks();
@@ -51,15 +58,8 @@ describe('DyvixMarquee Test', () => {
   });
 
   beforeEach(() => {
-    vi.clearAllMocks();
-    vi.stubGlobal(
-      'ResizeObserver',
-      class {
-        observe = vi.fn();
-        unobserve = vi.fn();
-        disconnect = vi.fn();
-      }
-    );
+    vi.resetAllMocks();
+    vi.stubGlobal('ResizeObserver', ResizeObserverMock);
     mockAnimationAndThemeConfig(vi.mocked(ValidateAndLoadJSON), 'Marquee', {
       animation: {
         from: { opacity: 0 },
@@ -297,6 +297,21 @@ describe('DyvixMarquee Test', () => {
         '[Dyvix UI] - Please provide a valid animation.'
       )
     );
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(
+      <DyvixMarquee>
+        <DyvixMarquee.Item>First item</DyvixMarquee.Item>
+        <DyvixMarquee.Item href="/news">News</DyvixMarquee.Item>
+      </DyvixMarquee>
+    );
+
+    const marquee = container.querySelector(
+      '.dyvix-marquee-wrapper'
+    ) as HTMLElement;
+    const results = await axe(marquee);
+    expect(results).toHaveNoViolations();
   });
 });
 

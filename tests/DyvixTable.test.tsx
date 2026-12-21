@@ -10,6 +10,7 @@ import {
 } from '../src';
 import userEvent from '@testing-library/user-event';
 import { expectErrorTransaction } from './utils/testHelpers';
+import { axe } from 'vitest-axe';
 
 vi.mock('gsap', async () => ({
   default: (await import('./utils/gsapTestHelpers')).gsapMock,
@@ -329,5 +330,38 @@ describe('DyvixTable Test', () => {
         '--dyvix-table-border-radius': '8px'
       });
     });
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(
+      <DyvixTable>
+        <DyvixTableHeader>
+          <DyvixTableRow>
+            <DyvixTableHead>Test Subject 1</DyvixTableHead>
+            <DyvixTableHead>Test Subject 2</DyvixTableHead>
+            <DyvixTableHead>Test Subject 3</DyvixTableHead>
+          </DyvixTableRow>
+        </DyvixTableHeader>
+        <DyvixTableBody>
+          <DyvixTableRow>
+            <DyvixTableCell>Test Topic 1 1</DyvixTableCell>
+            <DyvixTableCell>Test Topic 1 2</DyvixTableCell>
+            <DyvixTableCell>Test Topic 1 3</DyvixTableCell>
+          </DyvixTableRow>
+          <DyvixTableRow>
+            <DyvixTableCell>Test Topic 2 1</DyvixTableCell>
+            <DyvixTableCell>Test Topic 2 2</DyvixTableCell>
+            <DyvixTableCell>Test Topic 2 3</DyvixTableCell>
+          </DyvixTableRow>
+        </DyvixTableBody>
+      </DyvixTable>
+    );
+
+    const table = container.querySelector(
+      '.dyvix-table-wrapper'
+    ) as HTMLElement;
+
+    const results = await axe(table);
+    expect(results).toHaveNoViolations();
   });
 });

@@ -3,7 +3,7 @@ import './dependencies/style/style.css';
 import { ConstructClasses, SmartPropsSplitting } from '../../utils/utils';
 import type { DyvixNavLinkProps } from './dependencies/navigation.types';
 
-const DyvixNavLink = React.forwardRef<HTMLDivElement, DyvixNavLinkProps>(
+const DyvixNavLink = React.forwardRef<HTMLLIElement, DyvixNavLinkProps>(
   ({ children, className, href, onClick, style, overrides, ...rest }, ref) => {
     const { wrapperProps, elementProps } = SmartPropsSplitting({
       style,
@@ -21,14 +21,14 @@ const DyvixNavLink = React.forwardRef<HTMLDivElement, DyvixNavLinkProps>(
     };
 
     return (
-      <div
+      <li
         className="dyvix-nav-link-wrapper"
         ref={ref}
         {...restWrapperProps}
         style={{ ...splitWrapperStyles, ...overrides }}
       >
         <a {...props}>{children}</a>
-      </div>
+      </li>
     );
   }
 );

@@ -83,6 +83,7 @@ export type DyvixMarqueeThemes =
 export interface DyvixConfigItemsProps {
   label: string | React.ReactNode;
   href?: string;
+  onClick?: Function;
 }
 
 export interface DyvixMarqueeItemProps {
