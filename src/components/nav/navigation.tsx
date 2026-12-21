@@ -48,7 +48,7 @@ const DyvixNav = Object.assign(
         subanim: string | null;
       } | null>(null);
       // only used when config-driven mode is active for microanimations
-      const subRef = React.useRef<(HTMLDivElement | null)[]>([]);
+      const subRef = React.useRef<(HTMLLIElement | HTMLDivElement | null)[]>([]);
       const currentAnimation = animation ? (configs as any)['animation'] : null;
       const currentMicroAnimation =
         microanimation === null
@@ -79,7 +79,7 @@ const DyvixNav = Object.assign(
                 const itemSectionProps = {
                   ...(item?.href && { href: item?.href }),
                   ...(item?.onClick && { onClick: item?.onClick }),
-                  ref: (ele: HTMLDivElement | null) => {
+                  ref: (ele: HTMLLIElement | null) => {
                     if (ele) subRef.current[index + 1] = ele;
                   }
                 };
