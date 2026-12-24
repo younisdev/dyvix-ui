@@ -181,6 +181,7 @@ export interface DyvixBaseModalProps {
   overrides?: DyvixModalOverride;
   Id?: string;
   dynamicPositioning?: boolean;
+  mode?: 'default' | 'passthrough';
   className?: string;
   onSubmit?: (data: Record<string, any>) => void;
   onChange?: (data: Record<string, any>) => void;

@@ -18,7 +18,6 @@ import DyvixInput from '../input/input';
 import DyvixLabel from '../label/label';
 import type {
   DyvixModalProps,
-  NormalizedDyvixModalElements,
   NormalizedDyvixModalStep
 } from './dependencies/modal.types';
 import type { DyvixButtonThemes } from '../button/dependencies/button.types';
@@ -49,6 +48,7 @@ const componentsMap: Record<string, React.ElementType> = {
 const DyvixModal: React.FC<DyvixModalProps> = ({
   title,
   type = 'form',
+  mode = 'default',
   elements,
   steps,
   preset,
@@ -94,6 +94,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
     }));
   };
 
+  const isPassthrough = mode === 'passthrough';
   const fields = modalSteps[currentStep]?.elements ?? [];
   const stepsKey = JSON.stringify(steps ?? null);
   const elementsKey = JSON.stringify(elements ?? null);
@@ -339,6 +340,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
   const combinedWrapperStyle = {
     ...(!animation && { opacity: 1 }),
     ...wrapperProps.style,
+    ...(isPassthrough && { pointerEvents: 'none' as const }),
     ...(!dynamicPositioning && {
       position: 'static',
       inset: 'auto',
@@ -410,9 +412,13 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
     const dialog = wrapperRef.current;
 
     if (visibility && dialog && !dialog.open) {
-      dynamicPositioning ? dialog.showModal() : dialog.show();
+      if (isPassthrough) {
+        dialog.show();
+      } else {
+        dynamicPositioning ? dialog.showModal() : dialog.show();
+      }
     }
-  }, [visibility, dynamicPositioning]);
+  }, [visibility, dynamicPositioning, isPassthrough]);
 
   function finishModalClose() {
     const dialog = wrapperRef.current;
