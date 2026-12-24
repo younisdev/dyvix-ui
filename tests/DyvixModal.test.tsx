@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import {
   DyvixModal,
   type DyvixModalElements,
@@ -24,6 +24,9 @@ describe('DyvixModal Test', () => {
     vi.clearAllMocks();
     Element.prototype.scrollIntoView = vi.fn();
     HTMLDialogElement.prototype.showModal = function () {
+      this.setAttribute('open', '');
+    };
+    HTMLDialogElement.prototype.show = function () {
       this.setAttribute('open', '');
     };
     HTMLDialogElement.prototype.close = function () {
@@ -677,6 +680,61 @@ describe('DyvixModal Test', () => {
     }
   );
 
+it('applies blocking wrapper styles in default mode and closes on cancel', () => {
+    const onClose = vi.fn();
+
+    render(
+      <DyvixModal
+        mode="default"
+        title="login"
+        onClose={onClose}
+        elements={[
+          {
+            type: 'text',
+            placeholder: 'Test',
+            id: 'test',
+            name: 'test',
+            amount: 1
+          }
+        ]}
+      />
+    );
+
+    const modal = screen.getByRole('dialog');
+    expect(modal).toBeInTheDocument();
+    expect(modal).not.toHaveStyle({ pointerEvents: 'none' });
+
+    fireEvent(modal, new Event('cancel', { cancelable: true }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('allows pointer passthrough in passthrough mode and closes on cancel', () => {
+    const onClose = vi.fn();
+
+    render(
+      <DyvixModal
+        mode="passthrough"
+        title="login"
+        onClose={onClose}
+        elements={[
+          {
+            type: 'text',
+            placeholder: 'Test',
+            id: 'test',
+            name: 'test',
+            amount: 1
+          }
+        ]}
+      />
+    );
+
+    const modal = screen.getByRole('dialog');
+    expect(modal).toBeInTheDocument();
+    expect(modal).toHaveStyle({ pointerEvents: 'none' });
+
+    fireEvent(modal, new Event('cancel', { cancelable: true }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
   it('applies background, and CSS variable overrides to wrapper', async () => {
     render(
       <DyvixModal
