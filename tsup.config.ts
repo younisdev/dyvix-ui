@@ -36,7 +36,8 @@ export default defineConfig({
     toast: 'src/components/toast/toastContainer.tsx',
     marquee: 'src/components/marquee/marquee.tsx',
     'command-menu': 'src/components/command-menu/commandMenu.tsx',
-    'context-menu': 'src/components/context-menu/contextMenu.tsx'
+    'context-menu': 'src/components/context-menu/contextMenu.tsx',
+    skeleton: 'src/components/skeleton/skeleton.tsx'
   },
   format: ['esm'],
   injectStyle: true,

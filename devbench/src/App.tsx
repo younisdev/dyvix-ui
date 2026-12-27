@@ -44,6 +44,11 @@ const Links: Record<string, React.LazyExoticComponent<any>> = {
     import('./component/contextMenu').then((m) => ({
       default: m.CommandMenuTest
     }))
+  ),
+  Skeleton: lazy(() =>
+    import('./component/skeleton').then((m) => ({
+      default: m.SkeletonTest
+    }))
   )
 };
 

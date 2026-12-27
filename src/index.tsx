@@ -121,7 +121,6 @@ export { default as DyvixContextMenu } from './components/context-menu/contextMe
 export { default as DyvixContextMenuItem } from './components/context-menu/DyvixContextMenuItem';
 export { default as DyvixContextMenuGroup } from './components/context-menu/DyvixContextMenuGroup';
 export { default as DyvixContextMenuSeparator } from './components/context-menu/DyvixContextMenuSeparator';
-
 export type {
   DyvixContextMenuProps,
   DyvixContextMenuPropsWithChildren,
@@ -141,3 +140,5 @@ export type {
   DyvixContextMenuGroupOverride,
   DyvixContextMenuSeparatorOverride
 } from './components/context-menu/dependencies/context-menu.types';
+
+export { default as DyvixSkeletonWrapper } from './components/skeleton/skeleton';
