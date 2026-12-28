@@ -27,6 +27,7 @@ const DyvixSkeletonWrapper = React.forwardRef<
       children,
       className,
       animation,
+      timeline,
       depth = 'auto',
       hideIds,
       keepIds,
@@ -37,6 +38,13 @@ const DyvixSkeletonWrapper = React.forwardRef<
     ref
   ) => {
     const internalRef = React.useRef<HTMLDivElement | null>(null);
+    const [animationReady, setAnimationReady] = React.useState(false);
+    const addedToTimelineRef = React.useRef<{
+      timeline: gsap.core.Timeline | null;
+      animation: string | null;
+      phase: 'enter' | 'exit';
+    } | null>(null);
+
     React.useImperativeHandle(ref, () => internalRef.current as HTMLDivElement);
 
     const [showSkeleton, setShowSkeleton] = React.useState(loading);
@@ -55,19 +63,32 @@ const DyvixSkeletonWrapper = React.forwardRef<
     }, [loading]);
 
     React.useEffect(() => {
+      let cancelled = false;
       async function validate() {
+        if (!animation) {
+          setAnimationReady(true);
+          return;
+        }
+        setAnimationReady(false);
+
         const validator = await ValidateSkeleton(
           animation,
           SetConfig,
           instanceId
         );
+        if (cancelled) return;
 
         if (validator.status === GuardStatus.Error) {
           return EvaluateFailure(validator.error, validator.status);
         }
+
+        setAnimationReady(true);
       }
 
       validate();
+      return () => {
+        cancelled = true;
+      };
     }, [animation]);
 
     const currentAnimation = animation ? (configs as any)['animation'] : null;
@@ -75,7 +96,7 @@ const DyvixSkeletonWrapper = React.forwardRef<
     useGSAP(
       () => {
         const root = internalRef.current;
-        if (!root || !showSkeleton) return;
+        if (!root || !showSkeleton || !animationReady) return;
 
         const targets = Array.from(
           root.querySelectorAll<HTMLElement>(
@@ -84,9 +105,8 @@ const DyvixSkeletonWrapper = React.forwardRef<
         ).filter((element) => {
           return !element.parentElement?.closest('.dyvix-skeleton-overlay');
         });
-
         if (targets.length === 0 || !currentAnimation) {
-          if (!loading) setShowSkeleton(true);
+          if (!loading) setShowSkeleton(false);
           return;
         }
 
@@ -94,27 +114,82 @@ const DyvixSkeletonWrapper = React.forwardRef<
         const ease = currentAnimation?.ease;
 
         if (loading) {
-          gsap.fromTo(targets, currentAnimation?.from, {
-            ...currentAnimation.to,
-            duration,
-            ease,
-            stagger: 0.025
-          });
+          if (timeline) {
+            const prev = addedToTimelineRef.current;
+
+            if (
+              prev?.animation === animation &&
+              prev?.phase === 'enter' &&
+              prev.timeline === timeline
+            )
+              return;
+            timeline.fromTo(targets, currentAnimation?.from, {
+              ...currentAnimation.to,
+              duration,
+              ease,
+              stagger: 0.025
+            });
+
+            addedToTimelineRef.current = {
+              animation: animation || null,
+              phase: 'enter',
+              timeline: timeline
+            };
+          } else {
+            gsap.fromTo(targets, currentAnimation?.from, {
+              ...currentAnimation.to,
+              duration,
+              ease,
+              stagger: 0.025
+            });
+          }
         } else {
-          gsap.to(targets, {
-            ...currentAnimation.from,
-            duration,
-            ease,
-            stagger: 0.025,
-            onComplete: () => {
-              setShowSkeleton(false);
-            }
-          });
+          if (timeline) {
+            const prev = addedToTimelineRef.current;
+
+            if (
+              prev?.animation === animation &&
+              prev?.phase === 'exit' &&
+              prev.timeline === timeline
+            )
+              return;
+
+            timeline.to(targets, {
+              ...currentAnimation.from,
+              duration,
+              ease,
+              stagger: 0.025,
+              onComplete: () => {
+                setShowSkeleton(false);
+              }
+            });
+            addedToTimelineRef.current = {
+              animation: animation || null,
+              phase: 'exit',
+              timeline: timeline
+            };
+          } else {
+            gsap.to(targets, {
+              ...currentAnimation.from,
+              duration,
+              ease,
+              stagger: 0.025,
+              onComplete: () => {
+                setShowSkeleton(false);
+              }
+            });
+          }
         }
       },
       {
         scope: internalRef,
-        dependencies: [loading, showSkeleton, currentAnimation],
+        dependencies: [
+          loading,
+          showSkeleton,
+          animationReady,
+          currentAnimation,
+          timeline
+        ],
         revertOnUpdate: true
       }
     );
