@@ -1,0 +1,51 @@
+.dyvix-skeleton-wrapper .dyvix-skeleton-overlay {
+  overflow: hidden;
+  border: none;
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.12) 25%,
+    rgba(148, 163, 184, 0.28) 50%,
+    rgba(148, 163, 184, 0.12) 75%
+  );
+
+  background-size: 200% 100%;
+
+  animation: var(--dyvix-skeleton-animation, dyvix-skeleton-shimmer)
+    var(--dyvix-skeleton-duration, 1s) ease-in-out infinite;
+}
+
+.dyvix-skeleton-wrapper .dyvix-skeleton-text {
+  display: inline;
+  width: 100%;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none !important;
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.12) 25%,
+    rgba(148, 163, 184, 0.28) 50%,
+    rgba(148, 163, 184, 0.12) 75%
+  );
+
+  background-size: 200% 100%;
+
+  animation: var(--dyvix-skeleton-animation, dyvix-skeleton-shimmer)
+    var(--dyvix-skeleton-duration, 1s) ease-in-out infinite;
+
+  border-radius: 3px;
+}
+@keyframes dyvix-skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dyvix-skeleton-overlay {
+    animation: none;
+  }
+}

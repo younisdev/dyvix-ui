@@ -680,7 +680,7 @@ describe('DyvixModal Test', () => {
     }
   );
 
-it('applies blocking wrapper styles in default mode and closes on cancel', () => {
+  it('applies blocking wrapper styles in default mode and closes on cancel', () => {
     const onClose = vi.fn();
 
     render(

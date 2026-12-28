@@ -79,6 +79,11 @@
       "types": "./dist/context-menu.d.ts",
       "import": "./dist/context-menu.js",
       "default": "./dist/context-menu.js"
+    },
+    "./skeleton": {
+      "types": "./dist/skeleton.d.ts",
+      "import": "./dist/skeleton.js",
+      "default": "./dist/skeleton.js"
     }
   },
   "files": [
