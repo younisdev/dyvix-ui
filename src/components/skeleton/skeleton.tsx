@@ -27,6 +27,7 @@ const DyvixSkeletonWrapper = React.forwardRef<
       children,
       className,
       animation,
+      skeletonAnimation = 'shimmer',
       timeline,
       depth = 'auto',
       hideIds,
@@ -314,7 +315,12 @@ const DyvixSkeletonWrapper = React.forwardRef<
         className={ConstructClasses('dyvix-skeleton-wrapper', className)}
         ref={internalRef}
         {...rest}
-        style={style}
+        style={{
+          ...style,
+          ...{
+            '--dyvix-skeleton-animation': `dyvix-skeleton-${skeletonAnimation}`
+          }
+        }}
         aria-busy={loading}
       >
         {compliedChildren}

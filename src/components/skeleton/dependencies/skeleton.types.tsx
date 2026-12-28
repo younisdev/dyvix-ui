@@ -34,6 +34,7 @@ export interface DyvixSkeletonWrapperProps {
   className?: string;
   children: ReactNode;
   animation?: DyvixSkeletonAnimation | null;
+  skeletonAnimation?: 'shimmer' | 'pulse';
   timeline?: gsap.core.Timeline | null;
   style?: React.CSSProperties;
   depth?: number | 'auto';

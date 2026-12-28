@@ -43,6 +43,15 @@
     background-position: -200% 0;
   }
 }
+@keyframes dyvix-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .dyvix-skeleton-overlay {

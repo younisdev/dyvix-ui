@@ -49,6 +49,7 @@ export function SkeletonTest() {
         keepIds={keepActions ? ['actions'] : []}
         hideIds={hideActions ? ['actions'] : []}
         animation={'zoom'}
+        skeletonAnimation="pulse"
       >
         <div
           id="card"
