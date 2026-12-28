@@ -52,7 +52,48 @@
     opacity: 0.65;
   }
 }
-
+@keyframes dyvix-skeleton-breathe {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(0.985);
+  }
+}
+@keyframes dyvix-skeleton-blur {
+  0%,
+  100% {
+    opacity: 0.45;
+    filter: blur(0);
+  }
+  50% {
+    opacity: 0.2;
+    filter: blur(5px);
+  }
+}
+@keyframes dyvix-skeleton-tint {
+  0%,
+  100% {
+    background-color: rgba(148, 163, 184, 0.2);
+  }
+  50% {
+    background-color: rgba(109, 125, 146, 0.45);
+  }
+}
+@keyframes dyvix-skeleton-chroma {
+  0%,
+  100% {
+    opacity: 0.35;
+    filter: hue-rotate(0deg);
+  }
+  50%, 70% {
+    opacity: 0.95;
+    filter: hue-rotate(120deg);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .dyvix-skeleton-overlay {
     animation: none;
