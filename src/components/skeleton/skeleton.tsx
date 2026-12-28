@@ -4,9 +4,13 @@ import { EvaluateFailure, GuardStatus } from '../../utils/DyvixGuard';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import Version from '../../../package.json';
-import type { DyvixSkeletonWrapperProps } from './dependencies/skeleton.types';
+import type {
+  DyvixSkeletonWrapperProps,
+  SkeletonElementProps
+} from './dependencies/skeleton.types';
 import skeletonTags from './dependencies/skeleton-tags.json';
 import { ConstructClasses } from '../../utils/utils';
+import { ValidateSkeleton } from './validation';
 
 const TRANSPARENT_PIXEL =
   'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
@@ -22,6 +26,7 @@ const DyvixSkeletonWrapper = React.forwardRef<
     {
       children,
       className,
+      animation,
       depth = 'auto',
       hideIds,
       keepIds,
@@ -34,21 +39,88 @@ const DyvixSkeletonWrapper = React.forwardRef<
     const internalRef = React.useRef<HTMLDivElement | null>(null);
     React.useImperativeHandle(ref, () => internalRef.current as HTMLDivElement);
 
+    const [showSkeleton, setShowSkeleton] = React.useState(loading);
     const [configs, SetConfig] = React.useState({});
-    type SkeletonElementProps = {
-      id?: string;
-      className?: string;
-      children?: React.ReactNode;
-      'aria-hidden'?: boolean;
-    };
+    const instanceId = React.useId();
 
     const isSkeletonElement = (
       node: React.ReactNode
     ): node is React.ReactElement<SkeletonElementProps> =>
       React.isValidElement<SkeletonElementProps>(node);
 
+    React.useLayoutEffect(() => {
+      if (loading) {
+        setShowSkeleton(true);
+      }
+    }, [loading]);
+
+    React.useEffect(() => {
+      async function validate() {
+        const validator = await ValidateSkeleton(
+          animation,
+          SetConfig,
+          instanceId
+        );
+
+        if (validator.status === GuardStatus.Error) {
+          return EvaluateFailure(validator.error, validator.status);
+        }
+      }
+
+      validate();
+    }, [animation]);
+
+    const currentAnimation = animation ? (configs as any)['animation'] : null;
+
+    useGSAP(
+      () => {
+        const root = internalRef.current;
+        if (!root || !showSkeleton) return;
+
+        const targets = Array.from(
+          root.querySelectorAll<HTMLElement>(
+            '.dyvix-skeleton-overlay, .dyvix-skeleton-text'
+          )
+        ).filter((element) => {
+          return !element.parentElement?.closest('.dyvix-skeleton-overlay');
+        });
+
+        if (targets.length === 0 || !currentAnimation) {
+          if (!loading) setShowSkeleton(true);
+          return;
+        }
+
+        const duration = currentAnimation?.['default-duration'];
+        const ease = currentAnimation?.ease;
+
+        if (loading) {
+          gsap.fromTo(targets, currentAnimation?.from, {
+            ...currentAnimation.to,
+            duration,
+            ease,
+            stagger: 0.025
+          });
+        } else {
+          gsap.to(targets, {
+            ...currentAnimation.from,
+            duration,
+            ease,
+            stagger: 0.025,
+            onComplete: () => {
+              setShowSkeleton(false);
+            }
+          });
+        }
+      },
+      {
+        scope: internalRef,
+        dependencies: [loading, showSkeleton, currentAnimation],
+        revertOnUpdate: true
+      }
+    );
+
     const compliedChildren = React.useMemo(() => {
-      if (depth === -1 || loading === false) return children;
+      if (depth === -1 || showSkeleton === false) return children;
       const maxDepth = Math.max(0, depth === 'auto' ? 0 : depth);
       const hideSet = new Set(hideIds ?? []);
       const keepSet = new Set(keepIds ?? []);
@@ -160,7 +232,7 @@ const DyvixSkeletonWrapper = React.forwardRef<
       return React.Children.toArray(children).map((decendant) =>
         overlayDescendants(decendant, 0)
       );
-    }, [children, depth, hideIds, keepIds]);
+    }, [children, depth, hideIds, keepIds, showSkeleton]);
 
     return (
       <div

@@ -250,6 +250,14 @@ GenerateTypes(
   '',
   'context-menu'
 );
+GenerateTypes(
+  './src/registry/animations.json',
+  null,
+  'DyvixSkeletonAnimation',
+  './src/components/skeleton/dependencies/skeleton.types.tsx',
+  'animation',
+  'skeleton'
+);
 /**
  * Generates TypeScript union types for dynamic properties (themes, animations, etc.)
  *
