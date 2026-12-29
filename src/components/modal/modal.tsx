@@ -105,9 +105,9 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
   const modalRef = React.useRef<HTMLFormElement | null>(null);
   const wrapperRef = React.useRef<HTMLDialogElement | null>(null);
   const addedToTimelineRef = React.useRef<{
-      timeline: gsap.core.Timeline | null;
-      theme: string | null;
-      animation: string | null;
+    timeline: gsap.core.Timeline | null;
+    theme: string | null;
+    animation: string | null;
   } | null>(null);
 
   React.useEffect(() => {
@@ -454,8 +454,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
         const isCompleted =
           addedToTimelineRef.current?.theme === activeTheme &&
           addedToTimelineRef.current?.animation === activeAnim &&
-          addedToTimelineRef.current.timeline === timeline
-          ;
+          addedToTimelineRef.current.timeline === timeline;
 
         if (status === 'entering') {
           if (!isCompleted) {

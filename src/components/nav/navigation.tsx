@@ -42,7 +42,8 @@ const DyvixNav = Object.assign(
         ref,
         () => internalRef.current as HTMLDivElement
       );
-      const addedToTimeLineRef = React.useRef<{
+      const addedToTimelineRef = React.useRef<{
+        timeline: gsap.core.Timeline | null;
         theme: string | null;
         animation: string | null;
         subanim: string | null;
@@ -142,18 +143,20 @@ const DyvixNav = Object.assign(
 
             if (timeline) {
               const isMainAminCompleted =
-                addedToTimeLineRef.current?.theme === activeTheme &&
-                addedToTimeLineRef.current?.animation === activeAnim;
+                addedToTimelineRef.current?.theme === activeTheme &&
+                addedToTimelineRef.current?.animation === activeAnim &&
+                addedToTimelineRef.current?.timeline === timeline;
               if (!isMainAminCompleted) {
                 gsap.set(internalRef.current, {
                   autoAlpha: 0,
                   ...currentAnimation.from
                 });
                 timeline.to(internalRef.current, toVar);
-                addedToTimeLineRef.current = {
+                addedToTimelineRef.current = {
                   theme: activeTheme || null,
                   animation: activeAnim || null,
-                  subanim: null
+                  subanim: null,
+                  timeline: timeline
                 };
               }
             } else {
@@ -173,7 +176,9 @@ const DyvixNav = Object.assign(
 
             if (timeline) {
               const isSecondaryAminCompleted =
-                addedToTimeLineRef.current?.subanim === activeSubAnim;
+                addedToTimelineRef.current?.subanim === activeSubAnim &&
+                addedToTimelineRef.current?.theme === activeTheme &&
+                addedToTimelineRef.current?.timeline === timeline;
               if (!isSecondaryAminCompleted) {
                 timeline.to(subRef.current, {
                   ...currentMicroAnimation.to,
@@ -183,10 +188,11 @@ const DyvixNav = Object.assign(
                   delay: delay
                 });
 
-                addedToTimeLineRef.current = {
-                  theme: addedToTimeLineRef.current?.theme || null,
-                  animation: addedToTimeLineRef.current?.animation || null,
-                  subanim: activeSubAnim
+                addedToTimelineRef.current = {
+                  theme: addedToTimelineRef.current?.theme || null,
+                  animation: addedToTimelineRef.current?.animation || null,
+                  subanim: activeSubAnim,
+                  timeline: timeline
                 };
               }
             } else {
