@@ -300,8 +300,7 @@ const DyvixCommandMenu = React.forwardRef<
           const isCompleted =
             addedToTimeLineRef.current?.theme === activeTheme &&
             addedToTimeLineRef.current?.animation === activeAnim &&
-            addedToTimeLineRef.current.timeline === timeline
-            ;
+            addedToTimeLineRef.current.timeline === timeline;
 
           if (status === 'entering') {
             if (!isCompleted) {

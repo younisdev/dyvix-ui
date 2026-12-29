@@ -89,13 +89,15 @@
     opacity: 0.35;
     filter: hue-rotate(0deg);
   }
-  50%, 70% {
+  50%,
+  70% {
     opacity: 0.95;
     filter: hue-rotate(120deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dyvix-skeleton-overlay {
-    animation: none;
+  .dyvix-skeleton-overlay,
+  .dyvix-skeleton-text {
+    animation: none !important;
   }
 }
