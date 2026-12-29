@@ -30,7 +30,8 @@ const DyvixFile = React.forwardRef<HTMLDivElement, DyvixFileProps>(
   ) => {
     const [file, Setfile] = React.useState<string | null>(null);
     const internalRef = React.useRef<HTMLDivElement>(null);
-    const addedToTimeLineRef = React.useRef<{
+    const addedToTimelineRef = React.useRef<{
+      timeline: gsap.core.Timeline | null;
       theme: string | null;
       animation: string | null;
     } | null>(null);
@@ -119,16 +120,20 @@ const DyvixFile = React.forwardRef<HTMLDivElement, DyvixFileProps>(
         };
 
         if (timeline) {
+          const activeTheme = theme ?? null;
+          const activeAnimation = animation ?? null;
           if (
-            addedToTimeLineRef.current?.theme === theme &&
-            addedToTimeLineRef.current?.animation === animation
+            addedToTimelineRef.current?.theme === activeTheme &&
+            addedToTimelineRef.current?.animation === activeAnimation &&
+            addedToTimelineRef.current?.timeline === timeline
           )
             return;
 
           timeline.fromTo(internalRef.current, currentAnimation.from, toVars);
-          addedToTimeLineRef.current = {
-            theme: theme || null,
-            animation: animation || null
+          addedToTimelineRef.current = {
+            timeline: timeline,
+            theme: activeTheme,
+            animation: activeAnimation
           };
         } else {
           gsap.fromTo(internalRef.current, currentAnimation.from, toVars);
