@@ -44,7 +44,8 @@ const DyvixSelect = React.forwardRef<HTMLDivElement, DyvixSelectProps>(
     });
     const internalRef = React.useRef<HTMLDivElement | null>(null);
 
-    const addedToTimeLineRef = React.useRef<{
+    const addedToTimelineRef = React.useRef<{
+      timeline: gsap.core.Timeline | null;
       theme: string | null;
       animation: string | null;
     } | null>(null);
@@ -206,23 +207,27 @@ const DyvixSelect = React.forwardRef<HTMLDivElement, DyvixSelectProps>(
         duration: currentAnimation['default-duration'],
         ease: currentAnimation.ease
       };
+      const activeTheme = theme ?? null;
+      const activeAnimation = animation ?? null;
       if (timeline) {
         if (
-          addedToTimeLineRef.current?.theme === theme &&
-          addedToTimeLineRef.current?.animation === animation
+          addedToTimelineRef.current?.theme === activeTheme &&
+          addedToTimelineRef.current?.animation === activeAnimation &&
+          addedToTimelineRef.current?.timeline === timeline
         )
           return;
 
         timeline.fromTo(internalRef.current, currentAnimation.from, toVars);
 
-        addedToTimeLineRef.current = {
-          theme: theme || null,
-          animation: animation || null
+        addedToTimelineRef.current = {
+          theme: activeTheme,
+          animation: activeAnimation,
+          timeline: timeline
         };
       } else {
         gsap.fromTo(internalRef.current, currentAnimation.from, toVars);
       }
-    }, [currentAnimation]);
+    }, [currentAnimation, currentTheme, timeline]);
 
     const { style: splitElementStyles, ...restElementProps } = elementProps;
     const { style: splitWrapperStyles, ...restWrapperProps } = wrapperProps;
