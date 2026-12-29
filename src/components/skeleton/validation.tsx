@@ -7,12 +7,8 @@ import { ValidateAndLoadJSON } from '../../utils/Smart Json Caching/SJCManager';
 import type { StateSetter } from '../../utils/Smart Json Caching/SJCManager';
 import type { DyvixSkeletonAnimation } from './dependencies/skeleton.types';
 
-const component = 'Button';
+const component = 'Skeleton';
 const CacheMapping = {
-  theme: {
-    jsonpath: '../../components/button/dependencies/themes.json',
-    csspath: '../../components/button/dependencies/style/themes.css'
-  },
   animation: {
     jsonpath: '../../registry/animations.json',
     csspath: null

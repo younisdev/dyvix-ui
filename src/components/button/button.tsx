@@ -27,7 +27,8 @@ const DyvixButton = React.forwardRef<HTMLDivElement, DyvixButtonProps>(
     ref
   ) => {
     const internalRef = React.useRef<HTMLDivElement | null>(null);
-    const addedToTimeLineRef = React.useRef<{
+    const addedToTimelineRef = React.useRef<{
+      timeline: gsap.core.Timeline | null;
       theme: string | null;
       animation: string | null;
     } | null>(null);
@@ -82,22 +83,29 @@ const DyvixButton = React.forwardRef<HTMLDivElement, DyvixButtonProps>(
         };
 
         if (timeline) {
+          const prev = addedToTimelineRef.current;
           if (
-            addedToTimeLineRef.current?.theme === theme &&
-            addedToTimeLineRef.current?.animation === animation
-          )
+            prev?.timeline === timeline &&
+            prev.theme === (theme ?? null) &&
+            prev.animation === (animation ?? null)
+          ) {
             return;
+          }
 
           timeline.fromTo(internalRef.current, currentAnimation.from, toVars);
-          addedToTimeLineRef.current = {
-            theme: theme || null,
-            animation: animation || null
+          addedToTimelineRef.current = {
+            timeline,
+            theme: theme ?? null,
+            animation: animation ?? null
           };
         } else {
           gsap.fromTo(internalRef.current, currentAnimation.from, toVars);
         }
       },
-      { scope: internalRef, dependencies: [currentAnimation, currentTheme] }
+      {
+        scope: internalRef,
+        dependencies: [currentAnimation, currentTheme, timeline]
+      }
     );
 
     const { style: splitElementStyles, ...restElementProps } = elementProps;
