@@ -40,7 +40,7 @@ const DyvixContextMenu = Object.assign(
         ref,
         () => internalRef.current as HTMLDivElement
       );
-      const addedToTimeLineRef = React.useRef<{
+      const addedToTimelineRef = React.useRef<{
         timeline: gsap.core.Timeline | null;
         theme: string | null;
         animation: string | null;
@@ -403,14 +403,14 @@ const DyvixContextMenu = Object.assign(
               const activeTheme = theme ?? null;
               const activeAnimation = animation ?? null;
               if (
-                addedToTimeLineRef.current?.theme === activeTheme &&
-                addedToTimeLineRef.current?.animation === activeAnimation &&
-                addedToTimeLineRef.current?.timeline === timeline
+                addedToTimelineRef.current?.theme === activeTheme &&
+                addedToTimelineRef.current?.animation === activeAnimation &&
+                addedToTimelineRef.current?.timeline === timeline
               )
                 return;
 
               timeline.fromTo(el, currentAnimation.from, toVars);
-              addedToTimeLineRef.current = {
+              addedToTimelineRef.current = {
                 timeline: timeline,
                 theme: activeTheme,
                 animation: activeAnimation
