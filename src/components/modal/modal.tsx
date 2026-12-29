@@ -104,9 +104,10 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
   const instanceId = React.useId();
   const modalRef = React.useRef<HTMLFormElement | null>(null);
   const wrapperRef = React.useRef<HTMLDialogElement | null>(null);
-  const addedToTimeLineRef = React.useRef<{
-    theme: string | null;
-    animation: string | null;
+  const addedToTimelineRef = React.useRef<{
+      timeline: gsap.core.Timeline | null;
+      theme: string | null;
+      animation: string | null;
   } | null>(null);
 
   React.useEffect(() => {
@@ -451,14 +452,17 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
         const activeTheme = theme ?? currentTheme ?? null;
         const activeAnim = animation ?? null;
         const isCompleted =
-          addedToTimeLineRef.current?.theme === activeTheme &&
-          addedToTimeLineRef.current?.animation === activeAnim;
+          addedToTimelineRef.current?.theme === activeTheme &&
+          addedToTimelineRef.current?.animation === activeAnim &&
+          addedToTimelineRef.current.timeline === timeline
+          ;
 
         if (status === 'entering') {
           if (!isCompleted) {
-            addedToTimeLineRef.current = {
+            addedToTimelineRef.current = {
               theme: activeTheme || null,
-              animation: activeAnim || null
+              animation: activeAnim || null,
+              timeline: timeline
             };
 
             const childTween = gsap
@@ -482,7 +486,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
             onComplete: () => finishModalClose()
           });
           timeline.add(leavingTween, '+=0');
-          addedToTimeLineRef.current = null;
+          addedToTimelineRef.current = null;
         }
         return;
       }
@@ -510,7 +514,7 @@ const DyvixModal: React.FC<DyvixModalProps> = ({
     },
     {
       scope: wrapperRef,
-      dependencies: [currentAnimation, status, currentTheme]
+      dependencies: [currentAnimation, status, currentTheme, timeline]
     }
   );
 
