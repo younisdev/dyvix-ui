@@ -91,7 +91,8 @@ const DyvixCommandMenu = React.forwardRef<
     ref
   ) => {
     const internalRef = React.useRef<HTMLDivElement | null>(null);
-    const addedToTimeLineRef = React.useRef<{
+    const addedToTimelineRef = React.useRef<{
+      timeline: gsap.core.Timeline | null;
       theme: string | null;
       animation: string | null;
     } | null>(null);
@@ -297,12 +298,14 @@ const DyvixCommandMenu = React.forwardRef<
           const activeTheme = theme ?? null;
           const activeAnim = animation ?? null;
           const isCompleted =
-            addedToTimeLineRef.current?.theme === activeTheme &&
-            addedToTimeLineRef.current?.animation === activeAnim;
+            addedToTimelineRef.current?.theme === activeTheme &&
+            addedToTimelineRef.current?.animation === activeAnim &&
+            addedToTimelineRef.current.timeline === timeline;
 
           if (status === 'entering') {
             if (!isCompleted) {
-              addedToTimeLineRef.current = {
+              addedToTimelineRef.current = {
+                timeline: timeline,
                 theme: activeTheme || null,
                 animation: activeAnim || null
               };
@@ -326,7 +329,7 @@ const DyvixCommandMenu = React.forwardRef<
               }
             });
             timeline.add(leavingTween, '+=0');
-            addedToTimeLineRef.current = null;
+            addedToTimelineRef.current = null;
           }
           return;
         }

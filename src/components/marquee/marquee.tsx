@@ -38,7 +38,8 @@ const DyvixMarquee = Object.assign(
         style,
         ...rest
       });
-      const addedToTimeLineRef = React.useRef<{
+      const addedToTimelineRef = React.useRef<{
+        timeline: gsap.core.Timeline | null;
         theme: string | null;
         animation: string | null;
       } | null>(null);
@@ -233,13 +234,15 @@ const DyvixMarquee = Object.assign(
             const normalizedTheme = theme ?? null;
             const normalizedAnimation = animation ?? null;
             if (
-              addedToTimeLineRef.current?.theme === normalizedTheme &&
-              addedToTimeLineRef.current?.animation === normalizedAnimation
+              addedToTimelineRef.current?.theme === normalizedTheme &&
+              addedToTimelineRef.current?.animation === normalizedAnimation &&
+              addedToTimelineRef.current?.timeline === timeline
             )
               return;
 
             timeline.fromTo(internalRef.current, currentAnimation.from, toVars);
-            addedToTimeLineRef.current = {
+            addedToTimelineRef.current = {
+              timeline: timeline,
               theme: normalizedTheme,
               animation: normalizedAnimation
             };
@@ -247,7 +250,10 @@ const DyvixMarquee = Object.assign(
             gsap.fromTo(internalRef.current, currentAnimation.from, toVars);
           }
         },
-        { scope: internalRef, dependencies: [currentAnimation, currentTheme] }
+        {
+          scope: internalRef,
+          dependencies: [currentAnimation, currentTheme, timeline]
+        }
       );
 
       useGSAP(

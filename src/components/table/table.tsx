@@ -51,7 +51,8 @@ const Table = React.forwardRef(function Table<
   const internalRef = React.useRef<HTMLDivElement | null>(null);
   React.useImperativeHandle(ref, () => internalRef.current as HTMLDivElement);
 
-  const addedToTimeLineRef = React.useRef<{
+  const addedToTimelineRef = React.useRef<{
+    timeline: gsap.core.Timeline | null;
     theme: string | null;
     animation: string | null;
   } | null>(null);
@@ -213,23 +214,27 @@ const Table = React.forwardRef(function Table<
       duration: currentAnimation['default-duration'],
       ease: currentAnimation.ease
     };
+    const activeTheme = theme ?? null;
+    const activeAnimation = animation ?? null;
     if (timeline) {
       if (
-        addedToTimeLineRef.current?.theme === theme &&
-        addedToTimeLineRef.current?.animation === animation
+        addedToTimelineRef.current?.theme === activeTheme &&
+        addedToTimelineRef.current?.animation === activeAnimation &&
+        addedToTimelineRef.current?.timeline === timeline
       )
         return;
 
       timeline.fromTo(internalRef.current, currentAnimation.from, toVars);
 
-      addedToTimeLineRef.current = {
-        theme: theme || null,
-        animation: animation || null
+      addedToTimelineRef.current = {
+        theme: activeTheme,
+        animation: activeAnimation,
+        timeline: timeline
       };
     } else {
       gsap.fromTo(internalRef.current, currentAnimation.from, toVars);
     }
-  }, [currentAnimation]);
+  }, [currentAnimation, currentTheme, timeline]);
   const resultJSX = React.useMemo(
     () => (columns && isValid ? ConstructTable() : null),
     [columns, isValid, sortConfig]
