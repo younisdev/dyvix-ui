@@ -172,7 +172,10 @@ const DyvixInput = React.forwardRef<HTMLDivElement, DyvixInputProps>(
           gsap.fromTo(internalRef.current, currentAnimation.from, toVars);
         }
       },
-      { scope: internalRef, dependencies: [currentAnimation, currentTheme, timeline] }
+      {
+        scope: internalRef,
+        dependencies: [currentAnimation, currentTheme, timeline]
+      }
     );
 
     return (
