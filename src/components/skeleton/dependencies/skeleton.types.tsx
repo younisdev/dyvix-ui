@@ -29,13 +29,22 @@ export type SkeletonElementProps = {
   'aria-hidden'?: boolean;
 };
 export type SkeletonIdMatcher = string | RegExp | ((id: string) => boolean);
+export const PERSISTENT_ANIMATIONS_Array = [
+  'shimmer',
+  'pulse',
+  'breathe',
+  'blur',
+  'tint',
+  'chroma'
+] as const;
+
+export type presistantAnimations = (typeof PERSISTENT_ANIMATIONS_Array)[number];
 
 export interface DyvixSkeletonWrapperProps {
   className?: string;
   children: ReactNode;
   animation?: DyvixSkeletonAnimation | null;
-  skeletonAnimation?:
-    'shimmer' | 'pulse' | 'breathe' | 'blur' | 'tint' | 'chroma';
+  skeletonAnimation?: presistantAnimations;
   timeline?: gsap.core.Timeline | null;
   style?: React.CSSProperties;
   depth?: number | 'auto';

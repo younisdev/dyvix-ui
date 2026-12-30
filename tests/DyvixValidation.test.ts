@@ -13,6 +13,7 @@ import {
   ValidateContainer,
   ValidateToast
 } from '../src/components/toast/validation';
+import { ValidateSkeleton } from '../src/components/skeleton/validation';
 
 vi.mock('../src/utils/Smart Json Caching/SJCManager', () => ({
   ValidateAndLoadJSON: vi.fn()
@@ -604,6 +605,27 @@ describe('component validators', () => {
           1
         )
       ).resolves.toEqual({ status: GuardStatus.Success });
+    });
+  });
+  describe('skeleton animation validator', () => {
+    it('validator checks skeleton animation', async () => {
+      configureCache({ animation: { status: false } });
+      await expect(
+        ValidateSkeleton('missing' as never, setState, null)
+      ).resolves.toMatchObject({
+        status: GuardStatus.Error,
+        error: 'Please provide a valid animation.'
+      });
+    });
+    it('normalizes animation before loading their config', async () => {
+      const result = await ValidateSkeleton(
+        '  ZOOM ' as never,
+        setState,
+        'instance'
+      );
+
+      expect(result).toEqual({ status: GuardStatus.Success });
+      expect(cacheMock.mock.calls[0]?.[1]).toBe('zoom');
     });
   });
 });
