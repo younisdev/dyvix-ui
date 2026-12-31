@@ -31,6 +31,10 @@ The modal component is a core Dyvix UI component. It's a config driven, animated
   - : `string`. Controls the modal background color.
 - `dynamicPositioning`
   - : `boolean`. Controls whether the modal applies its calculated centering margins. Defaults to `true`; set it to `false` to position the modal with your own styles.
+- `mode`
+  - : `'default' | 'passthrough'`. Controls whether background content can be interacted with while the modal is open. Defaults to `'default'`.
+    - `'default'`: Opens as a standard modal (`dialog.showModal()` when `dynamicPositioning` is `true`, or `dialog.show()` when `false`), blocking interaction with the background content while open.
+    - `'passthrough'`: Opens non-modally via `dialog.show()` with `pointerEvents: 'none'` on the dialog wrapper, allowing users to interact with background content while the modal stays open.
 - `animation`
   - : `string`. Controls the entrance animation of the modal. See the [Animation List](/guide/animations) for a full list.
 - `preset`
