@@ -83,7 +83,7 @@ export default defineConfig({
             collapsed: true,
             items: [
               { text: 'Overview', link: 'components/file/file' },
-              { text: 'Overrides', link: 'components/modal/overrides' }
+              { text: 'Overrides', link: 'components/file/overrides' }
             ]
           },
           {
