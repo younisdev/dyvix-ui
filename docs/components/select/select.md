@@ -32,7 +32,7 @@ A config-driven animated select component with support for normal and autocomple
 - `placeholder`
   - : `string`. The text displayed when no option is selected.
 - `timeline`
-  - : `function`. A GSAP callback function that allows an external `gsap.timeline()` instance to control the component's internal animations.
+  - : `gsap.core.Timeline | null`. An external `gsap.timeline()` instance to control the component's internal animations.
 
 ## Types
 
