@@ -24,15 +24,13 @@ function ModalExample() {
       animation="bubble"
       Id="register-modal"
       className="modal"
-      theme="Singularity"
-      e
+      theme="Industrial"
       elements={[
         {
           type: 'text',
           placeholder: ['First Name', 'Last Name'],
           id: 'name',
           name: ['firstName', 'lastName'],
-          className: 'ex-text',
           amount: 2
         },
         {
@@ -41,7 +39,6 @@ function ModalExample() {
           validation: ['email'],
           id: 'email',
           name: 'email',
-          className: 'ex-text',
           amount: 1
         },
         {
@@ -50,7 +47,6 @@ function ModalExample() {
           validation: ['password'],
           id: 'password',
           name: 'password',
-          className: 'ex-text',
           amount: 1
         }
       ]}
