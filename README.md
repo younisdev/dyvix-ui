@@ -25,7 +25,7 @@
 - 🗂️ **Sortable tables** - Multi-column sorting.
 - 🧩 **Modal engine** - JSON-driven with validation, presets, file upload, radio, and more.
 - ♿ **Accessible** - ARIA attributes and keyboard navigation throughout.
-- 📦 **37.9 kB packed** - Lean, headless-first architecture with zero bloat.
+- 📦 **81.9 kB packed** - Lean, headless-first architecture with zero bloat.
 
 ## Why Dyvix?
 
