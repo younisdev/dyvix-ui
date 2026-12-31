@@ -3,13 +3,14 @@
   <h1>Dyvix UI</h1>
 </div>
 <h4 align="center">
-  Dyvix is an open source, modern, config-driven, animated component UI library. Beautiful by default, customizable by design.
+  An open-source React component library built around configuration, customization, and motion. <br />Beautiful by default, customizable by design.
 </h4>
 <p align="center">
-  <img src="https://img.shields.io/npm/v/dyvix-ui?color=bf5af2&style=flat-square" />
-  <a href="https://socket.dev/npm/package/dyvix-ui"><img src="https://socket.dev/api/badge/npm/package/dyvix-ui" /></a>
-  <img src="https://img.shields.io/github/stars/younisdev/dyvix-ui?color=ff6ac1&style=flat-square" />
-  <img src="https://img.shields.io/npm/l/dyvix-ui?color=0ea5e9&style=flat-square" />
+  <img src="https://img.shields.io/npm/v/dyvix-ui?color=bf5af2&style=flat-square" alt="NPM Version" />
+  <a href="https://socket.dev/npm/package/dyvix-ui">
+    <img src="https://socket.dev/api/badge/npm/package/dyvix-ui" alt="Socket Security" />
+  </a>
+  <img src="https://img.shields.io/npm/l/dyvix-ui?color=0ea5e9&style=flat-square" alt="License" />
 </p>
 
 <p align="center">
@@ -18,26 +19,32 @@
 
 ## Features
 
-- 🎨 **17 global themes** - `Singularity`, `Industrial`, `Ember`, `Frost`, `Blade`, `Neon`, `Aurora`, `Sunset`, `Ocean`, `Forest`, `Midnight`, `Crimson`, `Obsidian`,`Coffee`,`Cosmos`,`Sakura`,`Volcanic` (Component coverage varies between releases).
-- ⚡ **Smart JSON Caching (SJC)** - Multi-tier (L1, L2, L3) system for near-zero latency delivery.
-- ✨ **16 animation presets** - `fade`, `bubble`, `zoom`, `unfold`, `glitch`, `pulse`, `aurora`, `drop`, `flip`, `glide`, `drift`, `float`, `swing`,`slideRight`,`spiral`,`bounce`.
-- 🔧 **Config-driven & composable APIs** - Dual mode support where it makes sense.
-- 🗂️ **Sortable tables** - Multi-column sorting.
-- 🧩 **Modal engine** - JSON-driven with validation, presets, file upload, radio, and more.
-- ♿ **Accessible** - ARIA attributes and keyboard navigation throughout.
-- 📦 **81.9 kB packed** - Lean, headless-first architecture with zero bloat.
+- 🎨 **17 Pre-built Themes** — A growing theme library with theme availability varying by component.
+- ✨ **16 Animation Presets** — GSAP-powered animations with support for custom timelines and animation customization.
+- 🔧 **Config-Driven & Composable APIs** — Choose between configuration-driven and composable APIs where supported.
+- 🎛️ **Layered Override System** — Customize or replace supported component defaults without rebuilding components from scratch.
+- 📘 **Generated TypeScript Definitions** — Automatically generated types provide better autocomplete, type checking, and API discoverability.
+- ⚡ **Smart JSON Caching (SJC)** — Multi-layer (L1, L2, L3) caching designed to optimize JSON and CSS delivery.
+- 🗂️ **Sortable Tables** — Built-in multi-column sorting through the config-driven table API.
+- 🧩 **Advanced Modal Engine** — Configurable workflows with field validation, presets, file uploads, and multi-step interactions.
+- 🧪 **Tested Components** — Vitest and React Testing Library help verify component behavior and user interactions.
+- ♿ **Accessibility Support** — ARIA attributes and keyboard interaction support on supported components.
 
 ## Why Dyvix?
 
-Unlike traditional component libraries, Dyvix focuses on config-driven workflows where they provide the most value, with optional animation and theme systems that can be customized without rewriting component logic.
+Dyvix isn't just a collection of pre-styled components. It gives developers different ways to work with their UI without locking them into a particular design or implementation.
 
-# React
+Start with sensible defaults, configure components through structured APIs, customize supported behavior and styles through overrides, or bring your own animations and visual identity.
+
+## Installation
+
+Dyvix UI requires **React 19 or later** and **React DOM 19 or later**.
 
 ```bash
-npm i dyvix-ui
+npm install dyvix-ui
 ```
 
-## Basic usage
+## Basic Usage
 
 ### Form Modal Engine
 
@@ -49,10 +56,10 @@ function ModalExample() {
     <DyvixModal
       title="Register"
       type="form"
-      animation="bubble" // bubble | fade | zoom | unfold | glitch | pulse | aurora | drop | flip | glide | drift | float | swing | slideRight | spiral | bounce
+      animation="bubble"
       Id="register-modal"
       className="modal"
-      theme="Singularity" // Singularity | Industrial | Ember | Frost | Blade | Neon | Aurora | Sunset | Ocean | Forest | Midnight | Crimson | Obsidian | Coffee | Cosmos | Sakura | Volcanic
+      theme="Singularity"
       elements={[
         {
           type: 'text',
@@ -107,9 +114,9 @@ function ToastExample() {
 }
 ```
 
-### Dual-API Table support
+### Dual-API Table Support
 
-Config-driven table mode includes an exclusive realtime multi-column sorting.
+The table component supports both configuration-driven and composable APIs. Configuration-driven mode includes built-in multi-column sorting.
 
 ```jsx
 import {
@@ -121,7 +128,7 @@ import {
   DyvixTableCell
 } from 'dyvix-ui';
 
-function Dual_API_Table_Example() {
+function DualApiTableExample() {
   return (
     <>
       {/* Config-driven Mode */}
@@ -157,11 +164,52 @@ function Dual_API_Table_Example() {
 }
 ```
 
-Full Documentation & Live Demos: [dyvix-ui.vercel.app](https://dyvix-ui.vercel.app/)
+## Customization
+
+Dyvix is designed to give you control over how components look and behave.
+
+- **Themes:** Choose from the available pre-built themes or customize component appearance.
+- **Overrides:** Adjust supported component defaults through the override system.
+- **Animations:** Use built-in animation presets, customize supported animation settings, or provide your own GSAP timelines.
+- **Configuration:** Use structured configuration options to control supported component behavior.
+
+See the documentation for component-specific customization options and examples.
+
+## TypeScript Support
+
+Dyvix includes automatically generated TypeScript definitions for its public component APIs.
+
+These definitions provide editor autocomplete and type checking, making it easier to discover available props, configuration options, and supported customization APIs.
+
+## Testing
+
+Dyvix uses **Vitest** and **React Testing Library** to test component behavior, user interactions, and validation workflows.
+
+The test suites help catch regressions during refactoring and provide a foundation for maintaining component reliability as the library evolves.
+
+## Accessibility
+
+Dyvix aims to make components accessible through appropriate ARIA attributes and keyboard interaction support.
+
+Accessibility support varies between components. We continue working toward WCAG 2.1 AA alignment, and recommend testing components within the context of your application.
+
+## Package Size
+
+The Dyvix UI v0.6.3 npm package has a packed size of **81.9 kB**.
+
+Package size may change between releases.
+
+## Documentation & Live Demos
+
+Explore the [Full Documentation & Live Demos](https://dyvix-ui.vercel.app/).
 
 ## Contributing
 
-Feel free to open meaningful issues and PRs. Check our [contributing guide](CONTRIBUTING.md) and open contribution trackers:
+Contributions, bug reports, and meaningful feature suggestions are welcome!
 
-- Add new [themes](https://github.com/younisdev/dyvix-ui/issues/14)
-- Add new [animations](https://github.com/younisdev/dyvix-ui/issues/15)
+Before opening a pull request, check our [Contributing Guide](CONTRIBUTING.md).
+
+You can also help expand Dyvix through our open contribution trackers:
+
+- Add new [themes](https://github.com/younisdev/dyvix-ui/issues/14).
+- Add new [animations](https://github.com/younisdev/dyvix-ui/issues/15).
