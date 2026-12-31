@@ -48,7 +48,7 @@ A config-driven animated input component with support for themed and default col
 - `onKeyUp`
   - : `function`. A callback function triggered when a key is released while the input is focused.
 - `timeline`
-  - : `function`. A GSAP callback function that allows an external `gsap.timeline()` instance to control the component's internal animations.
+  - : `gsap.core.Timeline | null`. An external `gsap.timeline()` instance to control the component's internal animations.
 
 ## Try it
 
