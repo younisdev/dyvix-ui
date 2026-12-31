@@ -97,7 +97,7 @@ The modal component is a core Dyvix UI component. It's a config driven, animated
 - `onClose`
   - : `function`. A callback function triggered upon form closure. Available only when the modal `type` is set to `form`.
 - `timeline`
-  - : `function`. A GSAP callback function that allows an external `gsap.timeline()` instance to control the component's internal animations.
+  - : `gsap.core.Timeline | null`. An external `gsap.timeline()` instance to control the component's internal animations.
 
 ## Multi-step modals
 
