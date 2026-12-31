@@ -35,7 +35,7 @@ DyvixTable is an animated, headless table engine that supports both themed and u
 - `style`
   - : `Object`. Inline style overrides applied to the table.
 - `timeline`
-  - : `function`. A GSAP callback function that allows an external `gsap.timeline()` instance to control the component's internal animations.
+  - : `gsap.core.Timeline | null`. An external `gsap.timeline()` instance to control the component's internal animations.
 
 ## Sub-components
 

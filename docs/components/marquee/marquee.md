@@ -34,7 +34,7 @@ DyvixMarquee is an animated Marquee component that supports both themed and unst
 - `className`
   - : `string`. Contains a custom class for your marquee, allowing more control for the developer.
 - `timeline`
-  - : `function`. A GSAP callback function that allows an external `gsap.timeline()` instance to control the component's internal animations.
+  - : `gsap.core.Timeline | null`. An external `gsap.timeline()` instance to control the component's internal animations.
 
 ## Sub-components
 

@@ -32,7 +32,7 @@ A config-driven animated File component with support for themed and default colo
 - `onUpload`
   - : `function`. A callback function triggered upon uploading a file.
 - `timeline`
-  - : `function`. A GSAP callback function that allows an external `gsap.timeline()` instance to control the component's internal animations.
+  - : `gsap.core.Timeline | null`. An external `gsap.timeline()` instance to control the component's internal animations.
 
 ## Example
 
