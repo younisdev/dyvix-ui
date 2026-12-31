@@ -74,3 +74,4 @@ Thanks for everyone who has contributed to Dyvix UI!
 - [@sanketpatel32](https://github.com/sanketpatel32)
 - [@IzonIcy](https://github.com/IzonIcy)
 - [@pkray2012](https://github.com/pkray2012)
+- [@zgndia](https://github.com/zgndia)
