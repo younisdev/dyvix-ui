@@ -57,7 +57,7 @@ The library is primarily tested on Chromium-based browsers. Compatibility with o
 
 ## Package Size
 
-The Dyvix UI v0.6.3 npm package is **81.9 kB packed**. We aim to keep the library lightweight while continuing to expand its components and functionality.
+The Dyvix UI v0.6.3 npm package is **80 kB packed**. We aim to keep the library lightweight while continuing to expand its components and functionality.
 
 *Package size may change between releases.*
 
