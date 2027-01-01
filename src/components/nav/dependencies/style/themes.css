@@ -9,11 +9,6 @@
     radial-gradient(circle at center, #000000 0%, #1a1a1a 100%)
   );
   box-shadow: var(--dyvix-nav-box-shadow, 0 0 18px rgba(185, 3, 226, 0.3));
-  -webkit-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    0 0 18px rgba(185, 3, 226, 0.3)
-  );
-  -moz-box-shadow: var(--dyvix-nav-box-shadow, 0 0 18px rgba(185, 3, 226, 0.3));
   transition: var(
     --dyvix-nav-transition,
     transform ease-in-out 0.7s,
@@ -114,23 +109,11 @@
     0px 17px 12px -9px rgba(255, 69, 0, 0.73),
     0px 0px 30px -10px rgba(255, 69, 0, 0.3)
   );
-  -webkit-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    0px 17px 12px -9px rgba(255, 69, 0, 0.73),
-    0px 0px 30px -10px rgba(255, 69, 0, 0.3)
-  );
-  -moz-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    0px 17px 12px -9px rgba(255, 69, 0, 0.73),
-    0px 0px 30px -10px rgba(255, 69, 0, 0.3)
-  );
   transition: var(
     --dyvix-nav-transition,
     transform 0.5s ease-in-out,
     border-bottom 0.4s ease-in-out,
-    box-shadow 0.3s ease-in-out,
-    -webkit-box-shadow 0.3s ease-in-out,
-    -moz-box-shadow 0.3s ease-in-out
+    box-shadow 0.3s ease-in-out
   );
 }
 .dyvix-nav-ember:hover {
@@ -140,16 +123,6 @@
   border-bottom: #ff6b00 3.1px solid;
   transform: var(--dyvix-nav-hover-transform, scale(1.002));
   box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    0px 17px 20px -9px rgba(255, 69, 0, 0.9),
-    0px 0px 40px -5px rgba(255, 69, 0, 0.5)
-  );
-  -webkit-box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    0px 17px 20px -9px rgba(255, 69, 0, 0.9),
-    0px 0px 40px -5px rgba(255, 69, 0, 0.5)
-  );
-  -moz-box-shadow: var(
     --dyvix-nav-hover-box-shadow,
     0px 17px 20px -9px rgba(255, 69, 0, 0.9),
     0px 0px 40px -5px rgba(255, 69, 0, 0.5)
@@ -185,20 +158,10 @@
     --dyvix-nav-box-shadow,
     -6px 2px 51px -7px rgba(213, 255, 248, 1) inset
   );
-  -webkit-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    -6px 2px 51px -7px rgba(213, 255, 248, 1) inset
-  );
-  -moz-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    -6px 2px 51px -7px rgba(213, 255, 248, 1) inset
-  );
   transition: var(
     --dyvix-nav-transition,
     transform 0.5s ease-in-out,
     box-shadow 0.3s ease-in-out,
-    -webkit-box-shadow 0.3s ease-in-out,
-    -moz-box-shadow 0.3s ease-in-out,
     border 0.2s ease-in-out
   );
 }
@@ -208,14 +171,6 @@
   border-color: var(--dyvix-nav-hover-border-color, #f8f8f840);
   transform: var(--dyvix-nav-hover-transform, scale(1.01));
   box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    -6px 2px 51px -23px rgba(213, 255, 248, 1) inset
-  );
-  -webkit-box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    -6px 2px 51px -23px rgba(213, 255, 248, 1) inset
-  );
-  -moz-box-shadow: var(
     --dyvix-nav-hover-box-shadow,
     -6px 2px 51px -23px rgba(213, 255, 248, 1) inset
   );
@@ -245,14 +200,6 @@
     --dyvix-nav-bg,
     radial-gradient(circle, #0f596e 0%, #1e3a8a 43%, #6b1f7a 100%)
   );
-  -webkit-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    0px 0px 24px 0px rgba(252, 46, 255, 0.5)
-  );
-  -moz-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    0px 0px 24px 0px rgba(252, 46, 255, 0.5)
-  );
   box-shadow: var(
     --dyvix-nav-box-shadow,
     0px 0px 24px 0px rgba(252, 46, 255, 0.5)
@@ -275,14 +222,6 @@
   border-radius: var(--dyvix-nav-hover-border-radius, 2rem);
   transform: var(--dyvix-nav-hover-transform, scale(1.01));
   border-color: var(--dyvix-nav-hover-border-color, transparent);
-  -webkit-box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    0px 0px 44px 4px rgba(252, 46, 255, 0.75)
-  );
-  -moz-box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    0px 0px 44px 4px rgba(252, 46, 255, 0.75)
-  );
   box-shadow: var(
     --dyvix-nav-hover-box-shadow,
     0px 0px 44px 4px rgba(252, 46, 255, 0.75)
@@ -316,22 +255,12 @@
     --dyvix-nav-box-shadow,
     -4px -4px 20px rgba(255, 255, 255, 0.05)
   );
-  -webkit-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    -4px -4px 20px rgba(255, 255, 255, 0.05)
-  );
-  -moz-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    -4px -4px 20px rgba(255, 255, 255, 0.05)
-  );
   transition: var(
     --dyvix-nav-transition,
     border-left 0.1s ease-in-out,
     border-top 0.1s ease-in-out,
     border-radius 0.1s ease-in-out,
-    box-shadow 0.2s ease-in-out,
-    -webkit-box-shadow 0.2s ease-in-out,
-    -moz-box-shadow 0.2s ease-in-out
+    box-shadow 0.2s ease-in-out
   );
   font-family: var(--dyvix-nav-font-family, inherit);
   font-size: var(--dyvix-nav-font-size, inherit);
@@ -345,14 +274,6 @@
 .dyvix-nav-blade:hover {
   border-radius: var(--dyvix-nav-hover-border-radius, 10px);
   box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    -6px -6px 30px rgba(255, 255, 255, 0.1)
-  );
-  -webkit-box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    -6px -6px 30px rgba(255, 255, 255, 0.1)
-  );
-  -moz-box-shadow: var(
     --dyvix-nav-hover-box-shadow,
     -6px -6px 30px rgba(255, 255, 255, 0.1)
   );
@@ -403,14 +324,6 @@
     --dyvix-nav-box-shadow,
     0px 0px 28px 0px rgba(1, 176, 179, 0.55)
   );
-  -webkit-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    0px 0px 28px 0px rgba(1, 176, 179, 0.55)
-  );
-  -moz-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    0px 0px 28px 0px rgba(1, 176, 179, 0.55)
-  );
   transition: var(
     --dyvix-nav-transition,
     box-shadow 0.4s ease-in-out,
@@ -425,14 +338,6 @@
   border-radius: var(--dyvix-nav-hover-border-radius, 3rem);
   transform: var(--dyvix-nav-hover-transform, scale(1.01));
   box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    0px 0px 44px 4px rgba(1, 176, 179, 0.75)
-  );
-  -webkit-box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    0px 0px 44px 4px rgba(1, 176, 179, 0.75)
-  );
-  -moz-box-shadow: var(
     --dyvix-nav-hover-box-shadow,
     0px 0px 44px 4px rgba(1, 176, 179, 0.75)
   );
@@ -483,20 +388,10 @@
     --dyvix-nav-box-shadow,
     0px 15px 38px -10px rgba(255, 198, 15, 0.88)
   );
-  -webkit-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    0px 15px 38px -10px rgba(255, 198, 15, 0.88)
-  );
-  -moz-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    0px 15px 38px -10px rgba(255, 198, 15, 0.88)
-  );
   transition: var(
     --dyvix-nav-transition,
     transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow 0.3s ease-in-out,
-    -webkit-box-shadow 0.3s ease-in-out,
-    -moz-box-shadow 0.3s ease-in-out,
     border-radius 0.2s ease-in-out
   );
   color: var(--dyvix-nav-color, #fff7e6);
@@ -507,14 +402,6 @@
 .dyvix-nav-sunset:hover {
   transform: var(--dyvix-nav-hover-transform, scale(1.01));
   box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    0 20px 50px -10px rgba(255, 198, 15, 0.6)
-  );
-  -webkit-box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    0 20px 50px -10px rgba(255, 198, 15, 0.6)
-  );
-  -moz-box-shadow: var(
     --dyvix-nav-hover-box-shadow,
     0 20px 50px -10px rgba(255, 198, 15, 0.6)
   );
@@ -555,21 +442,9 @@
     0 0 50px rgba(0, 100, 255, 0.15),
     inset 0 0 30px rgba(0, 150, 255, 0.05)
   );
-  -webkit-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    0 0 50px rgba(0, 100, 255, 0.15),
-    inset 0 0 30px rgba(0, 150, 255, 0.05)
-  );
-  -moz-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    0 0 50px rgba(0, 100, 255, 0.15),
-    inset 0 0 30px rgba(0, 150, 255, 0.05)
-  );
   transition: var(
     --dyvix-nav-transition,
     box-shadow 0.3s ease-in-out,
-    -webkit-box-shadow 0.3s ease-in-out,
-    -moz-box-shadow 0.3s ease-in-out,
     border 0.2s ease-in-out,
     transform 0.4s
   );
@@ -585,16 +460,6 @@
   border-color: var(--dyvix-nav-hover-border-color, rgba(0, 150, 255, 0.6));
   transform: var(--dyvix-nav-hover-transform, translateY(-1px) scale(1.005));
   box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    0 0 70px rgba(0, 100, 255, 0.25),
-    inset 0 0 40px rgba(0, 150, 255, 0.08)
-  );
-  -webkit-box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    0 0 70px rgba(0, 100, 255, 0.25),
-    inset 0 0 40px rgba(0, 150, 255, 0.08)
-  );
-  -moz-box-shadow: var(
     --dyvix-nav-hover-box-shadow,
     0 0 70px rgba(0, 100, 255, 0.25),
     inset 0 0 40px rgba(0, 150, 255, 0.08)
@@ -642,14 +507,6 @@
     --dyvix-nav-box-shadow,
     inset 0px 0px 30px 10px rgba(163, 236, 101, 0.22)
   );
-  -webkit-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    inset 0px 0px 30px 10px rgba(163, 236, 101, 0.22)
-  );
-  -moz-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    inset 0px 0px 30px 10px rgba(163, 236, 101, 0.22)
-  );
   transition: var(
     --dyvix-nav-transition,
     transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
@@ -665,14 +522,6 @@
   color: var(--dyvix-nav-hover-color, #e9f8dc);
   transform: var(--dyvix-nav-hover-transform, skewX(-1deg) scale(1.005));
   box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    inset 0px 0px 50px 15px rgba(163, 236, 101, 0.38)
-  );
-  -webkit-box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    inset 0px 0px 50px 15px rgba(163, 236, 101, 0.38)
-  );
-  -moz-box-shadow: var(
     --dyvix-nav-hover-box-shadow,
     inset 0px 0px 50px 15px rgba(163, 236, 101, 0.38)
   );
@@ -721,23 +570,11 @@
     0 0 40px 5px rgba(99, 102, 241, 0.2),
     inset 0 0 15px rgba(112, 168, 247, 0.1)
   );
-  -webkit-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    0 0 40px 5px rgba(99, 102, 241, 0.2),
-    inset 0 0 15px rgba(112, 168, 247, 0.1)
-  );
-  -moz-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    0 0 40px 5px rgba(99, 102, 241, 0.2),
-    inset 0 0 15px rgba(112, 168, 247, 0.1)
-  );
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   transition: var(
     --dyvix-nav-transition,
     box-shadow 0.5s cubic-bezier(0.17, 0.88, 0.3, 1.67),
-    -webkit-box-shadow 0.5s cubic-bezier(0.17, 0.88, 0.3, 1.67),
-    -moz-box-shadow 0.5s cubic-bezier(0.17, 0.88, 0.3, 1.67),
     border-color 0.3s ease-in-out,
     transform 0.5s cubic-bezier(0.17, 0.88, 0.3, 1.67)
   );
@@ -756,16 +593,6 @@
   border-radius: var(--dyvix-nav-hover-border-radius, 2rem);
   color: var(--dyvix-nav-hover-color, #c8d8f8);
   box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    0 0 60px 10px rgba(99, 102, 241, 0.4),
-    inset 0 0 20px rgba(112, 168, 247, 0.2)
-  );
-  -webkit-box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    0 0 60px 10px rgba(99, 102, 241, 0.4),
-    inset 0 0 20px rgba(112, 168, 247, 0.2)
-  );
-  -moz-box-shadow: var(
     --dyvix-nav-hover-box-shadow,
     0 0 60px 10px rgba(99, 102, 241, 0.4),
     inset 0 0 20px rgba(112, 168, 247, 0.2)
@@ -807,16 +634,6 @@
     0 0 40px rgba(255, 0, 0, 0.15),
     inset 0 0 20px rgba(255, 100, 100, 0.08)
   );
-  -webkit-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    0 0 40px rgba(255, 0, 0, 0.15),
-    inset 0 0 20px rgba(255, 100, 100, 0.08)
-  );
-  -moz-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    0 0 40px rgba(255, 0, 0, 0.15),
-    inset 0 0 20px rgba(255, 100, 100, 0.08)
-  );
   transition: var(
     --dyvix-nav-transition,
     transform 0.3s ease,
@@ -832,16 +649,6 @@
   color: var(--dyvix-nav-hover-color, #fff1f1);
   transform: var(--dyvix-nav-hover-transform, scale(1.005));
   box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    0 0 60px rgba(255, 0, 0, 0.25),
-    inset 0 0 30px rgba(255, 100, 100, 0.12)
-  );
-  -webkit-box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    0 0 60px rgba(255, 0, 0, 0.25),
-    inset 0 0 30px rgba(255, 100, 100, 0.12)
-  );
-  -moz-box-shadow: var(
     --dyvix-nav-hover-box-shadow,
     0 0 60px rgba(255, 0, 0, 0.25),
     inset 0 0 30px rgba(255, 100, 100, 0.12)
@@ -887,16 +694,6 @@
     inset 0 0 30px rgba(255, 244, 230, 0.08),
     0 0 45px rgba(155, 100, 55, 0.45)
   );
-  -webkit-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    inset 0 0 30px rgba(255, 244, 230, 0.08),
-    0 0 45px rgba(155, 100, 55, 0.45)
-  );
-  -moz-box-shadow: var(
-    --dyvix-nav-box-shadow,
-    inset 0 0 30px rgba(255, 244, 230, 0.08),
-    0 0 45px rgba(155, 100, 55, 0.45)
-  );
   transition: var(
     --dyvix-nav-transition,
     transform 0.35s ease,
@@ -912,16 +709,6 @@
   color: var(--dyvix-nav-hover-color, #fff6e8);
   transform: var(--dyvix-nav-hover-transform, translateY(-1px));
   box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    inset 0 0 35px rgba(255, 245, 235, 0.12),
-    0 0 70px rgba(205, 140, 75, 0.6)
-  );
-  -webkit-box-shadow: var(
-    --dyvix-nav-hover-box-shadow,
-    inset 0 0 35px rgba(255, 245, 235, 0.12),
-    0 0 70px rgba(205, 140, 75, 0.6)
-  );
-  -moz-box-shadow: var(
     --dyvix-nav-hover-box-shadow,
     inset 0 0 35px rgba(255, 245, 235, 0.12),
     0 0 70px rgba(205, 140, 75, 0.6)

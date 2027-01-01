@@ -13,14 +13,6 @@
     --dyvix-context-menu-box-shadow,
     0 0 18px rgba(185, 3, 226, 0.3)
   );
-  -webkit-box-shadow: var(
-    --dyvix-context-menu-box-shadow,
-    0 0 18px rgba(185, 3, 226, 0.3)
-  );
-  -moz-box-shadow: var(
-    --dyvix-context-menu-box-shadow,
-    0 0 18px rgba(185, 3, 226, 0.3)
-  );
   transition: var(
     --dyvix-context-menu-transition,
     transform ease-in-out 0.7s,

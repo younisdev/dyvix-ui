@@ -11,14 +11,6 @@
     radial-gradient(circle, #000000 0%, #1a1a1a 100%)
   );
   box-shadow: var(--dyvix-table-box-shadow, 0 0 18px rgba(185, 3, 226, 0.3));
-  -webkit-box-shadow: var(
-    --dyvix-table-box-shadow,
-    0 0 18px rgba(185, 3, 226, 0.3)
-  );
-  -moz-box-shadow: var(
-    --dyvix-table-box-shadow,
-    0 0 18px rgba(185, 3, 226, 0.3)
-  );
   transition: var(
     --dyvix-table-transition,
     transform ease-in-out 0.7s,
@@ -94,16 +86,6 @@
     0 0 40px 5px rgba(99, 102, 241, 0.2),
     inset 0 0 15px rgba(112, 168, 247, 0.1)
   );
-  -webkit-box-shadow: var(
-    --dyvix-table-box-shadow,
-    0 0 40px 5px rgba(99, 102, 241, 0.2),
-    inset 0 0 15px rgba(112, 168, 247, 0.1)
-  );
-  -moz-box-shadow: var(
-    --dyvix-table-box-shadow,
-    0 0 40px 5px rgba(99, 102, 241, 0.2),
-    inset 0 0 15px rgba(112, 168, 247, 0.1)
-  );
   backdrop-filter: blur(10px);
   transition: var(
     --dyvix-table-transition,
@@ -121,16 +103,6 @@
   );
   border-color: var(--dyvix-table-hover-border-color, rgba(112, 168, 247, 0.6));
   box-shadow: var(
-    --dyvix-table-hover-box-shadow,
-    0 0 60px 10px rgba(99, 102, 241, 0.4),
-    inset 0 0 20px rgba(112, 168, 247, 0.2)
-  );
-  -webkit-box-shadow: var(
-    --dyvix-table-hover-box-shadow,
-    0 0 60px 10px rgba(99, 102, 241, 0.4),
-    inset 0 0 20px rgba(112, 168, 247, 0.2)
-  );
-  -moz-box-shadow: var(
     --dyvix-table-hover-box-shadow,
     0 0 60px 10px rgba(99, 102, 241, 0.4),
     inset 0 0 20px rgba(112, 168, 247, 0.2)
@@ -158,14 +130,6 @@
     --dyvix-table-box-shadow,
     inset 0px 0px 30px 10px rgba(163, 236, 101, 0.15)
   );
-  -webkit-box-shadow: var(
-    --dyvix-table-box-shadow,
-    inset 0px 0px 30px 10px rgba(163, 236, 101, 0.15)
-  );
-  -moz-box-shadow: var(
-    --dyvix-table-box-shadow,
-    inset 0px 0px 30px 10px rgba(163, 236, 101, 0.15)
-  );
   transition: var(
     --dyvix-table-transition,
     transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
@@ -178,14 +142,6 @@
 .dyvix-table-forest:hover {
   border-color: var(--dyvix-table-hover-border-color, #a3ec65);
   box-shadow: var(
-    --dyvix-table-hover-box-shadow,
-    inset 0px 0px 50px 15px rgba(163, 236, 101, 0.28)
-  );
-  -webkit-box-shadow: var(
-    --dyvix-table-hover-box-shadow,
-    inset 0px 0px 50px 15px rgba(163, 236, 101, 0.28)
-  );
-  -moz-box-shadow: var(
     --dyvix-table-hover-box-shadow,
     inset 0px 0px 50px 15px rgba(163, 236, 101, 0.28)
   );
@@ -209,14 +165,6 @@
     --dyvix-table-box-shadow,
     0px 15px 38px -10px rgba(255, 198, 15, 0.5)
   );
-  -webkit-box-shadow: var(
-    --dyvix-table-box-shadow,
-    0px 15px 38px -10px rgba(255, 198, 15, 0.5)
-  );
-  -moz-box-shadow: var(
-    --dyvix-table-box-shadow,
-    0px 15px 38px -10px rgba(255, 198, 15, 0.5)
-  );
   transition: var(
     --dyvix-table-transition,
     transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -229,14 +177,6 @@
 .dyvix-table-sunset:hover {
   transform: var(--dyvix-table-hover-transform, translateY(-2px));
   box-shadow: var(
-    --dyvix-table-hover-box-shadow,
-    0 20px 50px -10px rgba(255, 198, 15, 0.6)
-  );
-  -webkit-box-shadow: var(
-    --dyvix-table-hover-box-shadow,
-    0 20px 50px -10px rgba(255, 198, 15, 0.6)
-  );
-  -moz-box-shadow: var(
     --dyvix-table-hover-box-shadow,
     0 20px 50px -10px rgba(255, 198, 15, 0.6)
   );
@@ -257,16 +197,6 @@
     0 0 50px rgba(0, 100, 255, 0.15),
     inset 0 0 30px rgba(0, 150, 255, 0.05)
   );
-  -webkit-box-shadow: var(
-    --dyvix-table-box-shadow,
-    0 0 50px rgba(0, 100, 255, 0.15),
-    inset 0 0 30px rgba(0, 150, 255, 0.05)
-  );
-  -moz-box-shadow: var(
-    --dyvix-table-box-shadow,
-    0 0 50px rgba(0, 100, 255, 0.15),
-    inset 0 0 30px rgba(0, 150, 255, 0.05)
-  );
   transition: var(
     --dyvix-table-transition,
     box-shadow 0.3s ease-in-out,
@@ -281,16 +211,6 @@
   border-style: var(--dyvix-table-hover-border-style, solid);
   border-color: var(--dyvix-table-hover-border-color, rgba(0, 150, 255, 0.6));
   box-shadow: var(
-    --dyvix-table-hover-box-shadow,
-    0 0 70px rgba(0, 100, 255, 0.25),
-    inset 0 0 40px rgba(0, 150, 255, 0.08)
-  );
-  -webkit-box-shadow: var(
-    --dyvix-table-hover-box-shadow,
-    0 0 70px rgba(0, 100, 255, 0.25),
-    inset 0 0 40px rgba(0, 150, 255, 0.08)
-  );
-  -moz-box-shadow: var(
     --dyvix-table-hover-box-shadow,
     0 0 70px rgba(0, 100, 255, 0.25),
     inset 0 0 40px rgba(0, 150, 255, 0.08)
@@ -320,18 +240,6 @@
     0 0 80px rgba(77, 238, 234, 0.1),
     inset 0 0 20px rgba(112, 186, 239, 0.05)
   );
-  -webkit-box-shadow: var(
-    --dyvix-table-box-shadow,
-    0 0 40px rgba(252, 46, 255, 0.3),
-    0 0 80px rgba(77, 238, 234, 0.1),
-    inset 0 0 20px rgba(112, 186, 239, 0.05)
-  );
-  -moz-box-shadow: var(
-    --dyvix-table-box-shadow,
-    0 0 40px rgba(252, 46, 255, 0.3),
-    0 0 80px rgba(77, 238, 234, 0.1),
-    inset 0 0 20px rgba(112, 186, 239, 0.05)
-  );
   transition: var(
     --dyvix-table-transition,
     transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -346,18 +254,6 @@
   border-color: var(--dyvix-table-hover-border-color, rgba(77, 238, 234, 0.8));
   border-radius: var(--dyvix-table-hover-border-radius, 0.75rem);
   box-shadow: var(
-    --dyvix-table-hover-box-shadow,
-    0 0 60px rgba(252, 46, 255, 0.5),
-    0 0 120px rgba(77, 238, 234, 0.2),
-    inset 0 0 30px rgba(112, 186, 239, 0.1)
-  );
-  -webkit-box-shadow: var(
-    --dyvix-table-hover-box-shadow,
-    0 0 60px rgba(252, 46, 255, 0.5),
-    0 0 120px rgba(77, 238, 234, 0.2),
-    inset 0 0 30px rgba(112, 186, 239, 0.1)
-  );
-  -moz-box-shadow: var(
     --dyvix-table-hover-box-shadow,
     0 0 60px rgba(252, 46, 255, 0.5),
     0 0 120px rgba(77, 238, 234, 0.2),
@@ -379,14 +275,6 @@
     --dyvix-table-box-shadow,
     -4px -4px 20px rgba(255, 255, 255, 0.05)
   );
-  -webkit-box-shadow: var(
-    --dyvix-table-box-shadow,
-    -4px -4px 20px rgba(255, 255, 255, 0.05)
-  );
-  -moz-box-shadow: var(
-    --dyvix-table-box-shadow,
-    -4px -4px 20px rgba(255, 255, 255, 0.05)
-  );
   transition: var(
     --dyvix-table-transition,
     border-left 0.1s ease-in-out,
@@ -403,14 +291,6 @@
   border-left: 4px solid #ffffff;
   border-top: 4px solid #ffffff;
   box-shadow: var(
-    --dyvix-table-hover-box-shadow,
-    -6px -6px 30px rgba(255, 255, 255, 0.1)
-  );
-  -webkit-box-shadow: var(
-    --dyvix-table-hover-box-shadow,
-    -6px -6px 30px rgba(255, 255, 255, 0.1)
-  );
-  -moz-box-shadow: var(
     --dyvix-table-hover-box-shadow,
     -6px -6px 30px rgba(255, 255, 255, 0.1)
   );
@@ -439,19 +319,9 @@
     --dyvix-table-box-shadow,
     0px 0px 35px 0px rgba(1, 176, 179, 0.35)
   );
-  -webkit-box-shadow: var(
-    --dyvix-table-box-shadow,
-    0px 0px 35px 0px rgba(1, 176, 179, 0.35)
-  );
-  -moz-box-shadow: var(
-    --dyvix-table-box-shadow,
-    0px 0px 35px 0px rgba(1, 176, 179, 0.35)
-  );
   transition: var(
     --dyvix-table-transition,
     box-shadow 0.4s ease-in-out,
-    -webkit-box-shadow 0.4s ease-in-out,
-    -moz-box-shadow 0.4s ease-in-out,
     transform 0.3s ease-in-out
   );
   font-size: var(--dyvix-table-font-size, inherit);
@@ -459,14 +329,6 @@
 }
 .dyvix-table-aurora:hover {
   box-shadow: var(
-    --dyvix-table-hover-box-shadow,
-    0px 0px 55px 0px rgba(1, 176, 179, 0.55)
-  );
-  -webkit-box-shadow: var(
-    --dyvix-table-hover-box-shadow,
-    0px 0px 55px 0px rgba(1, 176, 179, 0.55)
-  );
-  -moz-box-shadow: var(
     --dyvix-table-hover-box-shadow,
     0px 0px 55px 0px rgba(1, 176, 179, 0.55)
   );
@@ -552,23 +414,11 @@
     0px 17px 12px -9px rgba(255, 69, 0, 0.73),
     0px 0px 30px -10px rgba(255, 69, 0, 0.3)
   );
-  -webkit-box-shadow: var(
-    --dyvix-table-box-shadow,
-    0px 17px 12px -9px rgba(255, 69, 0, 0.73),
-    0px 0px 30px -10px rgba(255, 69, 0, 0.3)
-  );
-  -moz-box-shadow: var(
-    --dyvix-table-box-shadow,
-    0px 17px 12px -9px rgba(255, 69, 0, 0.73),
-    0px 0px 30px -10px rgba(255, 69, 0, 0.3)
-  );
   transition: var(
     --dyvix-table-transition,
     transform 0.5s ease-in-out,
     border-bottom 0.4s ease-in-out,
-    box-shadow 0.3s ease-in-out,
-    -webkit-box-shadow 0.3s ease-in-out,
-    -moz-box-shadow 0.3s ease-in-out
+    box-shadow 0.3s ease-in-out
   );
   font-family: var(--dyvix-table-font-family, inherit);
   font-size: var(--dyvix-table-font-size, inherit);
@@ -579,16 +429,6 @@
   border-bottom: 3.1px solid;
   transform: var(--dyvix-table-hover-transform, scale(1.002));
   box-shadow: var(
-    --dyvix-table-hover-box-shadow,
-    0px 17px 20px -9px rgba(255, 69, 0, 0.9),
-    0px 0px 40px -5px rgba(255, 69, 0, 0.5)
-  );
-  -webkit-box-shadow: var(
-    --dyvix-table-hover-box-shadow,
-    0px 17px 20px -9px rgba(255, 69, 0, 0.9),
-    0px 0px 40px -5px rgba(255, 69, 0, 0.5)
-  );
-  -moz-box-shadow: var(
     --dyvix-table-hover-box-shadow,
     0px 17px 20px -9px rgba(255, 69, 0, 0.9),
     0px 0px 40px -5px rgba(255, 69, 0, 0.5)
@@ -608,20 +448,10 @@
     --dyvix-table-box-shadow,
     -6px 2px 51px -7px rgba(213, 255, 248, 1) inset
   );
-  -webkit-box-shadow: var(
-    --dyvix-table-box-shadow,
-    -6px 2px 51px -7px rgba(213, 255, 248, 1) inset
-  );
-  -moz-box-shadow: var(
-    --dyvix-table-box-shadow,
-    -6px 2px 51px -7px rgba(213, 255, 248, 1) inset
-  );
   transition: var(
     --dyvix-table-transition,
     transform 0.5s ease-in-out,
     box-shadow 0.3s ease-in-out,
-    -webkit-box-shadow 0.3s ease-in-out,
-    -moz-box-shadow 0.3s ease-in-out,
     border 0.2s ease-in-out
   );
   background: var(--dyvix-table-bg, inherit);
@@ -634,14 +464,6 @@
   border-color: var(--dyvix-table-hover-border-color, #f8f8f840);
   transform: var(--dyvix-table-hover-transform, scale(1.01));
   box-shadow: var(
-    --dyvix-table-hover-box-shadow,
-    -6px 2px 51px -23px rgba(213, 255, 248, 1) inset
-  );
-  -webkit-box-shadow: var(
-    --dyvix-table-hover-box-shadow,
-    -6px 2px 51px -23px rgba(213, 255, 248, 1) inset
-  );
-  -moz-box-shadow: var(
     --dyvix-table-hover-box-shadow,
     -6px 2px 51px -23px rgba(213, 255, 248, 1) inset
   );
