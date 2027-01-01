@@ -195,7 +195,7 @@ Accessibility support varies between components. We continue working toward WCAG
 
 ## Package Size
 
-The Dyvix UI v0.6.3 npm package has a packed size of **82.6 kB**.
+The Dyvix UI v0.6.3 npm package has a packed size of **80 kB**.
 
 Package size may change between releases.
 
