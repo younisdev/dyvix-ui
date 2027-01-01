@@ -32,6 +32,7 @@ export type DyvixNavThemes =
   | 'Forest'
   | 'Midnight'
   | 'Crimson'
+  | 'Obsidian'
   | 'Coffee';
 
 export interface DyvixNavBaseOverride {
