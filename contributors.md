@@ -1,6 +1,6 @@
 # Contributors
 
-Thanks for everyone who has contributed to Dyvix UI!
+Thanks to everyone who has contributed to Dyvix UI!
 
 - [@younisdev](https://github.com/younisdev)
 - [@nmurrell07](https://github.com/nmurrell07)
@@ -76,3 +76,4 @@ Thanks for everyone who has contributed to Dyvix UI!
 - [@pkray2012](https://github.com/pkray2012)
 - [@zgndia](https://github.com/zgndia)
 - [@TheAgencyMGE](https://github.com/TheAgencyMGE)
+- [@Akanksha0802-ss](https://github.com/Akanksha0802-ss)
