@@ -35,7 +35,8 @@ export type DyvixModalThemes =
   | 'Coffee'
   | 'Cosmos'
   | 'Sakura'
-  | 'Volcanic';
+  | 'Volcanic'
+  | 'Parchment';
 
 export type DyvixModalTypes = 'auth' | 'form';
 

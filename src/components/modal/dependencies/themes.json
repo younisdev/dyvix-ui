@@ -100,5 +100,11 @@
     "class": "dyvix-modal-volcanic",
     "default-animation": "swing",
     "radiused": false
+  },
+  {
+    "theme": "Parchment",
+    "class": "dyvix-modal-parchment",
+    "default-animation": "fade",
+    "radiused": false
   }
 ]
