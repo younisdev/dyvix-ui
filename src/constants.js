@@ -17,7 +17,8 @@ export const DYVIX_GLOBAL_THEME = {
   COFFEE: 'Coffee',
   COSMOS: 'Cosmos',
   SAKURA: 'Sakura',
-  VOLCANIC: 'Volcanic'
+  VOLCANIC: 'Volcanic',
+  PARCHMENT: 'Parchment'
 };
 export const DYVIX_MODAL_TYPE = {
   AUTH: 'auth',

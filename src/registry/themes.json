@@ -66,5 +66,9 @@
   {
     "theme": "Volcanic",
     "default-animation": "swing"
+  },
+  {
+    "theme": "Parchment",
+    "default-animation": "fade"
   }
 ]
